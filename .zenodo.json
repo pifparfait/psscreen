@@ -1,0 +1,22 @@
+{
+  "title": "psscreen: code and data for \"How Accurate Must Excited States Be to Screen Triplet Photosensitizers?\"",
+  "upload_type": "software",
+  "description": "Code, geometries, results and the script behind every table and figure of the manuscript \"How Accurate Must Excited States Be to Screen Triplet Photosensitizers?\" (submitted to J. Chem. Theory Comput.): TDDFT/DeltaSCF screening of BODIPY photosensitizers, multimode Fermi golden-rule intersystem-crossing rates, active-space references, the accuracy budget of the screening decision and fault-tolerant quantum resource estimates.",
+  "creators": [
+    {
+      "name": "Atchade-Adelomou, Parfait",
+      "affiliation": "City Science, MIT Media Lab, Massachusetts Institute of Technology"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "BODIPY",
+    "photosensitizer",
+    "intersystem crossing",
+    "TDDFT",
+    "spin-orbit coupling",
+    "quantum computing",
+    "resource estimation"
+  ],
+  "access_right": "open"
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: 'psscreen: code and data for "How Accurate Must Excited States Be to Screen Triplet Photosensitizers?"'
+type: software
+authors:
+  - family-names: Atchade-Adelomou
+    given-names: Parfait
+    affiliation: "City Science, MIT Media Lab, Massachusetts Institute of Technology"
+license: MIT
+repository-code: "https://github.com/pifparfait/psscreen"
+version: "1.0.0"
+date-released: "2026-12-01"
