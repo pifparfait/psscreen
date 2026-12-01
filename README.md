@@ -116,3 +116,7 @@ Results (one JSON per molecule, `ranking.md`, geometries) go to `screening/runs/
 `AUTO_PUSH=1` they are pushed to the `results-tars` branch when the run finishes. `screening/candidates_round1.csv`
 holds heavy-atom variants of the validated BDP scaffold (Cl/Br/I), a distyryl-I2 red-shifted dye, and
 Br/I-substituted aza-BODIPYs. Rankings are predictions: the validation set has only four molecules.
+
+## License and citation
+
+MIT License (see `LICENSE`). To cite the code, use `CITATION.cff` or the Zenodo DOI of the release.
