@@ -9,7 +9,7 @@ and scale the (12e,11o) decision costs of decision_cost.py:
 with V_eff, the Franck--Condon-weighted coupling between the physical states, held at the pipeline value.
 The THC one-norm is taken as lambda_DF times the ratio found for the BODIPY core at (12e,11o) (17.3/15.9).
 
-Usage (from the repository root): python paper/quantum/active_space_scaling.py [NAME ...]
+Usage (from the repository root): python paper/quantum/active_space_scaling.py [NAME ... | --scale-only]
 Writes paper/quantum/results/active_space_scaling.json (merged with existing entries).
 """
 import json
@@ -50,6 +50,24 @@ def walk_step(n, lam):
     return wires, float(tof.replace(",", ""))
 
 
+def scaled_costs(res):
+    """Scale the (12e,11o) MLAE decision costs of decision_cost.json to the larger windows:
+    cost_N = cost_11 * (lambda_N C_walk,N)/(lambda_11 C_walk,11) * alpha_N/alpha_11 (walk-dominated calls, V_eff fixed)."""
+    rows = {r["name"]: r for r in json.load(open(os.path.join(os.path.dirname(OUT), "decision_cost.json")))["rows"]}
+    for name, win in res.items():
+        if name == "scaled" or "12e,11o" not in win or name not in rows:
+            continue
+        b = win["12e,11o"]
+        for key, v in win.items():
+            r_call = (v["lambda_thc_Ha"] / b["lambda_thc_Ha"]) * (v["walk_toffolis"] / b["walk_toffolis"])
+            r_alpha = v["alpha_so_cm"] / b["alpha_so_cm"]
+            v["call_ratio"] = r_call
+            v["alpha_ratio"] = r_alpha
+            v["D1_mlae_toffoli"] = rows[name]["D1"]["toffoli_mlae"] * r_call * r_alpha
+            v["D2_toffoli"] = rows[name]["D2"]["toffoli_best"] * r_call * r_alpha
+    return res
+
+
 def main(names):
     res = json.load(open(OUT)) if os.path.exists(OUT) else {}
     for name in names:
@@ -79,4 +97,8 @@ def main(names):
 
 if __name__ == "__main__":
     lib.num_threads(4)
-    main(sys.argv[1:] or ["BODIPY_core", "I2-BDP", "azaBDP_Br2"])
+    if sys.argv[1:] == ["--scale-only"]:
+        json.dump(scaled_costs(json.load(open(OUT))), open(OUT, "w"), indent=1)
+    else:
+        main(sys.argv[1:] or ["BODIPY_core", "I2-BDP", "azaBDP_Br2"])
+        json.dump(scaled_costs(json.load(open(OUT))), open(OUT, "w"), indent=1)
