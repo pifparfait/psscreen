@@ -15,6 +15,7 @@ Neither test uses the true p; the cost model evaluates its call count at the tru
 that prediction.
 
 Usage (repository root): python paper/quantum/d2_validation.py -> paper/quantum/results/d2_validation.json
+Other thresholds: P_TH=1e-7 RATIOS=0.1,0.5,2,10 python paper/quantum/d2_validation.py -> d2_validation_pth1e-07.json
 """
 import json
 import math
@@ -27,10 +28,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import decision_cost as dc  # noqa: E402
 
-P_TH = 1e-5
+P_TH = float(os.environ.get("P_TH", 1e-5))
 F = dc.F_IND
 DELTA = dc.DELTA_CONF
-RATIOS = [0.01, 0.1, 0.5, 0.8, 1.0, 1.2, 2.0, 10.0, 100.0]
+RATIOS = [float(x) for x in os.environ.get("RATIOS", "0.01,0.1,0.5,0.8,1.0,1.2,2.0,10.0,100.0").split(",")]
 N_SPRT = int(os.environ.get("N_SPRT", 4000))
 N_MLAE = int(os.environ.get("N_MLAE", 1000))
 SHOTS = 100
@@ -125,7 +126,8 @@ def main():
             row[est]["error_rate"] = fh if side == "low" else (1 - fh if side == "high" else None)
         print(json.dumps(row), flush=True)
         out["rows"].append(row)
-    json.dump(out, open(os.path.join(HERE, "results", "d2_validation.json"), "w"), indent=1)
+    tag = "" if P_TH == 1e-5 else f"_pth{P_TH:.0e}"
+    json.dump(out, open(os.path.join(HERE, "results", f"d2_validation{tag}.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

@@ -111,7 +111,7 @@ w(r"""\section{Decision costs for all dyes}
 \begin{table}
   \caption{Decision-level costs (Toffolis) with the model of Section~S4 (THC rank 33, confidence 0.95,
   $\gamma^2=0.5$). $p$: success probability of the filter call; D1: $\kisc$ to 20\%, by amplitude estimation
-  (MLAE), by canonical amplitude estimation, and by the channel-resolved route; D2: whether $\Phi_T>0.5$, by MLAE (Table 4 of the main text lists the cheapest estimator, which is sampling for some light-atom dyes).}
+  (MLAE), by canonical amplitude estimation, and by the channel-resolved route; D2: whether $\Phi_T>0.5$, by MLAE (Table 5 of the main text lists the cheapest estimator, which is sampling for some light-atom dyes).}
   \label{tab:alldecision}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
@@ -145,7 +145,7 @@ w(r"\input{si_xc_conf}\clearpage  % written by paper/analysis/xc_conformer_table
 w(r"\input{si_fcwd}\clearpage  % written by paper/analysis/fcwd_table.py")
 w(r"\input{si_checks}\clearpage")
 w(r"""\section{Cartesian coordinates}
-GFN2-xTB ground-state geometries (\AA) used for every calculation in the paper (lowest conformer for the distyryl
+GFN2-xTB ground-state geometries (\AA), the default structures of the computational pipeline (lowest conformer for the distyryl
 dyes). The same files are in the Zenodo archive.
 \begin{multicols}{2}""")
 for n in ALL:

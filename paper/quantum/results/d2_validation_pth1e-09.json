@@ -1,0 +1,126 @@
+{
+ "p_th": 1e-09,
+ "F": 2.0,
+ "delta": 0.05,
+ "shots_per_depth": 100,
+ "n_sprt": 4000,
+ "n_mlae": 1000,
+ "rows": [
+  {
+   "ratio": 0.1,
+   "p": 1.0000000000000002e-10,
+   "side": "low",
+   "sprt": {
+    "frac_high": 0.0005,
+    "calls": {
+     "mean": 2143222035.71025,
+     "median": 1962959301.0,
+     "q95": 2887155534.0
+    },
+    "model_calls": 2161246218.171119,
+    "frac_above_3x_model": 0.0,
+    "error_rate": 0.0005
+   },
+   "mlae": {
+    "stages_model": 1,
+    "frac_high": 0.001,
+    "frac_undecided": 0.0,
+    "calls": {
+     "mean": 997319.7,
+     "median": 820300.0,
+     "q95": 1639600.0
+    },
+    "model_calls": 2594603.171157304,
+    "frac_above_model": 0.0,
+    "error_rate": 0.001
+   }
+  },
+  {
+   "ratio": 0.5,
+   "p": 5e-10,
+   "side": "low",
+   "sprt": {
+    "frac_high": 0.032,
+    "calls": {
+     "mean": 3478582645.745,
+     "median": 2887155534.0,
+     "q95": 7508136699.0
+    },
+    "model_calls": 3284359899.5614142,
+    "frac_above_3x_model": 0.016,
+    "error_rate": 0.032
+   },
+   "mlae": {
+    "stages_model": 2,
+    "frac_high": 0.008,
+    "frac_undecided": 0.0,
+    "calls": {
+     "mean": 1444144.5,
+     "median": 1639600.0,
+     "q95": 3278100.0
+    },
+    "model_calls": 4607384.632982125,
+    "frac_above_model": 0.0,
+    "error_rate": 0.008
+   }
+  },
+  {
+   "ratio": 2.0,
+   "p": 2e-09,
+   "side": "high",
+   "sprt": {
+    "frac_high": 0.94875,
+    "calls": {
+     "mean": 2431769310.601,
+     "median": 1962959301.0,
+     "q95": 6262759814.15
+    },
+    "model_calls": 2082365689.4751818,
+    "frac_above_3x_model": 0.05175,
+    "error_rate": 0.05125000000000002
+   },
+   "mlae": {
+    "stages_model": 3,
+    "frac_high": 0.989,
+    "frac_undecided": 0.0,
+    "calls": {
+     "mean": 1375214.0,
+     "median": 1639600.0,
+     "q95": 3278100.0
+    },
+    "model_calls": 4921019.148191871,
+    "frac_above_model": 0.0,
+    "error_rate": 0.01100000000000001
+   }
+  },
+  {
+   "ratio": 10.0,
+   "p": 1e-08,
+   "side": "high",
+   "sprt": {
+    "frac_high": 1.0,
+    "calls": {
+     "mean": 297443333.475,
+     "median": 263357129.0,
+     "q95": 625944302.65
+    },
+    "model_calls": 238166496.10039312,
+    "frac_above_3x_model": 0.02375,
+    "error_rate": 0.0
+   },
+   "mlae": {
+    "stages_model": 3,
+    "frac_high": 1.0,
+    "frac_undecided": 0.0,
+    "calls": {
+     "mean": 336443.1,
+     "median": 410600.0,
+     "q95": 820300.0
+    },
+    "model_calls": 1417288.7249794696,
+    "frac_above_model": 0.0,
+    "error_rate": 0.0
+   }
+  }
+ ]
+}

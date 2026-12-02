@@ -37,7 +37,7 @@ amplitude estimation, resource estimation}
 \renewcommand{\thesection}{S\arabic{section}}
 
 \paragraph{Software.} Python 3.12.16, PySCF 2.15.0~\cite{Sun2020}, PennyLane 0.45.1~\cite{Bergholm2018}, NumPy 2.5.4, SciPy 1.18.1,
-RDKit 2026.9.2~\cite{RDKit} and tblite 0.8.0 for GFN2-xTB~\cite{Bannwarth2019}. The archived code (doi:10.5281/zenodo.24733530) contains the full environment and
+RDKit 2026.9.2~\cite{RDKit} and tblite 0.8.0 for GFN2-xTB~\cite{Bannwarth2019}. The archived code (doi:10.5281/zenodo.24753235) contains the full environment and
 the script behind every table and figure.
 
 \section{Absorption}
@@ -172,9 +172,15 @@ $\sqrt\rho$ reaches the double-precision noise of $\rho$ and the degree is not m
 needs it.
 
 \paragraph{D1 error budget.} D1 is a 20\% statistical error ($r=0.2$) at 95\% confidence plus three deterministic
-biases, held below $r/2$ together: the ISC-filter polynomial ($\le r/4$), residual singlets left by the S$_1$
-filter ($\le r/8$) and the phase-estimation error of the filter centre ($\le r/8$). The worst case, $1.2\times1.1=1.32$,
-leaves a factor of 1.5 of the factor-2 tolerance for the electronic structure. The polynomial precision is
+biases: the ISC-filter polynomial ($\le r/4+r^2/64=5.06\%$), residual singlets left by the S$_1$
+filter ($\le r/8$) and the phase-estimation error of the filter centre ($\le r/8$), 10.06\% together. The estimate
+then lies within $[0.8\times0.899,\,1.2\times1.101]=[0.72,1.32]$ of the model rate, so a symmetric factor-2 tolerance
+leaves a factor of $2\times0.72=1.44$ for the electronic structure. D1 is conditional on a known overlap $\gamma^2$,
+which converts $p$ into $\kisc$ (eq~3 of the main text). If $\gamma^2$ is itself estimated to 10\%, the interval
+widens to $[0.65,1.47]$ and the factor left for the physics drops to 1.31; estimating it to 2\% (about
+$1.5\times10^{11}$ Toffolis, at most 2\% of a filter-route D1 cost but 30\% of the channel-route D1 of aza-BDP-Br$_2$)
+keeps 1.41. The two estimates then share the confidence budget (for example $\delta/2$ each by a union bound), which
+raises the MLAE calls by the ratio of normal quantiles, $z_{0.0125}/z_{0.025}=1.14$. The polynomial precision is
 $\varepsilon=r\sqrt p/8$ for D1 and half the final angle precision for D2.
 A uniform error $\lvert P-f\rvert\le\varepsilon$ changes the success amplitude by at most
 $\gamma\varepsilon\lVert\bar\chi\rVert\le\varepsilon$ ($\bar\chi$ is subnormalized), so the relative error of $p$ is at most
@@ -262,7 +268,9 @@ Wald's test between the zone edges; MLAE adds one depth per stage (100 shots eac
 likelihood-ratio interval at level $0.05/8$ excludes one edge, so neither test uses the true $p$. Outside the zone the
 empirical error rate is at most 5.2\% for sampling (207 of 4000 runs at the edge $p=2p_\mathrm{th}$, Wilson 95\%
 interval 4.5--5.9\%, against Wald's nominal 5\%; 122 of 4000 at $p=p_\mathrm{th}/2$) and at most 1\% for MLAE (10 of 1000
-runs at $p=p_\mathrm{th}/2$, 0.5--1.8\%); inside the zone both answers are allowed and the fraction of "high" answers rises smoothly through the
+runs at $p=p_\mathrm{th}/2$, 0.5--1.8\%). The same tests at $p_\mathrm{th}=10^{-7}$ and $10^{-9}$ ($p/p_\mathrm{th}=0.1$,
+0.5, 2 and 10), which cover the thresholds of the heavy-atom dyes, give at most 207 of 4000 sampling errors and
+16 of 1000 MLAE errors (1.6\%, Wilson interval 1.0--2.6\%), with the same ratios of simulated to model calls; inside the zone both answers are allowed and the fraction of "high" answers rises smoothly through the
 threshold. Every run terminated. The mean number of sampling calls is 1.0--1.4 times Wald's average sample number
 used in the model (overshoot), with a 95th percentile up to 3.2 times; the MLAE calls are 0.17--0.61 of the model
 budget on average and below it in 99.8\% of the runs, so the D2 amplitude-estimation costs are conservative. A Wald
@@ -284,7 +292,9 @@ $\pm\phi$ (QSVT~\cite{Gilyen2019} with phase-controlled projectors in PennyLane)
 is block-encoded in a randomly rotated basis, and phases are computed by fixed-point iteration~\cite{Dong2021}. In
 the simulations $E_c$ is the lowest eigenvalue of the three $M_S$ sectors minus 1~mHa and
 $\alpha=1.01\,(E_\mathrm{max}-E_c)$ from their exact spectra, so every eigenvalue maps to $0<x<0.99$; the target is
-scaled by 0.98 so that $\lvert P\rvert\le1$ on $[-1,1]$, and the degree is doubled until the maximum error on
+scaled by 0.98 so that $\lvert P\rvert\le1$ on $[-1,1]$ (the simulated success probabilities are divided by
+$0.98^2$ to recover $\kisc$; the cost model assumes an unscaled target, since a factor $0.98^2$ in $p$ changes the
+number of calls by 1\%), and the degree is doubled until the maximum error on
 $[-1,1]$ is below $2\times10^{-3}$ (achieved errors $10^{-8}$--$1.1\times10^{-5}$). The phases are regenerated
 deterministically from the Chebyshev coefficients. The simulations
 use 6--11 wires per $M_S$ sector and polynomial degrees 3324--8000 (Table~\ref{tab:filter}). A test with two triplets at

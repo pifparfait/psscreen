@@ -113,19 +113,25 @@ value (15.9~Ha) would lower every cost by 7\% and the unregularized 37.5~Ha woul
 
 For the near-resonant channel of aza-BDP-Br$_2$ the rank was raised until the T$_2-$S$_1$ error met the 0.016~eV
 tolerance (Table~\ref{tab:thc-aza}). Each THC root was assigned to the exact CASCI root of largest overlap; the order
-never changed and every overlap exceeds 0.999, so the couplings of the tracked states are unchanged and the gap error
-is the only effect on the rate. The unregularized fits stop at the iteration limit and depend on the start: rank 33
-misses the tolerance in every fit, rank 44 meets it in both runs, and rank 55 reaches 0.002~eV. With the one-norm
-penalty, rank 44 keeps the error at 0.006~eV (a factor of 1.3 in this channel's rate) with $\lambda=10.2$~Ha; one walk
+never changed, and for the rank-44 and rank-55 fits every tracked overlap exceeds 0.998 (rank 33 drops to 0.993).
+A high overlap does not by itself bound the coupling error, so the couplings were compared directly below. The unregularized fits stop at the iteration limit and depend on the start: rank 33
+misses the tolerance in every fit, rank 44 meets it in all three runs (up to 0.009~eV), and rank 55 reaches 0.002~eV. With the one-norm
+penalty, rank 44 gives 0.006~eV (a factor of 1.3 in this channel's rate) with $\lambda=10.2$~Ha in the fit of
+Table~\ref{tab:thc-aza}, but the penalized fits are not reproducible to that level: the fit and its rate are
+start- and run-dependent because the optimizer stops at the iteration limit, and two repeats give 0.008 and 0.019~eV
+with $\lambda=10.1$~Ha. Rank 44 therefore meets the tolerance in two of three penalized fits and is marginal for this
+channel; a converged fit, or rank 55, would be needed to guarantee it. One walk
 step then costs $3.59\times10^{3}$ Toffolis on 189 logical qubits, and the decision costs of aza-BDP-Br$_2$ in
-Table~5 of the main text, computed at rank 33 with $\lambda=17.3$~Ha, fall by a factor of 0.73. Each of the four costs was recomputed with the full model; they fall by the same
-factor because every term of a call (the walk steps of the ISC and S$_1$ filters) and the phase estimation scale with
-$\lambda'C_\mathrm{walk}$ ($13.7/20.8\times3.59/3.25=0.73$), and the call counts do not change. Phase estimation of
-S$_1$ (0.0006~eV), this fit (0.006~eV) and the TDA window (0.003~eV) add to 0.007~eV in quadrature, within the
-tolerance. The rate itself was checked on the same Hamiltonians: with the CASCI S$_1$, the first six triplets, the
-same spin--orbit integrals and line shape, a second penalized rank-44 fit ($\lambda=10.1$~Ha) reproduces the
-exact-CASCI rate to 10\% (S$_1$ and T$_2$ overlaps 0.99997 and 0.9997, $V_2$ within 0.4\%, T$_2-$S$_1$ within
-0.008~eV), whereas the penalized rank-33 fit ($\lambda=11.4$~Ha) gives 0.45 of it, with $V_2$ within 3\% but the
+Table~5 of the main text, computed at rank 33 with $\lambda=17.3$~Ha, fall by a factor of 0.73. Each of the four costs was recomputed with the full model; they fall by nearly the same
+factor because the dominant terms of a call (the walk steps of the ISC and S$_1$ filters) and the phase estimation
+scale with $\lambda'C_\mathrm{walk}$ (the trial-state loading, $C_\mathrm{SO}$ and the reflections do not, but are
+below 0.2\% of a call) ($13.7/20.8\times3.59/3.25=0.73$), and the call counts do not change. Phase estimation of
+S$_1$ (0.0006~eV), the fit of Table~\ref{tab:thc-aza} (0.006~eV) and the TDA window (0.003~eV) add to at most 0.0096~eV (linear sum; these
+errors are not independent random variables), within the tolerance; this bounds the errors of the quantum
+pipeline for a given Hamiltonian, not the error of the Hamiltonian itself. The rate itself was checked on the THC Hamiltonians: with the CASCI S$_1$, the first six triplets, the
+same spin--orbit integrals and line shape, the two repeated penalized rank-44 fits ($\lambda=10.1$~Ha) give 1.10 and
+1.21 times the exact-CASCI rate (S$_1$ and T$_2$ overlaps above 0.9997, $V_2$ within 0.4\% and 0.1\%, T$_2-$S$_1$ off by
+0.008 and 0.019~eV), whereas the penalized rank-33 fit ($\lambda=11.4$~Ha) gives 0.45 of it, with $V_2$ within 3\% but the
 T$_2-$S$_1$ gap off by 0.051~eV. The reference is the rate of the exact CASCI Hamiltonian, on which T$_2$ lies
 0.04~eV below S$_1$; the observable error therefore follows the gap error, as the tolerance analysis assumes. The larger windows of Table~4 of the main text are costed at rank $3N$; a near-resonant channel in them
 would need its own rank test.
@@ -141,8 +147,9 @@ would need its own rank test.
     \hline
     33 & 0 & 23.5--35.5 & $-0.016$ to $-0.021$ & $+0.032$ to $+0.049$ & 0.993 \\
     33 & $10^{-7}$ & 11.5 & $-0.021$ & $+0.027$ & -- \\
-    44 & 0 & 39.6--58.3 & $-0.001$ to $-0.002$ & $-0.001$ to $-0.009$ & 0.9995 \\
+    44 & 0 & 39.6--58.3 & $0.000$ to $-0.002$ & $-0.001$ to $-0.009$ & 0.9989 \\
     44 & $10^{-7}$ & 10.2 & $-0.002$ & $-0.006$ & 0.9999 \\
+    44 & $10^{-7}$ & 10.1 & $0.000$ & $-0.019$ & 0.9997 \\
     44 & $10^{-6}$ & 9.9 & $-0.002$ & $-0.013$ & 0.9999 \\
     55 & 0 & 74.4 & $-0.001$ & $+0.002$ & 0.9999 \\
     \hline
