@@ -59,6 +59,34 @@ Shifting the upper triplets by the correction of S$_1$ ($-0.36$ to $-0.77$~eV) o
 every dye and predicts $\Phi_T=0.37$--0.87 for the BODIPY core, BDP and aza-BDP-Ph$_4$, which show no ISC, even
 though it would bring I2-BDP-0 to $\Phi_T=0.73$ (0.76 measured).
 
+\paragraph{Character of the active orbitals.} Table~\ref{tab:window} compares the canonical (12e,11o) window with the
+AVAS $\pi$ selection.
+
+\begin{table}
+  \caption{Character of the (12e,11o) active orbitals: canonical RHF window (HOMO$-5$ to LUMO$+4$) versus
+  the AVAS $\pi$ selection. $\sum w_\pi$: weight on the 2p$_z$ space of the 11 dipyrrin atoms, summed over
+  the 11 orbitals (11 for a pure $\pi$ space); $n_\mathrm{I}$: orbitals with more than half their weight on
+  iodine; $\aso$ in cm$^{-1}$ with Hartree--Fock orbitals.}
+  \label{tab:window}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{canonical window} & \multicolumn{3}{c}{AVAS $\pi$ space} \\
+    Dye & $\sum w_\pi$ & $n_\mathrm{I}$ & $\aso$ & $\sum w_\pi$ & min $w_\pi$ (SA-CASSCF) & $\aso$ \\
+    \midrule
+    BODIPY core & 6.7 & 0 & 133   & 10.9 & 0.98 & 8 \\
+    BDP         & 5.2 & 0 & 27    & 10.7 & 0.90 & 7 \\
+    I-BDP       & 3.6 & 2 & 5579  & 10.7 & 0.90 & 80 \\
+    I2-BDP      & 2.5 & 4 & 8315  & 10.6 & 0.89 & 299 \\
+    I3-BDP      & 2.5 & 5 & 11421 & 10.6 & 0.89 & 304 \\
+    aza-BDP-Ph$_4$ & 2.9 & 0 & 13  & 10.6 & 0.86 & 12 \\
+    BDP-0       & 3.0 & 0 & 11    & 10.6 & 0.85 & 7 \\
+    I-BDP-0     & 2.2 & 1 & 2138  & 10.6 & 0.85 & 76 \\
+    I2-BDP-0    & 3.0 & 1 & 418   & 10.5 & 0.84 & 285 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \paragraph{$\pi$-space SC-NEVPT2 checks.} With def2-TZVP~\cite{Weigend2005} the SC-NEVPT2 S$_1$ of BDP and I2-BDP moves by $-0.02$ to
 $-0.03$~eV and their S$_1$--T$_1$ gaps by less than 0.01~eV. State averaging over three singlets and two triplets
 changes the gaps by $-0.02$ (BDP) and $-0.03$~eV (I2-BDP, 0.93~eV) and T$_2-$S$_1$ by less than 0.03~eV. On the B3LYP
