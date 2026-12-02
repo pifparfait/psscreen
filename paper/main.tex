@@ -94,6 +94,22 @@ yields, which previous BODIPY benchmarks of quantum methods did not include~\cit
 \subsection{Classical pipeline}
 \label{sec:pipeline}
 
+Figure~\ref{fig:workflow} summarizes the workflow: the classical pipeline gives the rates, the accuracy budget
+turns them into a target, and the quantum pipeline computes the same rate as a filtered expectation value and
+prices the decision.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{figures/workflow.pdf}
+  \caption{Workflow. (a) Classical pipeline from structure to screening decision. (b) Accuracy budget: gap errors
+  that keep $\kisc$ within a factor of 2 set the target for any method. (c) Quantum pipeline: one call prepares
+  S$_1$ of the active-space Hamiltonian, applies the block-encoded $\Hso$ and the QSVT filter
+  $P\approx\sqrt{\rho/\rho_\mathrm{max}}$ built from qubitized walk steps $W_H$ with phases $\phi_j$, and succeeds
+  with probability $p=\gamma^2\kisc/K'$; amplitude estimation repeats the call to estimate $p$, and hence $\kisc$,
+  at the confidence a decision needs.}
+  \label{fig:workflow}
+\end{figure}
+
 Structures are generated from SMILES with RDKit~\cite{RDKit} and MMFF94~\cite{Halgren1996} and optimized with
 GFN2-xTB~\cite{Bannwarth2019}. Electronic structure uses B3LYP~\cite{Becke1993,Stephens1994}/def2-SVP~\cite{Weigend2005}
 in PySCF~\cite{Sun2020}, with the def2 effective core potential for iodine. Singlets come from full TDDFT and

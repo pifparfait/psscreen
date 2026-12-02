@@ -127,7 +127,7 @@ that produces it.
 | Result | Script |
 |---|---|
 | Pipeline rates and yields (Table 2, Table S7); rate error budget (Table 1) | `validation/run_validation.py`, `screen.py`; windowed TDA test `tests/test_tdwin.py` |
-| Accuracy budget (Figure 1, Table S8) | `paper/analysis/accuracy_budget.py`, `paper/analysis/tolerance_curve.py` |
+| Accuracy budget (Figure 2, Table S8) | `paper/analysis/accuracy_budget.py`, `paper/analysis/tolerance_curve.py` |
 | Multimode line shape and tolerances (Section S12) | `paper/analysis/fcwd_multimode.py`, `paper/analysis/fcwd_table.py`, `paper/analysis/tolerance_multimode.py`, `paper/references/run_s0_hessian.py`, `paper/references/run_vertical_gradients.py` |
 | Adiabatic energies (Section S13) | `paper/references/run_adiabatic.py` |
 | All-electron SOC benchmark (Table S6) | `paper/references/run_soc_benchmark.py` |
@@ -136,8 +136,9 @@ that produces it.
 | Canonical-window and pi-space multireference (Table 3, Tables S2-S4, S17) | `paper/references/run_sa_nevpt2.py`, `paper/references/run_cas_sweep.py`, `paper/references/run_pi_cas.py` |
 | QSVT filter and full CAS(4,4) call (Table S5) | `psscreen/isc_filtered.py`, `paper/quantum/run_filtered_isc.py`, `paper/quantum/full_circuit_cas44.py` |
 | THC fit, one-norm and qubits | `paper/quantum/thc_error.py`, `paper/quantum/thc_regularized.py`, `paper/quantum/thc_pennylane_resources.py`, `paper/quantum/logical_qubits.py` |
-| Decision costs (Table 5, Figure 2, Table S9) | `paper/quantum/decision_cost.py`, `paper/quantum/degree_direct.py`, `paper/quantum/ae_demo.py`, `paper/quantum/cas_consistent_p.py`, `paper/quantum/alpha_so.py` |
+| Decision costs (Table 5, Figure 3, Table S9) | `paper/quantum/decision_cost.py`, `paper/quantum/degree_direct.py`, `paper/quantum/ae_demo.py`, `paper/quantum/cas_consistent_p.py`, `paper/quantum/alpha_so.py` |
 | Larger active spaces (Table 4) | `paper/quantum/active_space_scaling.py` |
+| Workflow figure (Figure 1) | `paper/analysis/workflow_figure.py` |
 | SI tables and structures | `paper/analysis/make_si_tables.py`, `paper/analysis/chart_structures.py` |
 
 ## License and citation
