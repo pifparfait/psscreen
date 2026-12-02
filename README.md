@@ -119,6 +119,26 @@ Results (one JSON per molecule, `ranking.md`, geometries) go to `screening/runs/
 holds heavy-atom variants of the validated BDP scaffold (Cl/Br/I), a distyryl-I2 red-shifted dye, and
 Br/I-substituted aza-BODIPYs. Rankings are predictions: the validation set has only four molecules.
 
+## Reproducing the paper
+
+The manuscript (`paper/main.tex`, SI `paper/si.tex`) names no scripts; this table maps each result to the code
+that produces it.
+
+| Result | Script |
+|---|---|
+| Pipeline rates and yields (Table 1, Table S7) | `validation/run_validation.py`, `screen.py`; windowed TDA test `tests/test_tdwin.py` |
+| Accuracy budget (Figure 1, Table S8) | `paper/analysis/accuracy_budget.py`, `paper/analysis/tolerance_curve.py` |
+| Multimode line shape and tolerances (Section S12) | `paper/analysis/fcwd_multimode.py`, `paper/analysis/fcwd_table.py`, `paper/analysis/tolerance_multimode.py`, `paper/references/run_s0_hessian.py`, `paper/references/run_vertical_gradients.py` |
+| Adiabatic energies (Section S13) | `paper/references/run_adiabatic.py` |
+| All-electron SOC benchmark (Table S6) | `paper/references/run_soc_benchmark.py` |
+| Upper-triplet treatment, TDA window (Tables S10-S11) | `paper/analysis/tn_shift_check.py`, `paper/references/run_tda_full.py`, `paper/analysis/tda_full_check.py` |
+| Functional and conformer dependence (Tables S12-S13) | `validation/run_xc_scan.py`, `validation/conformers.py`, `paper/analysis/xc_conformer_table.py` |
+| Canonical-window and pi-space multireference (Tables 2-3, S2-S4) | `paper/references/run_sa_nevpt2.py`, `paper/references/run_cas_sweep.py`, `paper/references/run_pi_cas.py` |
+| QSVT filter and full CAS(4,4) call (Table S5) | `psscreen/isc_filtered.py`, `paper/quantum/run_filtered_isc.py`, `paper/quantum/full_circuit_cas44.py` |
+| THC fit, one-norm and qubits | `paper/quantum/thc_error.py`, `paper/quantum/thc_regularized.py`, `paper/quantum/thc_pennylane_resources.py`, `paper/quantum/logical_qubits.py` |
+| Decision costs (Table 4, Figure 2, Table S9) | `paper/quantum/decision_cost.py`, `paper/quantum/degree_direct.py`, `paper/quantum/ae_demo.py`, `paper/quantum/cas_consistent_p.py`, `paper/quantum/alpha_so.py` |
+| SI tables and structures | `paper/analysis/make_si_tables.py`, `paper/analysis/chart_structures.py` |
+
 ## License and citation
 
 MIT License (see `LICENSE`). To cite the code, use `CITATION.cff` or the Zenodo archive of release v1.0.0:
