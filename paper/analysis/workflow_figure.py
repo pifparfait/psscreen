@@ -263,7 +263,7 @@ x_end = x + 0.8
 ax.add_patch(FancyBboxPatch((x_start, ys0 - 2.2), x_end - x_start, yq["anc"] + 3.4 - ys0 + 2.2,
                             boxstyle="round,pad=0,rounding_size=1.2", fc="none", ec=COL["qu"], lw=0.6,
                             ls=(0, (3, 1.5)), zorder=4))
-ax.text((x_start + x_end) / 2, ys0 - 3.2, r"QSVT polynomial of degree $d\sim\lambda/\Delta$:  $d\,C_\mathrm{walk}$ Toffolis",
+ax.text((x_start + x_end) / 2, ys0 - 3.2, r"QSVT polynomial of degree $d\sim\lambda'/\Delta$:  $d\,C_\mathrm{walk}$ Toffolis",
         ha="center", va="top", fontsize=5.3, color=COL["qu"])
 
 
@@ -276,7 +276,7 @@ def meter(xm, ym):
 
 for k in ("anc", "so"):
     meter(xR - 9, yq[k])
-ax.text(xR - 5.5, yq["sys"] + 0.2, "success if both\nancillas read 0:\nprobability $p$", ha="center", va="center",
+ax.text(xR - 5.5, yq["sys"] + 0.2, "success if the S$_1$\nflag and both\nancillas read 0:\nprobability $p$", ha="center", va="center",
         fontsize=5.2, color=COL["qu"], bbox=dict(fc="white", ec="none", pad=0.6), zorder=6)
 
 OUT.mkdir(parents=True, exist_ok=True)
