@@ -120,7 +120,10 @@ penalty, rank 44 gives 0.006~eV (a factor of 1.3 in this channel's rate) with $\
 Table~\ref{tab:thc-aza}, but the penalized fits are not reproducible to that level: the fit and its rate are
 start- and run-dependent because the optimizer stops at the iteration limit, and two repeats give 0.008 and 0.019~eV
 with $\lambda=10.1$~Ha. Rank 44 therefore meets the tolerance in two of three penalized fits and is marginal for this
-channel; a converged fit, or rank 55, would be needed to guarantee it. One walk
+channel; a converged fit or a higher rank, followed by explicit verification of the gap and of the ISC observable,
+would be needed to establish that the tolerance is met. The 0.0096~eV sum below refers to the selected fit; with the
+least favourable repeat (0.019~eV) it is 0.023~eV, above the tolerance, and the 0.73 cost factor is a scenario for the
+selected fit. One walk
 step then costs $3.59\times10^{3}$ Toffolis on 189 logical qubits, and the decision costs of aza-BDP-Br$_2$ in
 Table~5 of the main text, computed at rank 33 with $\lambda=17.3$~Ha, fall by a factor of 0.73. Each of the four costs was recomputed with the full model; they fall by nearly the same
 factor because the dominant terms of a call (the walk steps of the ISC and S$_1$ filters) and the phase estimation

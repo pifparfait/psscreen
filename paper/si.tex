@@ -204,8 +204,8 @@ model but below 0.02\% of a call, so it does not change any reported cost.
 functions (an assumption), so that the triplet components that a spin-free eigenstate filter cannot reject are
 absent by construction, followed by an eigenstate filter~\cite{LinTong2020} for a 0.5~eV S$_1$--S$_2$ gap
 to precision $\varepsilon_\mathrm{S}=\min(10^{-3},\varepsilon/2)$ ($C_{\mathrm{S}_1}=2.6\times10^{7}$ Toffolis at $\varepsilon_\mathrm{S}=10^{-3}$, $4.7\times10^{7}$ for the D1 precision of I2-BDP). Residual singlets carry an amplitude of at most $\varepsilon_\mathrm{S}$ and filtered spin--orbit vectors of norm $\le1$, so they bias $p$ by less than $r/8$. The filter succeeds with probability $\gamma^2$, the overlap of
-the trial state with S$_1$ (assumed 0.5); its flag is part of the good state, so the estimators see $\gamma^2p$
-and the number of calls scales as $1/\gamma$. For two trial states that are built without knowledge of S$_1$, the
+the trial state with S$_1$ (assumed 0.5); its flag is part of the good state, so with $q=\kisc/K'$ the estimators see
+$p=\gamma^2q$ (eq~3 of the main text) and the number of calls scales as $1/\gamma$. For two trial states that are built without knowledge of S$_1$, the
 lowest excited singlet of the active-space Hamiltonian restricted to the single (CIS, 61 determinants) or single and
 double excitations (CISD, 1261 determinants) of the closed-shell reference, the overlap with the CASCI(12e,11o) S$_1$
 is $\gamma^2=0.78$, 0.88 and 0.86 (CIS) and 0.96, 0.98 and 0.98 (CISD) for the BODIPY core, I2-BDP and
@@ -293,8 +293,8 @@ is block-encoded in a randomly rotated basis, and phases are computed by fixed-p
 the simulations $E_c$ is the lowest eigenvalue of the three $M_S$ sectors minus 1~mHa and
 $\alpha=1.01\,(E_\mathrm{max}-E_c)$ from their exact spectra, so every eigenvalue maps to $0<x<0.99$; the target is
 scaled by 0.98 so that $\lvert P\rvert\le1$ on $[-1,1]$ (the simulated success probabilities are divided by
-$0.98^2$ to recover $\kisc$; the cost model assumes an unscaled target, since a factor $0.98^2$ in $p$ changes the
-number of calls by 1\%), and the degree is doubled until the maximum error on
+$0.98^2$ to recover $\kisc$; the cost model assumes an unscaled target, since a factor $0.98^2$ in $p$ raises the
+number of calls by 2.0\% for amplitude estimation and 4.1\% for sampling at fixed relative precision), and the degree is doubled until the maximum error on
 $[-1,1]$ is below $2\times10^{-3}$ (achieved errors $10^{-8}$--$1.1\times10^{-5}$). The phases are regenerated
 deterministically from the Chebyshev coefficients. The simulations
 use 6--11 wires per $M_S$ sector and polynomial degrees 3324--8000 (Table~\ref{tab:filter}). A test with two triplets at

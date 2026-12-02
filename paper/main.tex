@@ -38,8 +38,8 @@ amplitude estimation, resource estimation}
 % ---------------------------------------------------------------------------------------------
 \begin{abstract}
 Quantum algorithms have been proposed for screening triplet photosensitizers, but the excited-state accuracy
-that a screening decision requires, and what that decision costs on a fault-tolerant computer, have not been
-quantified. We address both for boron-dipyrromethene (BODIPY) dyes with measured photophysics. With
+that a rate-based screening decision requires, and what that decision costs on a fault-tolerant computer, remain
+insufficiently quantified. We address both for boron-dipyrromethene (BODIPY) dyes with measured photophysics. With
 a Marcus--Levich--Jortner line shape, a factor-2 intersystem-crossing (ISC) rate requires singlet--triplet gaps
 accurate to 0.06--0.08~eV, and to 0.016~eV when a near-resonant upper triplet carries the rate, as it does for the
 top computational candidate of a screening round. A B3LYP/$\Delta$SCF pipeline reproduces the measured S$_1$--T$_1$ gaps of the compact iodinated
@@ -48,13 +48,13 @@ line shape, not the gaps, limit its accuracy. SA-CASSCF/SC-NEVPT2 in a (12e,11o)
 by about 0.35~eV.
 We write the golden-rule rate as a QSVT spectral filter and cost the screening decision with
 tensor-hypercontraction qubitization, for a Hamiltonian that reproduces the target rates: deciding the
-triplet-yield class, with a factor-2 indifference zone, costs $10^{11}$--$7\times10^{14}$ Toffolis, set by the ratio
+triplet-yield class, with a factor-2 indifference zone, has an estimated cost of $10^{11}$--$7\times10^{14}$ Toffolis, set by the ratio
 of the Franck--Condon-weighted coupling to the spin--orbit block-encoding norm; with the rates of the bare
 active-space Hamiltonian the rate-estimation costs are up to 47 times higher or 6 times lower, so Hamiltonian fidelity
 sets the cost as well as the answer. Amplitude estimation is 4--270 times cheaper than sampling for the class
 decision of heavy-atom dyes, and a channel-resolved route is 8--21 times cheaper than the filter for rate
 estimation when the dominant channel is known. Extrapolated to
-(40e,40o) windows at fixed effective coupling, a 20\% rate estimate costs $4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits for the modelled registers, two to three
+(40e,40o) windows at fixed effective coupling, a 20\% rate estimate requires an estimated $4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits for the modelled registers, two to three
 orders of magnitude more than in (12e,11o).
 \end{abstract}
 
@@ -210,9 +210,10 @@ walk step come from PennyLane's THC estimator, with the precision rules of ref~\
 \label{sec:decision-method}
 
 We cost two decisions per dye at confidence 0.95: (D1) $\kisc$ to 20\% statistical error, with the deterministic
-biases of the filter polynomial, the S$_1$ preparation and the phase estimation held to 10\% together (Section~S4);
+biases of the filter polynomial, the S$_1$ preparation and the phase estimation bounded by about 10\% in total (10.06\%, Section~S4);
 the estimate then lies within $[0.72,1.32]$ of the model rate, which leaves a factor of 1.44 of a symmetric factor-2
-budget for the physical model. D1 is conditional on a known $\gamma^2$ (Section~S4). (D2) is
+budget for the physical model. Both decisions are conditional on a known preparation overlap $\gamma^2$ (Section~S4); an uncertain $\gamma^2$ also
+shifts the probability threshold that D2 compares against. (D2) is
 whether $\Phi_T>0.5$, with a factor-2 indifference zone. One call costs $C_{\mathrm{S}_1}+C_\mathrm{SO}+d\,C_\mathrm{walk}$,
 with the filter degree $d$ computed for our Chebyshev filters. Calls are counted for direct sampling
 (Dagum--Karp--Luby--Ross~\cite{Dagum2000} for D1, Wald's sequential test~\cite{Wald1945} for D2), MLAE and canonical
@@ -402,9 +403,10 @@ on 193 logical qubits (131--374 depending on angle loading), the filter needs $4
 one D1 call costs $1.7$--$2.5\times10^{8}$ Toffolis on about 200 qubits, the same order as the gap-free proxy per
 shot~\cite{Zhou2026PRA}. For aza-BDP-Br$_2$ rank 33 misses the 0.016~eV tolerance of the near-resonant gap
 (0.027~eV); rank 44 is marginal: three penalized fits, which stop at the iteration limit, give 0.006, 0.008 and
-0.019~eV, with root order and couplings unchanged, and reproduce the CASCI rate to 10--21\% where rank 33 gives
-0.45 of it. Its one-norm of 10.1--10.2~Ha
-lowers each of that dye's decision costs, recomputed with the full model, by a factor of 0.73 (Section~S13); Table~\ref{tab:decision} keeps rank 33 for every
+0.019~eV, with root order unchanged, and the two repeated fits for which the rate was evaluated reproduce the CASCI
+rate to 10--21\% (couplings within 0.4\%) where rank 33 gives 0.45 of it. For the selected fit (0.006~eV,
+$\lambda=10.2$~Ha), each of that dye's decision costs, recomputed with the full model, falls by a factor of 0.73
+(Section~S13), a scenario for that fit rather than a property of every rank-44 fit; Table~\ref{tab:decision} keeps rank 33 for every
 dye as a common reference.
 
 \subsubsection{Cost of a screening decision}
