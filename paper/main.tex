@@ -50,8 +50,9 @@ We write the golden-rule rate as a QSVT spectral filter and cost the screening d
 tensor-hypercontraction qubitization: $10^{11}$--$6\times10^{14}$ Toffolis for the triplet-yield class, set by
 the ratio of the rate to the spin--orbit block-encoding norm. Amplitude estimation is 4--140 times cheaper than
 sampling for heavy-atom dyes, and a channel-resolved route is 12--28 times cheaper than the filter when one
-channel dominates. Because classical CASCI solves this active space in minutes, the costs show what sets the
-price of a decision, not a quantum advantage.
+channel dominates. In (40e,40o) windows, beyond exact classical solution, a decision costs
+$4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits, two to three orders of magnitude more than
+in (12e,11o).
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------
@@ -386,6 +387,31 @@ contribute or the channels are not known in advance. The D1 costs of the filter 
 $3.8\times10^{10}$ Toffolis of the gap-free estimate of ref~\citenum{Zhou2026PRA}, which targets a fixed additive
 precision and cannot decide D2 without calibration, and overlap the lower end of those for photochemical
 yields~\cite{Eklund2026}.
+
+\paragraph{Larger active spaces.} The (12e,11o) Hamiltonians are solved exactly by classical CASCI, so their costs
+show what sets the price of a decision, not an advantage. In canonical (24e,24o) and (40e,40o) windows, with
+$10^{12.9}$ and $10^{22.3}$ determinants, the THC one-norm grows 4--13-fold, the walk step 2.3--4.2-fold and
+$\aso$ 1.3--9-fold, so a D1 decision costs $4\times10^{14}$--$2\times10^{16}$ Toffolis on 380--450 logical qubits
+(Table~\ref{tab:scaling}). Two to three orders of magnitude in cost buy seventeen in determinant count; the coupling
+$V_\mathrm{eff}$ is held at its pipeline value.
+
+\begin{table}
+  \caption{Decision cost beyond exact CASCI (canonical windows, B3LYP orbitals, THC rank $3N$). $\lambda$: THC
+  one-norm, logical qubits and $C_\mathrm{walk}$ (Toffolis per walk step) for I2-BDP; D1 with MLAE, scaled from (12e,11o) by
+  $\lambda C_\mathrm{walk}\aso$ at fixed $V_\mathrm{eff}$.}
+  \label{tab:scaling}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    & & & & & \multicolumn{2}{c}{$\aso$ (cm$^{-1}$)} & \multicolumn{2}{c}{D1 (Toffolis)} \\
+    Window & $\log_{10}$ dets & qubits & $C_\mathrm{walk}$ & $\lambda$ (Ha) & I2-BDP & aza-BDP-Br$_2$ & I2-BDP & aza-BDP-Br$_2$ \\
+    \midrule
+    (12e,11o) & 5.3 & 189 & 3241 & 13 & 12006 & 855 & $1.8\times10^{14}$ & $7.2\times10^{12}$ \\
+    (24e,24o) & 12.9 & 384 & 7603 & 53 & 16088 & 4206 & $2.4\times10^{15}$ & $4.3\times10^{14}$ \\
+    (40e,40o) & 22.3 & 438 & 13740 & 151 & 22423 & 7540 & $1.7\times10^{16}$ & $3.6\times10^{15}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{table}
   \caption{Decision-level cost (Toffolis), (12e,11o) canonical window with B3LYP orbitals, THC
