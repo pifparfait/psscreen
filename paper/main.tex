@@ -47,12 +47,12 @@ but not for a $\pi$-extended one, and an error budget of its rate shows that the
 line shape, not the gaps, limit its accuracy. SA-CASSCF/SC-NEVPT2 in a (12e,11o) $\pi$ space misses the gap target
 by about 0.35~eV.
 We write the golden-rule rate as a QSVT spectral filter and cost the screening decision with
-tensor-hypercontraction qubitization: $10^{11}$--$6\times10^{14}$ Toffolis for the triplet-yield class, set by
-the ratio of the rate to the spin--orbit block-encoding norm. Amplitude estimation is 4--140 times cheaper than
-sampling for heavy-atom dyes, and a channel-resolved route is 12--28 times cheaper than the filter when one
-channel dominates. In (40e,40o) windows, beyond exact classical solution, a decision costs
-$4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits, two to three orders of magnitude more than
-in (12e,11o).
+tensor-hypercontraction qubitization, for a Hamiltonian that reproduces the target rates: deciding the
+triplet-yield class costs $10^{11}$--$6\times10^{14}$ Toffolis, set by the ratio of the rate to the spin--orbit
+block-encoding norm. Amplitude estimation is 4--140 times cheaper than sampling for heavy-atom dyes, and a
+channel-resolved route is 12--29 times cheaper than the filter when one channel dominates. In (40e,40o) windows a
+20\% rate estimate costs $4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits, two to three
+orders of magnitude more than in (12e,11o).
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------
@@ -171,9 +171,11 @@ expectation value of a function of the Hamiltonian,
   \lvert\chi\rangle = \Hso\lvert\mathrm{S}_1\rangle ,
   \label{eq:filter}
 \end{equation}
-a spectral filter~\cite{Roggero2020,Rall2020} that we implement with QSVT as an even Chebyshev polynomial
-$P\approx\sqrt{\rho/\rho_\mathrm{max}}$, so that the circuit succeeds with probability
-$\langle\chi\rvert P^2\lvert\chi\rangle$ (Section~S5). Unlike the gap-free proxy of ref~\citenum{Zhou2026PRA}, it
+a spectral filter~\cite{Roggero2020,Rall2020}. Because $\Hso$ is a rank-1 spin tensor, $\lvert\chi\rangle$ has only
+triplet components, so the expectation value runs over the triplet manifold. We apply QSVT to
+$(\hat H-E_c)/\lambda'$ with $E_c$ below the spectrum, so that every eigenvalue maps to $x\ge0$ and an even Chebyshev
+polynomial $P(x)\approx\sqrt{\rho(\lambda'x+E_c-E_{\mathrm{S}_1})/\rho_\mathrm{max}}$ represents the asymmetric
+line shape; the circuit succeeds with probability $\langle\chi\rvert P^2\lvert\chi\rangle$ (Section~S5). Unlike the gap-free proxy of ref~\citenum{Zhou2026PRA}, it
 contains the Franck--Condon weighting of each channel.
 
 \paragraph{State preparation, spin--orbit encoding and estimation.} S$_1$ is prepared by a spin-adapted trial
@@ -201,8 +203,9 @@ whether $\Phi_T>0.5$, with a factor-2 indifference zone. One call costs $C_{\mat
 with the filter degree $d$ computed for our Chebyshev filters. Calls are counted for direct sampling
 (Dagum--Karp--Luby--Ross~\cite{Dagum2000} for D1, Wald's sequential test~\cite{Wald1945} for D2), MLAE and canonical
 estimation, and for a channel-resolved route: phase estimation of each triplet carrying at least 1\% of $\kisc$ and
-amplitude estimation of its coupling. Inputs are the pipeline rates and the $\aso$ of the canonical window, i.e.\ a
-machine that reproduces the pipeline (Section~S4).
+amplitude estimation of its coupling. Inputs are the pipeline rates and the $\aso$ of the canonical window: the
+costs are conditional on a Hamiltonian that reproduces the target rates, and we also give self-consistent costs
+with the CASCI rates of the same Hamiltonian (Section~S4).
 
 \subsection{Benchmark dyes}
 
@@ -302,7 +305,8 @@ errors up to 0.4~eV. Two candidates, Br2-BDP and aza-BDP-IPh$_2$, sit at $\Phi_T
 
 \paragraph{The top screening candidate is the most fragile prediction.} The 2,6-dibromo aza-BODIPY
 (aza-BDP-Br$_2$, $\Phi_T=0.97$) owes its rate to an uphill S$_1\to$T$_2$ channel (T$_2$ 0.11~eV above S$_1$,
-47~cm$^{-1}$). Its factor-2 tolerance is 0.016~eV, of order $k_BT\ln2=0.018$~eV as for any uphill channel, and
+47~cm$^{-1}$). Its factor-2 tolerance is 0.016~eV, close to $k_BT\ln2=0.018$~eV, the limit for an uphill channel whose rate is
+dominated by the Boltzmann factor; with a broader line shape it relaxes (Section~S12), and
 $\Phi_T$ drops below 0.5 if T$_2$ is 0.08~eV higher (Section~S12). A gap-free S$_1$--T$_1$ proxy would rank aza-BDP-Br$_2$ ($V_1^2=1.8$~cm$^{-2}$) below aza-BDP-IPh$_2$ (26~cm$^{-2}$) and
 Br2-BDP (8.6~cm$^{-2}$), the opposite of the golden-rule order.
 
@@ -360,7 +364,9 @@ S$_1$ by 1.2--2.3~eV.
 
 In CAS(4,4) and CAS(6,6) the simulated QSVT circuit reproduces the exact golden-rule rate within 0.03\%
 (Table~S5), and a complete call for the BODIPY core in CAS(4,4) on 15 qubits succeeds with probability
-$9.10\times10^{-7}$, within 0.4\% of the cost model. On active-space energies, however, S$_1$ lies 2.3--2.8~eV
+$9.10\times10^{-7}$, within 0.4\% of the cost model. For two triplets at $\mp\Delta$ from S$_1$ the circuit returns
+$\rho(-\Delta)$ and $\rho(+\Delta)$ separately, to $10^{-5}$ relative for $\Delta=0.11$~eV, where they differ
+77-fold, so the even polynomial resolves uphill and downhill channels. On active-space energies, however, S$_1$ lies 2.3--2.8~eV
 above T$_1$ and the iodine-free core ($2.5\times10^{8}$~s$^{-1}$) ranks above I2-BDP ($4.2\times10^{6}$~s$^{-1}$):
 the observable is right, the Hamiltonian is not.
 
@@ -392,10 +398,14 @@ $1\times10^{12}$--$1\times10^{14}$ for the heavy-atom dyes outside the indiffere
 cheaper than sequential sampling, because certifying a small $p$ against a threshold $p_\mathrm{th}$ takes about
 $1/p_\mathrm{th}$ samples but $1/\sqrt{p_\mathrm{th}}$ calls. Br2-BDP and aza-BDP-IPh$_2$ lie inside the zone, and the
 test stops after $1\times10^{14}$ and $6\times10^{14}$ Toffolis with either class. At $10^{6}$ Toffolis per second a
-D1 estimate for I2-BDP takes about 6 years.
+D1 estimate for I2-BDP takes about 6 years. With the call budgets of the model, simulated MLAE meets the 20\%
+target in at least 99.5\% of 400 runs for $p=10^{-3}$--$10^{-9}$ (Section~S4). With the CASCI(12e,11o) rates of the
+same Hamiltonian instead of the pipeline rates, $p$ is 1250 times smaller for I2-BDP and 27 times larger for
+aza-BDP-Br$_2$, and the D1 cost becomes $6\times10^{15}$ and $1.4\times10^{12}$ Toffolis: the self-consistent cost of a
+Hamiltonian that ranks the dyes wrongly.
 
 \paragraph{A channel-resolved route is cheaper here.} In every ISC-active dye one channel carries more than 99\% of
-the rate, and phase estimation of that triplet plus amplitude estimation of its coupling costs 12--28 times less
+the rate, and phase estimation of that triplet plus amplitude estimation of its coupling costs 12--29 times less
 than the filter for D1 ($4\times10^{11}$--$8\times10^{13}$ Toffolis). The filter is preferable when many triplets
 contribute or the channels are not known in advance. The D1 costs of the filter are $10^{2}$--$10^{5}$ times the
 $3.8\times10^{10}$ Toffolis of the gap-free estimate of ref~\citenum{Zhou2026PRA}, which targets a fixed additive
@@ -406,12 +416,14 @@ yields~\cite{Eklund2026}.
 show what sets the price of a decision, not an advantage. In canonical (24e,24o) and (40e,40o) windows, with
 $10^{12.9}$ and $10^{22.3}$ determinants, the THC one-norm grows 4--13-fold, the walk step 2.3--4.2-fold and
 $\aso$ 1.3--9-fold, so a D1 decision costs $4\times10^{14}$--$2\times10^{16}$ Toffolis on 380--450 logical qubits
-(Table~\ref{tab:scaling}). Two to three orders of magnitude in cost buy seventeen in determinant count; the coupling
-$V_\mathrm{eff}$ is held at its pipeline value.
+(Table~\ref{tab:scaling}); the coupling $V_\mathrm{eff}$ is held at its pipeline value. The determinant count
+measures the cost of exact diagonalization, not of the best classical method: DMRG~\cite{White1992} or selected
+CI~\cite{Holmes2016} reach such windows approximately, so the comparison shows how the quantum cost scales, not an
+advantage.
 
 \begin{table}
   \caption{Decision cost beyond exact CASCI (canonical windows, B3LYP orbitals, THC rank $3N$). $\lambda$: THC
-  one-norm, logical qubits and $C_\mathrm{walk}$ (Toffolis per walk step) for I2-BDP; D1 with MLAE, scaled from (12e,11o) by
+  one-norm, I2-BDP / aza-BDP-Br$_2$; logical qubits and $C_\mathrm{walk}$ (Toffolis per walk step), equal for both; D1 with MLAE, scaled from (12e,11o) by
   $\lambda C_\mathrm{walk}\aso$ at fixed $V_\mathrm{eff}$.}
   \label{tab:scaling}
   \small\setlength{\tabcolsep}{4pt}
@@ -420,9 +432,9 @@ $V_\mathrm{eff}$ is held at its pipeline value.
     & & & & & \multicolumn{2}{c}{$\aso$ (cm$^{-1}$)} & \multicolumn{2}{c}{D1 (Toffolis)} \\
     Window & $\log_{10}$ dets & qubits & $C_\mathrm{walk}$ & $\lambda$ (Ha) & I2-BDP & aza-BDP-Br$_2$ & I2-BDP & aza-BDP-Br$_2$ \\
     \midrule
-    (12e,11o) & 5.3 & 189 & 3241 & 13 & 12006 & 855 & $1.8\times10^{14}$ & $7.2\times10^{12}$ \\
-    (24e,24o) & 12.9 & 384 & 7603 & 53 & 16088 & 4206 & $2.4\times10^{15}$ & $4.3\times10^{14}$ \\
-    (40e,40o) & 22.3 & 438 & 13740 & 151 & 22423 & 7540 & $1.7\times10^{16}$ & $3.6\times10^{15}$ \\
+    (12e,11o) & 5.3 & 189 & 3241 & 13 / 11 & 12006 & 855 & $1.8\times10^{14}$ & $7.2\times10^{12}$ \\
+    (24e,24o) & 12.9 & 384 & 7603 & 53 / 56 & 16088 & 4206 & $2.4\times10^{15}$ & $4.3\times10^{14}$ \\
+    (40e,40o) & 22.3 & 438 & 13740 & 151 / 144 & 22423 & 7540 & $1.7\times10^{16}$ & $3.6\times10^{15}$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -480,8 +492,10 @@ encoding and shrinks if only the heavy-atom one-centre terms are encoded; $\lVer
 off-resonant weight, which only a channel-resolved route avoids.
 
 \paragraph{Limitations.} Nine dyes from one family and three measured ISC rates, two for nearly identical
-dyes; no coupled-cluster reference for the near-resonant gaps; def2-SVP, GFN2-xTB geometries and the gas phase; and
-a cost model built on pipeline rates, an assumed trial-state overlap and the one-norm of the BODIPY core.
+dyes; no coupled-cluster reference for the near-resonant gaps, on which the top candidate rests; def2-SVP, GFN2-xTB geometries and the gas phase; and
+a cost model built on pipeline rates, an assumed trial-state overlap and the one-norm of the BODIPY core. A classical
+spectral filter (e.g.\ Lanczos on the same Hamiltonian) evaluates the same observable; the quantum costs matter only
+where such methods cannot reach the budget.
 
 % ---------------------------------------------------------------------------------------------
 \section{Conclusions}

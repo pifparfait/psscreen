@@ -138,6 +138,8 @@ that produces it.
 | THC fit, one-norm and qubits | `paper/quantum/thc_error.py`, `paper/quantum/thc_regularized.py`, `paper/quantum/thc_pennylane_resources.py`, `paper/quantum/logical_qubits.py` |
 | Decision costs (Table 5, Figure 3, Table S9) | `paper/quantum/decision_cost.py`, `paper/quantum/degree_direct.py`, `paper/quantum/ae_demo.py`, `paper/quantum/cas_consistent_p.py`, `paper/quantum/alpha_so.py` |
 | Larger active spaces (Table 4) | `paper/quantum/active_space_scaling.py` |
+| QSVT asymmetric-spectrum test, MLAE coverage (Sections S4-S5) | `paper/quantum/parity_test.py`, `paper/quantum/mlae_coverage.py` |
+| Self-consistent CASCI rates and costs (Section S4) | `paper/quantum/cas_consistent_p.py` |
 | Workflow figure (Figure 1) | `paper/analysis/workflow_figure.py` |
 | SI tables and structures | `paper/analysis/make_si_tables.py`, `paper/analysis/chart_structures.py` |
 

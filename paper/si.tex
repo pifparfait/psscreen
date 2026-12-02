@@ -209,6 +209,17 @@ canonical totals next to the MLAE ones. For a campaign of $N$ dyes with a family
 estimation needs 2.5 times more runs for $N=100$; for MLAE the tail of the error distribution has not been
 characterized.
 
+\paragraph{MLAE coverage.} For $p=10^{-3}$, $10^{-5}$, $10^{-7}$ and $10^{-9}$ we ran MLAE 400 times with the
+exponential schedule (100 shots per depth) and the smallest schedule that meets the D1 call budget of the model
+(1.2--1.9 times that budget, because the depths double). The estimate was within 20\% of $p$ in 100\%, 100\%, 99.5\%
+and 100\% of the runs; the 95th-percentile constant $\varepsilon_\mathrm{rel}\sqrt p\,N_\mathrm{calls}$ is 33--52,
+against 45 in the model, so the MLAE totals carry an uncertainty of about 20\%.
+
+\paragraph{Self-consistent costs.} With the rates of the canonical CASCI(12e,11o) Hamiltonian that the costs refer to
+(exact eigenstates, the same $\Hso$ and line shape), $\kisc$ is $5.5\times10^{6}$ (I2-BDP), $3.3\times10^{11}$
+(aza-BDP-Br$_2$) and 20~s$^{-1}$ (BODIPY core), $p$ is $4.9\times10^{-11}$, $5.9\times10^{-4}$ and
+$6.4\times10^{-13}$, and the D1 MLAE cost is $6.3\times10^{15}$, $1.4\times10^{12}$ and $9\times10^{16}$ Toffolis.
+
 \section{QSVT filter implementation and additional data}
 \label{sec:si-filter}
 
@@ -217,7 +228,11 @@ is applied to the block-encoded $(\hat H-E_c)/\alpha$, with $E_c$ below the spec
 polynomial suffices. The real part is obtained from a linear combination of two QSVT sequences with phases
 $\pm\phi$ (QSVT~\cite{Gilyen2019} with phase-controlled projectors in PennyLane). Each $M_S$ sector of the active-space Hamiltonian
 is block-encoded in a randomly rotated basis, and phases are computed by fixed-point iteration~\cite{Dong2021}. The simulations
-use 6--11 wires per $M_S$ sector and polynomial degrees 3324--8000 (Table~\ref{tab:filter}).
+use 6--11 wires per $M_S$ sector and polynomial degrees 3324--8000 (Table~\ref{tab:filter}). A test with two triplets at
+$E_{\mathrm{S}_1}\mp\Delta$ and two spectator levels that set the normalization returns $\rho(-\Delta)$ and
+$\rho(+\Delta)$ separately (relative error $10^{-5}$ for $\Delta=0.11$~eV, ratio 77; $\Delta=0.30$~eV, ratio
+$4.6\times10^{6}$, error 0.4\% on the small channel); for probabilities below about $10^{-14}$ the polynomial error
+($6\times10^{-5}$ in amplitude at degree 284) sets a floor.
 
 \begin{figure}
   \centering
