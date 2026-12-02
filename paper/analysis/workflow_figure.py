@@ -173,8 +173,8 @@ card(4, y2, 27, hq, "qu", "Active space",
      "CAS(12e,11o)\nto (40e,40o)\n\nTHC qubitization\n$\\lambda$, $C_\\mathrm{walk}$", body_y=y2 + hq - 7.2, fs=5.7)
 card(35, y2, 36, hq, "qu", "Prepare S$_1$, apply $\\hat H_\\mathrm{SO}$",
      "trial state + eigenstate\nfilter ($\\gamma^2$), QPE for $E_{\\mathrm{S}_1}$\n\n"
-     "$|\\chi\\rangle=\\hat H_\\mathrm{SO}|\\mathrm{S}_1\\rangle/\\alpha_\\mathrm{SO}$", body_y=y2 + hq - 7.2, fs=5.7)
-card(75, y2, 52, hq, "qu", "QSVT filter of $\\hat H-E_{\\mathrm{S}_1}$")
+     "$|\\bar\\chi\\rangle=\\hat H_\\mathrm{SO}|\\mathrm{S}_1\\rangle/\\alpha_\\mathrm{SO}$", body_y=y2 + hq - 7.2, fs=5.7)
+card(75, y2, 52, hq, "qu", "QSVT filter of $(\\hat H-E_c)/\\lambda'$")
 fp = inset(84, y2 + 5.4, 39, 12.0)
 rng = np.random.default_rng(3)
 e_n = np.array([-0.61, -0.95, -0.38, 0.11, 0.42, 0.66, -1.25, 0.88])
