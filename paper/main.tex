@@ -101,12 +101,15 @@ prices the decision.
 \begin{figure}
   \centering
   \includegraphics[width=\textwidth]{figures/workflow.pdf}
-  \caption{Workflow. (a) Classical pipeline from structure to screening decision. (b) Accuracy budget: gap errors
-  that keep $\kisc$ within a factor of 2 set the target for any method. (c) Quantum pipeline: one call prepares
-  S$_1$ of the active-space Hamiltonian, applies the block-encoded $\Hso$ and the QSVT filter
-  $P\approx\sqrt{\rho/\rho_\mathrm{max}}$ built from qubitized walk steps $W_H$ with phases $\phi_j$, and succeeds
-  with probability $p=\gamma^2\kisc/K'$; amplitude estimation repeats the call to estimate $p$, and hence $\kisc$,
-  at the confidence a decision needs.}
+  \caption{Workflow. (a) Classical pipeline from structure to screening decision; the MLJ density of states
+  $\rho$ is shown for the line-shape parameters of eq~\ref{eq:mlj}. (b) Accuracy budget: the rate of an inverted
+  (S$_1\to$T$_1$, $\Delta E=-0.61$~eV) and an uphill (S$_1\to$T$_2$, $+0.11$~eV) channel as a function of the gap
+  error; errors that keep $\kisc$ within a factor of 2 (shaded) set the target for any method. (c) Quantum
+  pipeline: one call prepares S$_1$, applies the block-encoded $\Hso$ and the QSVT filter
+  $P\approx\sqrt{\rho/\rho_\mathrm{max}}$, built from qubitized walk steps $W_H$ and phases $\phi_j$, which keeps the
+  near-resonant part of $\lvert\chi\rangle$ (illustrative triplet weights, grey; kept part, purple). The call
+  succeeds with probability $p=\gamma^2\kisc/K'$, which amplitude estimation resolves with quadratically fewer
+  calls than sampling.}
   \label{fig:workflow}
 \end{figure}
 
