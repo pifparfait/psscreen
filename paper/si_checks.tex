@@ -118,8 +118,10 @@ is the only effect on the rate. The unregularized fits stop at the iteration lim
 misses the tolerance in every fit, rank 44 meets it in both runs, and rank 55 reaches 0.002~eV. With the one-norm
 penalty, rank 44 keeps the error at 0.006~eV (a factor of 1.3 in this channel's rate) with $\lambda=10.2$~Ha; one walk
 step then costs $3.59\times10^{3}$ Toffolis on 189 logical qubits, and the decision costs of aza-BDP-Br$_2$ in
-Table~5 of the main text, computed at rank 33 with $\lambda=17.3$~Ha, fall by a factor of 0.73. Phase estimation of
-S$_1$ (0.003~eV), this fit (0.006~eV) and the TDA window (0.003~eV) add to 0.007~eV in quadrature, within the
+Table~5 of the main text, computed at rank 33 with $\lambda=17.3$~Ha, fall by a factor of 0.73. Each of the four costs was recomputed with the full model; they fall by the same
+factor because every term of a call (the walk steps of the ISC and S$_1$ filters) and the phase estimation scale with
+$\lambda'C_\mathrm{walk}$ ($13.7/20.8\times3.59/3.25=0.73$), and the call counts do not change. Phase estimation of
+S$_1$ (0.0006~eV), this fit (0.006~eV) and the TDA window (0.003~eV) add to 0.007~eV in quadrature, within the
 tolerance. The rate itself was checked on the same Hamiltonians: with the CASCI S$_1$, the first six triplets, the
 same spin--orbit integrals and line shape, a second penalized rank-44 fit ($\lambda=10.1$~Ha) reproduces the
 exact-CASCI rate to 10\% (S$_1$ and T$_2$ overlaps 0.99997 and 0.9997, $V_2$ within 0.4\%, T$_2-$S$_1$ within
