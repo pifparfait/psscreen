@@ -31,7 +31,7 @@ def sci(x):
 def main():
     T = [r"\section{Functional and conformer dependence}",
          r"\begin{table}",
-         r"  \caption{Dependence on the exchange--correlation functional (def2-SVP, $\Delta$SCF S$_1$ and T$_1$ with each",
+         r"  \caption{Dependence on the exchange--correlation functional (B3LYP~\cite{Becke1993}, PBE0~\cite{Adamo1999}, BHandHLYP~\cite{Becke1993half}; def2-SVP, $\Delta$SCF S$_1$ and T$_1$ with each",
          r"  functional, same xTB geometries): error of S$_1$ against the absorption maximum (eV), S$_1-$T$_1$ gap (eV),",
          r"  $\kisc$ (s$^{-1}$) and $\Phi_T$. Measured $\kisc$: I2-BDP $3.5\times10^{9}$, I3-BDP $3.9\times10^{9}$,",
          r"  I2-BDP-0 $4.5\times10^{8}$~s$^{-1}$.}",

@@ -53,11 +53,11 @@ def main():
     L = [r"\section{Multimode line shape for BDP, I2-BDP and aza-BDP-Br$_2$}", r"\label{sec:si-fcwd}", ""]
     L.append(
         r"The B3LYP/def2-SVP S$_0$ Hessian is diagonalized after projecting out translations and rotations. "
-        r"The $\Delta$SCF S$_1$ and T$_1$ minima are aligned on the S$_0$ minimum (mass-weighted Kabsch) and their "
-        r"displacements projected on the S$_0$ normal modes give Huang--Rhys factors $S_j=\omega_j\Delta Q_j^2/2$ "
-        r"(displaced harmonic oscillators, no Duschinsky rotation, S$_0$ frequencies for all states). Modes below "
+        r"The $\Delta$SCF S$_1$ and T$_1$ minima are aligned on the S$_0$ minimum (mass-weighted Kabsch alignment~\cite{Kabsch1976}) and their "
+        r"displacements projected on the S$_0$ normal modes give Huang--Rhys factors~\cite{HuangRhys1950} $S_j=\omega_j\Delta Q_j^2/2$ "
+        r"(displaced harmonic oscillators, no Duschinsky rotation~\cite{Duschinsky1937}, S$_0$ frequencies for all states). Modes below "
         r"200~cm$^{-1}$ are treated classically and added to an optional outer-sphere $\lambda_\mathrm{out}$; the "
-        r"density of states is the Kubo generating-function line shape at 298~K with a minimum Gaussian width "
+        r"density of states is the Kubo generating-function line shape~\cite{Kubo1955} at 298~K with a minimum Gaussian width "
         r"of 0.01~eV. The S$_1\leftrightarrow$T$_1$ Huang--Rhys factors use the difference of the two displacements. "
         r"The gap and coupling are the pipeline values; MLJ is the single-mode model of the main text "
         r"($\lambda_s=0.10$~eV, $\hbar\omega=0.17$~eV, $S=0.8$)."
