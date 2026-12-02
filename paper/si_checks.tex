@@ -18,7 +18,12 @@ test shows that the one-centre form reproduces the SOMF channel pattern, not tha
 The channel differences of the pipeline therefore come from its states: the effective core potential and basis, and
 the full-TDDFT rather than TDA singlet.
 
-\paragraph{Adiabatic energies.} For BDP, I2-BDP and aza-BDP-Br$_2$, S$_0$, T$_1$ and S$_1$ were optimized with
+\paragraph{Adiabatic energies.} The driving force of eq~1 of the main text is the adiabatic gap $\Delta G_n$. At the
+S$_0$ geometry the vertical gap is $\Delta E_n=\Delta G_n+E_\mathrm{rel}(\mathrm{T}_n)-E_\mathrm{rel}(\mathrm{S}_1)$,
+with $E_\mathrm{rel}$ the relaxation energy of each state from the S$_0$ minimum. The reorganization energies of
+eq~1 ($\lambda_s$ and $S\hbar\omega$) describe the displacement between the S$_1$ and T$_n$ minima and are not
+contained in $\Delta E_n$, so the vertical convention counts no reorganization twice; its error is the differential
+relaxation $E_\mathrm{rel}(\mathrm{T}_n)-E_\mathrm{rel}(\mathrm{S}_1)$, evaluated below. For BDP, I2-BDP and aza-BDP-Br$_2$, S$_0$, T$_1$ and S$_1$ were optimized with
 B3LYP/def2-SVP ($\Delta$SCF for the excited states). The DFT S$_0$ minimum and the S$_1$ relaxation together lower
 S$_1$ by 0.12 (BDP), 0.14 (I2-BDP) and 0.08~eV (aza-BDP-Br$_2$) from the vertical value at the GFN2-xTB geometry to
 the adiabatic one, without zero-point energy. The S$_1$ and T$_1$ relaxation energies are 0.05 and 0.10~eV for BDP,
@@ -104,9 +109,38 @@ The unregularized rank-33 fit has $\lambda=37.5$--39.2~Ha; with a one-norm penal
 the S$_1$--T$_1$ error stays at 0.004~eV and the T$_2-$S$_1$ error at 0.013~eV. The same regularized fit (three
 starts) gives $\lambda=12.0$~Ha for I2-BDP, with gap errors below 0.005~eV, and 11.5~Ha for aza-BDP-Br$_2$, where the
 fit is twenty times worse and T$_2-$S$_1$ is off by 0.027~eV (0.032~eV without the penalty). The double-factorization
-value (15.9~Ha) would lower every cost by 7\% and the unregularized 37.5~Ha would double it. For the near-resonant
-channel of aza-BDP-Br$_2$, phase estimation of S$_1$ at 0.1~mHa (0.003~eV), the THC fit (0.027~eV) and the TDA window
-(0.003~eV) add to 0.027~eV in quadrature, 1.7 times the 0.016~eV tolerance.
+value (15.9~Ha) would lower every cost by 7\% and the unregularized 37.5~Ha would double it.
+
+For the near-resonant channel of aza-BDP-Br$_2$ the rank was raised until the T$_2-$S$_1$ error met the 0.016~eV
+tolerance (Table~\ref{tab:thc-aza}). Each THC root was assigned to the exact CASCI root of largest overlap; the order
+never changed and every overlap exceeds 0.999, so the couplings of the tracked states are unchanged and the gap error
+is the only effect on the rate. The unregularized fits stop at the iteration limit and depend on the start: rank 33
+misses the tolerance in every fit, rank 44 meets it in both runs, and rank 55 reaches 0.002~eV. With the one-norm
+penalty, rank 44 keeps the error at 0.006~eV (a factor of 1.3 in this channel's rate) with $\lambda=10.2$~Ha; one walk
+step then costs $3.59\times10^{3}$ Toffolis on 189 logical qubits, and the decision costs of aza-BDP-Br$_2$ in
+Table~5 of the main text, computed at rank 33 with $\lambda=17.3$~Ha, fall by a factor of 0.73. Phase estimation of
+S$_1$ (0.003~eV), this fit (0.006~eV) and the TDA window (0.003~eV) add to 0.007~eV in quadrature, within the
+tolerance. The larger windows of Table~4 of the main text are costed at rank $3N$; a near-resonant channel in them
+would need its own rank test.
+
+\begin{table}
+  \centering
+  \caption{THC rank and gap errors (eV) for aza-BDP-Br$_2$, (12e,11o) canonical window. $\rho$: one-norm penalty;
+  overlap: smallest overlap of a tracked THC root (S$_0$--S$_2$, T$_1$--T$_3$) with its exact CASCI root.}
+  \label{tab:thc-aza}
+  \begin{tabular}{rlrrrr}
+    \hline
+    rank & $\rho$ & $\lambda$ (Ha) & S$_1-$T$_1$ & T$_2-$S$_1$ & overlap \\
+    \hline
+    33 & 0 & 23.5--35.5 & $-0.016$ to $-0.021$ & $+0.032$ to $+0.049$ & 0.993 \\
+    33 & $10^{-7}$ & 11.5 & $-0.021$ & $+0.027$ & -- \\
+    44 & 0 & 39.6--58.3 & $-0.001$ to $-0.002$ & $-0.001$ to $-0.009$ & 0.9995 \\
+    44 & $10^{-7}$ & 10.2 & $-0.002$ & $-0.006$ & 0.9999 \\
+    44 & $10^{-6}$ & 9.9 & $-0.002$ & $-0.013$ & 0.9999 \\
+    55 & 0 & 74.4 & $-0.001$ & $+0.002$ & 0.9999 \\
+    \hline
+  \end{tabular}
+\end{table}
 
 \paragraph{Success probability on the bare Hamiltonian.} With the CASCI(12,11) energies and couplings of the same
 Hamiltonian, $p$ is $6\times10^{-13}$ for the BODIPY core, $5\times10^{-11}$ for I2-BDP, whose CASCI rate

@@ -162,7 +162,9 @@ $C = C_{\mathrm{S}_1} + C_\mathrm{SO} + d\,C_\mathrm{walk}$. $C_\mathrm{walk}=3.
 walk step comes from PennyLane's THC estimator (rank 33). The filter degree is $d=s(\varepsilon)\,\lambda'/\Delta$,
 with $\Delta=\sqrt{2\lambda_sk_BT}$ the MLJ width and $\lambda'=\lambda+\lvert E_0-c_0\rvert=20.8$~Ha the
 normalization of the shifted operator ($\lambda=17.3$~Ha from the regularized THC fit, $c_0$ the identity
-coefficient). The slope $s(\varepsilon)$ is the smallest even degree of our own Chebyshev filter that reaches a
+coefficient; $\lvert E_0-c_0\rvert=3.46$~Ha is computed for the BODIPY core and used for every dye). $\lambda'$
+sets the degree of the ISC filter, of the S$_1$ filter and of the phase estimation, and every call includes
+$C_{\mathrm{S}_1}$ and $C_\mathrm{SO}$. The slope $s(\varepsilon)$ is the smallest even degree of our own Chebyshev filter that reaches a
 uniform error $\varepsilon$, divided by $\alpha/\Delta$; it is computed directly for
 $\varepsilon=10^{-2}$--$10^{-7}$ at $\alpha/\Delta=200$ and 400 (the two agree within 7\%; we use 400) and
 rises from 2.6 to 9.7 over that range. Below $10^{-8}$ the target
@@ -174,7 +176,15 @@ functions (an assumption), so that the triplet components that a spin-free eigen
 absent by construction, followed by an eigenstate filter~\cite{LinTong2020} for a 0.5~eV S$_1$--S$_2$ gap
 ($C_{\mathrm{S}_1}=2.6\times10^{7}$ Toffolis). The filter succeeds with probability $\gamma^2$, the overlap of
 the trial state with S$_1$ (assumed 0.5); its flag is part of the good state, so the estimators see $\gamma^2p$
-and the number of calls scales as $1/\gamma$. One phase estimation~\cite{Kitaev1995} of $E(\mathrm{S}_1)$ to 0.1~mHa
+and the number of calls scales as $1/\gamma$. For two trial states that are built without knowledge of S$_1$, the
+lowest excited singlet of the active-space Hamiltonian restricted to the single (CIS, 61 determinants) or single and
+double excitations (CISD, 1261 determinants) of the closed-shell reference, the overlap with the CASCI(12e,11o) S$_1$
+is $\gamma^2=0.78$, 0.88 and 0.86 (CIS) and 0.96, 0.98 and 0.98 (CISD) for the BODIPY core, I2-BDP and
+aza-BDP-Br$_2$. The assumed value of 0.5 is therefore conservative for this window, and the CIS trial alone would
+lower the number of calls by a factor of 0.75--0.80; the overlap of a trial with a fixed excitation level decreases
+with the size of the active space, so larger windows need their own estimate. The CASCI S$_1$--S$_2$ gaps are 1.26,
+0.93 and 0.34~eV; the 0.5~eV assumed for the S$_1$ filter is optimistic only for aza-BDP-Br$_2$, where the
+CASCI gap raises $C_{\mathrm{S}_1}$ to $3.8\times10^{7}$ Toffolis and the cost of a call by 8\%. One phase estimation~\cite{Kitaev1995} of $E(\mathrm{S}_1)$ to 0.1~mHa
 ($2.2\times10^{9}$ Toffolis; 0.003~eV, a sixth of the 0.016~eV tolerance of a near-resonant channel) fixes the
 filter centre once per dye.
 
