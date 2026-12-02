@@ -96,10 +96,10 @@ yields, which previous BODIPY benchmarks of quantum methods did not include~\cit
 \subsection{Classical pipeline}
 \label{sec:pipeline}
 
-Structures are generated from SMILES with RDKit and MMFF94~\cite{Halgren1996} and optimized with
+Structures are generated from SMILES with RDKit~\cite{RDKit} and MMFF94~\cite{Halgren1996} and optimized with
 GFN2-xTB~\cite{Bannwarth2019}. Electronic structure uses B3LYP~\cite{Becke1993,Stephens1994}/def2-SVP~\cite{Weigend2005}
 in PySCF~\cite{Sun2020}, with the def2 effective core potential for iodine. Singlets come from full TDDFT and
-triplets from the Tamm--Dancoff approximation (TDA). Because TDDFT overestimates S$_1$ of cyanine-like dyes by
+triplets from the Tamm--Dancoff approximation (TDA)~\cite{Hirata1999}. Because TDDFT overestimates S$_1$ of cyanine-like dyes by
 several tenths of an eV~\cite{Momeni2015,LeGuennic2015}, S$_1$ and T$_1$ are replaced by $\Delta$SCF
 energies~\cite{Hait2021} (T$_1$ from an unrestricted $M_S=1$ calculation, S$_1$ from the spin-purified sum
 rule~\cite{Ziegler1977} with the maximum-overlap method~\cite{Gilbert2008}), and the upper triplets are shifted
@@ -107,7 +107,8 @@ by the correction of T$_1$.
 
 SOC is computed with an effective one-electron operator whose per-element scale reproduces the atomic valence
 spin--orbit constant in the same basis, in the spirit of effective nuclear charges~\cite{Koseki1992}; it is
-compared with an all-electron spin--orbit mean-field treatment in Section~S13. The ISC rate is the golden rule~\cite{Baryshnikov2017}
+compared with an all-electron treatment (exact two-component Hamiltonian~\cite{Liu2009X2C} with the
+spin--orbit mean-field, SOMF, operator~\cite{Hess1996}) in Section~S13. The ISC rate is the golden rule~\cite{Baryshnikov2017}
 with a Marcus--Levich--Jortner (MLJ) Franck--Condon weighted density of states~\cite{Jortner1976}, summed over all
 triplets:
 \begin{equation}
@@ -132,51 +133,79 @@ triplets only. The tolerance for an allowed factor $F$ is the largest $\lvert\de
 stays within a factor $F$ of its unperturbed value for every smaller error of either sign; the class margin is
 the smallest $\lvert\delta\rvert$ that moves $\Phi_T$ across 0.5. We use $F=2$ as the reference target.
 
-\subsection{Gap-resolved ISC observable}
-\label{sec:filter-method}
+\subsection{Active-space Hamiltonians}
+\label{sec:cas-method}
 
-The golden-rule rate of eq~\ref{eq:mlj}, summed over all triplets and spin components, is an expectation value
-of a function of the Hamiltonian,
+Complete-active-space configuration interaction (CASCI) and strongly contracted $n$-electron valence state
+perturbation theory (SC-NEVPT2)~\cite{Angeli2001} energies of S$_1$, T$_1$ and T$_2$ are computed in (12e,11o)
+active spaces on state-averaged complete-active-space self-consistent-field (SA-CASSCF)~\cite{Roos1980} orbitals.
+We compare the canonical window of 6 occupied and 5 virtual orbitals around the Fermi level with an
+atomic-valence active-space (AVAS) type selection~\cite{Sayfutyarova2017} of the orbitals with the largest
+projection on the 2p$_z$ functions of the 11 dipyrrin atoms. These active-space Hamiltonians are the input of the
+quantum algorithms below.
+
+\subsection{Quantum pipeline}
+\label{sec:quantum-method}
+
+The quantum pipeline mirrors the classical one: from the active-space Hamiltonian it prepares S$_1$, applies the
+spin--orbit operator, filters the result with the golden-rule line shape, and estimates the success probability of
+the circuit, from which $\kisc$ follows. The steps are as follows.
+
+\paragraph{Block encoding and QSVT.} A block encoding of a Hamiltonian $\hat H$ is a unitary $U_H$ whose top-left
+block is $\hat H/\lambda$, where the normalization $\lambda\ge\lVert\hat H\rVert$ is the one-norm of its
+decomposition into unitaries. Quantum singular value transformation (QSVT)~\cite{Gilyen2019,Martyn2021}
+interleaves $d$ applications of $U_H$ with single-qubit phase rotations and so applies any polynomial $P$ of degree
+$d$, bounded by 1 on $[-1,1]$, to $\hat H/\lambda$; resolving a spectral feature of width $\Delta$ needs a degree of
+order $\lambda/\Delta$. With qubitization~\cite{Low2019} each application is one step of a quantum walk, whose cost
+in Toffoli gates sets the cost of the polynomial. For the electronic Hamiltonian we use tensor-hypercontraction
+(THC) qubitization~\cite{Lee2021}, with $C_\mathrm{walk}$ Toffolis per walk step.
+
+\paragraph{Gap-resolved ISC observable.} The golden-rule rate of eq~\ref{eq:mlj}, summed over all triplets and spin
+components, is an expectation value of a function of the Hamiltonian,
 \begin{equation}
   \kisc = \frac{2\pi}{\hbar}\,\langle\chi\rvert\,\rho(\hat H - E_{\mathrm{S}_1})\,\lvert\chi\rangle,\qquad
   \lvert\chi\rangle = \Hso\lvert\mathrm{S}_1\rangle ,
   \label{eq:filter}
 \end{equation}
 the spectral-filter form of refs~\citenum{Roggero2020,Rall2020}. We implement it with QSVT as an even Chebyshev
-polynomial $P\approx\sqrt{\rho/\rho_\mathrm{max}}$ of the block-encoded, shifted active-space Hamiltonian; the
-success probability of the circuit, times $(2\pi/\hbar)\langle\chi\vert\chi\rangle\rho_\mathrm{max}$, gives
-$\kisc$ (Section~S5).
+polynomial $P\approx\sqrt{\rho/\rho_\mathrm{max}}$ of the block-encoded, shifted active-space Hamiltonian, so that
+the circuit succeeds with probability $\langle\chi\rvert P^2\lvert\chi\rangle$ (Section~S5). Unlike the gap-free
+proxy of ref~\citenum{Zhou2026PRA}, this observable contains the Franck--Condon weighting of each channel.
 
-\subsection{Decision-level cost model}
-\label{sec:decision-method}
-
-On a fault-tolerant machine $\lvert\chi\rangle$ is produced by a block encoding of the one-body $\Hso$ with
-normalization $\aso=\tfrac12\sum_k\lvert\mu_k\rvert$ ($\mu_k$ the eigenvalues of the spin-orbital SOC matrix).
-One call then succeeds with probability
+\paragraph{State preparation and spin--orbit encoding.} S$_1$ is prepared as a spin-adapted trial state followed
+by an eigenstate filter~\cite{LinTong2020}, which succeeds with probability $\gamma^2$ (assumed 0.5), and its energy
+is fixed by phase estimation~\cite{Kitaev1995}. $\lvert\chi\rangle$ is produced by a block encoding of the one-body
+$\Hso$: one basis rotation diagonalizes the spin-orbital SOC matrix, after which $\Hso$ is a linear combination of
+$Z$ operators with normalization $\aso=\tfrac12\sum_k\lvert\mu_k\rvert$ ($\mu_k$ its eigenvalues). One call of the
+full circuit then succeeds with probability
 \begin{equation}
   p = \gamma^2\kisc/K',\qquad K' = \frac{2\pi}{\hbar}\,\aso^2\,\rho_\mathrm{max},
   \label{eq:p}
 \end{equation}
-where $\gamma^2$ (assumed 0.5) is the success of the S$_1$ preparation, a spin-adapted trial state followed by an
-eigenstate filter. We cost two decisions per dye at confidence 0.95: (D1) $\kisc$ to 20\%, about a quarter of the
-factor-2 budget, and (D2) whether $\Phi_T>0.5$, tested with a factor-2 indifference zone around the threshold. One
-call costs $C_{\mathrm{S}_1}+C_\mathrm{SO}+d\,C_\mathrm{walk}$ for the (12e,11o) active space with
-tensor-hypercontraction (THC) qubitization, where the filter degree $d$ is computed directly for our Chebyshev
-filters at the MLJ width. Calls are counted for direct sampling~\cite{Dagum2000,Wald1945}, for maximum-likelihood
-amplitude estimation (MLAE)~\cite{Suzuki2020} and for canonical amplitude estimation~\cite{Brassard2002} with its
-rigorous bound. As a baseline we also cost a channel-resolved route: phase estimation of each triplet that carries
-at least 1\% of $\kisc$ and amplitude estimation of its coupling, with the golden rule evaluated classically. The
-inputs are the pipeline rates and the $\aso$ of the canonical active space with B3LYP orbitals, so the costs are
-those of a machine that reproduces the pipeline rates (Section~S4).
+so $\kisc$ follows from an estimate of $p$, and $K'$ is known from the Hamiltonian.
 
-\subsection{Active spaces and resources}
+\paragraph{Estimating $p$.} Direct sampling of the success flag needs of order $1/p$ calls for a fixed relative
+error; amplitude estimation~\cite{Brassard2002} needs of order $1/\sqrt p$, at the price of coherent circuits up to
+$1/\sqrt p$ calls deep. We use canonical amplitude estimation with its rigorous bound and maximum-likelihood
+amplitude estimation (MLAE)~\cite{Suzuki2020}, which uses shallower circuits and an empirical error constant.
 
-CASCI and strongly contracted NEVPT2 (SC-NEVPT2)~\cite{Angeli2001} energies of S$_1$, T$_1$ and T$_2$ are computed
-in (12e,11o) active spaces on state-averaged CASSCF orbitals. We compare the canonical window of 6 occupied and 5
-virtual orbitals around the Fermi level with an AVAS-type selection~\cite{Sayfutyarova2017} of the orbitals with
-the largest projection on the 2p$_z$ functions of the 11 dipyrrin atoms. Fault-tolerant resources come from
-PennyLane's~\cite{Bergholm2018} THC qubitization estimator for the (12e,11o) BODIPY-core Hamiltonian, with the
-precision rules of ref~\citenum{Zhou2026PRA}. All quantum algorithms were simulated on a state-vector simulator.
+\paragraph{Simulation and resource estimation.} All circuits were simulated on a state-vector simulator in
+PennyLane~\cite{Bergholm2018}. Fault-tolerant resources (logical qubits and Toffolis per walk step) come from
+PennyLane's THC qubitization estimator for the (12e,11o) BODIPY-core Hamiltonian, with the precision rules of
+ref~\citenum{Zhou2026PRA}.
+
+\subsection{Decision-level cost model}
+\label{sec:decision-method}
+
+We cost two decisions per dye at confidence 0.95: (D1) $\kisc$ to 20\%, about a quarter of the factor-2 budget,
+and (D2) whether $\Phi_T>0.5$, tested with a factor-2 indifference zone around the threshold. One call costs
+$C_{\mathrm{S}_1}+C_\mathrm{SO}+d\,C_\mathrm{walk}$, where the filter degree $d$ is computed directly for our
+Chebyshev filters at the MLJ width. Calls are counted for direct sampling (the Dagum--Karp--Luby--Ross rule for
+D1~\cite{Dagum2000} and Wald's sequential test for D2~\cite{Wald1945}), MLAE and canonical amplitude estimation. As a
+baseline we also cost a channel-resolved route: phase estimation of each triplet that carries at least 1\% of
+$\kisc$ and amplitude estimation of its coupling, with the golden rule evaluated classically. The inputs are the
+pipeline rates and the $\aso$ of the canonical active space with B3LYP orbitals, so the costs are those of a
+machine that reproduces the pipeline rates (Section~S4).
 
 \subsection{Benchmark dyes}
 
@@ -233,7 +262,7 @@ reorganization energy at matching accuracy to give a factor-2 rate.
     Line shape & MLJ, $\lambda_s=0.05$--0.2~eV, $S=0.5$--1.2 & $1.7\times10^{9}$--$2.5\times10^{10}$ & 0.25--3.6 \\
                & MLJ, reorganization from optimized minima & $0.6$--$9\times10^{8}$ & 0.009--0.13 \\
                & multimode, S$_0$ normal modes & $0.4$--$1.1\times10^{10}$ & 0.6--1.6 \\
-    Functional & PBE0 / BHandHLYP & $1.6\times10^{9}$ / $1.8\times10^{6}$ & 0.23 / $3\times10^{-4}$ \\
+    Functional & PBE0~\cite{Adamo1999} / BHandHLYP~\cite{Becke1993half} & $1.6\times10^{9}$ / $1.8\times10^{6}$ & 0.23 / $3\times10^{-4}$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -474,7 +503,8 @@ therefore excited states with dynamic correlation at the budget accuracy, in an 
 controlled rule that includes the orbitals carrying the SOC. Because the coupling moves the rate as much as the
 gaps do, it should come from the same correlated wavefunction, which the filter of eq~\ref{eq:filter} provides;
 the reorganization energy remains a classical input that has to improve alongside. Perturbation theory on quantum-computed reduced
-density matrices~\cite{Krompiec2022} or downfolded Hamiltonians are candidate routes, whose measurement cost has to
+density matrices~\cite{Krompiec2022} or downfolded~\cite{Huang2023DSRG} and transcorrelated~\cite{Motta2020TC,Kumar2022TC}
+Hamiltonians are candidate routes, whose measurement cost has to
 fit the same budget.
 
 \paragraph{The cost lever is the spin--orbit encoding.} With amplitude estimation the decision cost scales as
