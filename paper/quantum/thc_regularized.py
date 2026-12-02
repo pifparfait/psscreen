@@ -4,7 +4,9 @@ Same Hamiltonian, fit and CASCI states as paper/quantum/thc_error.py; the least-
 rho * lambda_Z^2 of Lee et al. (PRX Quantum 2, 030305 (2021)), and each rho is warm-started from the previous one,
 starting from the best unregularized fit. Usage (repository root):
     python paper/quantum/thc_regularized.py [NAME] [--ranks 33] [--starts 4] [--rhos 0 1e-6 1e-5 1e-4 1e-3]
-Writes paper/quantum/results/NAME.thc_regularized.json.
+Writes paper/quantum/results/NAME.thc_regularized.json. With --observable, the MLJ ISC rate of each fit (CASCI S1,
+six triplets, unchanged one-electron and spin-orbit integrals, as in thc_observable.py) is evaluated on the same
+factors that give lambda and the gap error, and the factors are saved to NAME.thc_factors{tag}.npz.
 """
 import argparse
 import json
@@ -30,6 +32,8 @@ ap.add_argument("--starts", type=int, default=4)
 ap.add_argument("--maxiter", type=int, default=20000)
 ap.add_argument("--rhos", type=float, nargs="+", default=[0.0, 1e-6, 1e-5, 1e-4, 1e-3])
 ap.add_argument("--tag", default="", help="suffix of the output file (e.g. _convergence)")
+ap.add_argument("--observable", action="store_true",
+                help="also evaluate the ISC rate of each fit (as thc_observable.py) and save its THC factors")
 a = ap.parse_args()
 OUT = os.path.join(ROOT, "paper", "quantum", "results", f"{a.name}.thc_regularized{a.tag}.json")
 EPS = 1e-8
@@ -134,6 +138,12 @@ t0 = time.time()
 res = {"name": a.name, "active_space": "(12e,11o) canonical window, B3LYP/def2-SVP orbitals", "N": N,
        "penalty": "rho * lambda_Z^2, warm-started from the unregularized fit", "exact": None, "ranks": {}}
 res["exact"], REF, _ = states(V)
+if a.observable:
+    sys.path.insert(0, os.path.join(ROOT, "paper", "quantum"))
+    from thc_observable import observable  # noqa: E402
+    OBS_REF = observable(h1, V, N, asp["ecore"], asp["soc"])[0]
+    res["exact_observable"] = OBS_REF
+    FACT = {}
 print("exact", res["exact"], flush=True)
 for M in a.ranks:
     best = None
@@ -154,6 +164,14 @@ for M in a.ranks:
         d = {"eri_max_abs_err_Ha": float(abs(Vt - V).max()), "eri_rms_err_Ha": float(np.sqrt(((Vt - V) ** 2).mean())),
              "states": st, "root_tracking": ovl, "lambda_T_Ha": lt, "lambda_Z_Ha": lz, "lambda_Ha": lt + lz,
              "gap_errors_eV": {k: st[k] - res["exact"][k] for k in st}}
+        if a.observable:
+            ob = observable(h1, Vt, N, asp["ecore"], asp["soc"])[0]
+            d["k_isc"], d["k_ratio"] = ob["k_isc"], ob["k_isc"] / OBS_REF["k_isc"]
+            d["channels"] = [{**c, "V_ratio": c["V_cm"] / e["V_cm"] if e["V_cm"] else None,
+                              "dE_error_eV": c["dE_eV"] - e["dE_eV"]}
+                             for c, e in zip(ob["channels"], OBS_REF["channels"])]
+            FACT[f"X_{M}_{rho:g}"], FACT[f"Z_{M}_{rho:g}"] = X, Z
+            np.savez(os.path.join(os.path.dirname(OUT), f"{a.name}.thc_factors{a.tag}.npz"), **FACT)
         res["ranks"][str(M)][f"{rho:g}"] = d
         print(M, rho, f"lambda {lt + lz:.2f}", {k: round(v, 4) for k, v in d["gap_errors_eV"].items()}, flush=True)
         os.makedirs(os.path.dirname(OUT), exist_ok=True)

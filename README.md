@@ -141,9 +141,9 @@ that produces it.
 | QSVT asymmetric-spectrum test, MLAE coverage (Sections S4-S5) | `paper/quantum/parity_test.py`, `paper/quantum/mlae_coverage.py` |
 | Self-consistent CASCI rates and costs (Section S4) | `paper/quantum/cas_consistent_p.py` |
 | Trial-state overlap gamma^2 (Section S4) | `paper/quantum/gamma_overlap.py` |
-| D2 statistical validation (Section S4) | `paper/quantum/d2_validation.py` |
+| D2 statistical validation (Section S4) | `paper/quantum/d2_validation.py`; other thresholds: `P_TH=1e-7 RATIOS=0.1,0.5,2,10 python paper/quantum/d2_validation.py` (and `P_TH=1e-9`) |
 | THC rank and the ISC rate of aza-BDP-Br2 (Section S13) | `paper/quantum/thc_observable.py` |
-| THC rank convergence for aza-BDP-Br2 (Table S18, Section S13) | `python paper/quantum/thc_regularized.py azaBDP_Br2 --ranks 33 44 55 --starts 2 --rhos 0 --tag _convergence`; `... --ranks 44 --starts 2 --rhos 0 1e-7 1e-6 --tag _r44reg` |
+| THC rank convergence for aza-BDP-Br2 (Table S18, Section S13) | `python paper/quantum/thc_regularized.py azaBDP_Br2 --ranks 33 44 55 --starts 2 --rhos 0 --tag _convergence`; `... --ranks 44 --starts 2 --rhos 0 1e-7 1e-6 --tag _r44reg`; rate on the same fits: `... --ranks 44 --starts 2 --rhos 0 1e-7 --tag _r44reg_obs --observable` |
 | Workflow figure (Figure 1) | `paper/analysis/workflow_figure.py` |
 | SI tables and structures | `paper/analysis/make_si_tables.py`, `paper/analysis/chart_structures.py` |
 
