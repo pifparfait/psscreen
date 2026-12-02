@@ -1,5 +1,7 @@
 # psscreen: photosensitizer screening (absorption + ISC)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24733530.svg)](https://doi.org/10.5281/zenodo.24733530)
+
 A framework for ranking candidate photosensitizers for photodynamic therapy (PDT) on two criteria:
 absorption in the therapeutic window and S1→Tn intersystem crossing (ISC). It starts from the
 approach of arXiv:2512.15889 (Xanadu), fixes its weak points, and provides a classical backend
@@ -119,4 +121,5 @@ Br/I-substituted aza-BODIPYs. Rankings are predictions: the validation set has o
 
 ## License and citation
 
-MIT License (see `LICENSE`). To cite the code, use `CITATION.cff` or the Zenodo DOI of the release.
+MIT License (see `LICENSE`). To cite the code, use `CITATION.cff` or the Zenodo archive of release v1.0.0:
+[doi:10.5281/zenodo.24733530](https://doi.org/10.5281/zenodo.24733530).
