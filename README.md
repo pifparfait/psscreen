@@ -140,6 +140,8 @@ that produces it.
 | Larger active spaces (Table 4) | `paper/quantum/active_space_scaling.py` |
 | QSVT asymmetric-spectrum test, MLAE coverage (Sections S4-S5) | `paper/quantum/parity_test.py`, `paper/quantum/mlae_coverage.py` |
 | Self-consistent CASCI rates and costs (Section S4) | `paper/quantum/cas_consistent_p.py` |
+| Trial-state overlap gamma^2 (Section S4) | `paper/quantum/gamma_overlap.py` |
+| THC rank convergence for aza-BDP-Br2 (Table S18, Section S13) | `python paper/quantum/thc_regularized.py azaBDP_Br2 --ranks 33 44 55 --starts 2 --rhos 0 --tag _convergence`; `... --ranks 44 --starts 2 --rhos 0 1e-7 1e-6 --tag _r44reg` |
 | Workflow figure (Figure 1) | `paper/analysis/workflow_figure.py` |
 | SI tables and structures | `paper/analysis/make_si_tables.py`, `paper/analysis/chart_structures.py` |
 

@@ -180,7 +180,8 @@ operator, which enters the filter degree and the cost (Section~S5). Unlike the g
 contains the Franck--Condon weighting of each channel.
 
 \paragraph{State preparation, spin--orbit encoding and estimation.} S$_1$ is prepared by a spin-adapted trial
-state and an eigenstate filter~\cite{LinTong2020} (success probability $\gamma^2$, assumed 0.5), and its energy by
+state and an eigenstate filter~\cite{LinTong2020} (success probability $\gamma^2$, assumed 0.5; a CIS trial state in the active space already reaches
+0.78--0.88, Section~S4), and its energy by
 phase estimation~\cite{Kitaev1995}. The one-body $\Hso$ is block-encoded after a basis rotation that diagonalizes
 its spin-orbital matrix, with normalization $\aso=\tfrac12\sum_k\lvert\mu_k\rvert$ over its eigenvalues $\mu_k$.
 With $\lvert\bar\chi\rangle=\Hso\lvert\mathrm{S}_1\rangle/\aso$, the
@@ -381,7 +382,9 @@ THC rank 22 ($2N$) shifts the S$_1$--T$_1$ gap of the BODIPY core by $-0.15$~eV,
 it within 0.001~eV, with a one-norm of 17.3~Ha (Section~S13). One walk step then costs $3.25\times10^{3}$ Toffolis
 on 193 logical qubits (131--374 depending on angle loading), the filter needs $2$--$6\times10^{4}$ steps, and one
 call costs $0.9$--$2.2\times10^{8}$ Toffolis on about 200 qubits, the same order as the gap-free proxy per
-shot~\cite{Zhou2026PRA}. For aza-BDP-Br$_2$ the THC error of the near-resonant gap (0.027~eV) exceeds its tolerance.
+shot~\cite{Zhou2026PRA}. For aza-BDP-Br$_2$ rank 33 misses the 0.016~eV tolerance of the near-resonant gap
+(0.027~eV); rank 44 meets it (0.006~eV, with root order and states unchanged) at a lower one-norm of 10.2~Ha, which
+lowers that dye's decision costs by a factor of 0.73 (Section~S13), so the tabulated rank-33 costs are an upper bound.
 
 \subsubsection{Cost of a screening decision}
 \label{sec:decision}
@@ -502,7 +505,8 @@ off-resonant weight, which only a channel-resolved route avoids.
 
 \paragraph{Limitations.} Nine dyes from one family and three measured ISC rates, two for nearly identical
 dyes; no coupled-cluster reference for the near-resonant gaps, on which the top candidate rests; def2-SVP, GFN2-xTB geometries and the gas phase; and
-a cost model built on pipeline rates, an assumed trial-state overlap and the one-norm of the BODIPY core. A classical
+a cost model built on pipeline rates, a trial-state overlap checked only in the (12e,11o) window and the one-norm of
+the BODIPY core. A classical
 spectral filter (e.g.\ Lanczos on the same Hamiltonian) evaluates the same observable; the quantum costs matter only
 where such methods cannot reach the budget.
 

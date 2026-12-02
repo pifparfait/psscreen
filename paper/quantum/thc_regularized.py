@@ -29,8 +29,9 @@ ap.add_argument("--ranks", type=int, nargs="+", default=[33])
 ap.add_argument("--starts", type=int, default=4)
 ap.add_argument("--maxiter", type=int, default=20000)
 ap.add_argument("--rhos", type=float, nargs="+", default=[0.0, 1e-6, 1e-5, 1e-4, 1e-3])
+ap.add_argument("--tag", default="", help="suffix of the output file (e.g. _convergence)")
 a = ap.parse_args()
-OUT = os.path.join(ROOT, "paper", "quantum", "results", f"{a.name}.thc_regularized.json")
+OUT = os.path.join(ROOT, "paper", "quantum", "results", f"{a.name}.thc_regularized{a.tag}.json")
 EPS = 1e-8
 
 _xyz = os.path.join(ROOT, "validation", "runs", f"{a.name}.xyz")
@@ -107,22 +108,32 @@ def one_norm(h1, V, X, Z):
     return float(lam_T), float(lam_Z)
 
 
-def states(h2):
-    out = {}
+def states(h2, ref=None):
+    """Excitation energies; with ref (exact CI vectors), each exact root is followed to the THC root of largest
+    overlap, so a change of root order is detected rather than read as a gap error."""
+    out, vecs, ovl = {}, {}, {}
     for spin, n in ((0, 3), (2, 3)):
         s = fci.direct_spin1.FCI()
         s.spin, s.nroots = spin, n
         s = fci.addons.fix_spin_(s, ss=spin / 2 * (spin / 2 + 1))
         e, _ = s.kernel(h1, h2, N, ((12 + spin) // 2, (12 - spin) // 2), ecore=asp["ecore"], max_cycle=400)
-        out["S" if spin == 0 else "T"] = np.asarray(e)
+        lab = "S" if spin == 0 else "T"
+        out[lab], vecs[lab] = np.asarray(e), [np.asarray(c).ravel() for c in _]
+        if ref is not None:
+            O = np.array([[abs(u @ v) ** 2 for v in vecs[lab]] for u in ref[lab]])   # exact root i, THC root j
+            idx = O.argmax(1)
+            ovl[lab] = {"order": [int(j) for j in idx], "overlap": [float(O[i, j]) for i, j in enumerate(idx)]}
+            out[lab] = out[lab][idx]
     S, T = out["S"], out["T"]
-    return {"S1_eV": float((S[1] - S[0]) * EV), "T1_eV": float((T[0] - S[0]) * EV), "T2_eV": float((T[1] - S[0]) * EV),
-            "S1_T1_eV": float((S[1] - T[0]) * EV), "T2_S1_eV": float((T[1] - S[1]) * EV)}
+    st = {"S1_eV": float((S[1] - S[0]) * EV), "T1_eV": float((T[0] - S[0]) * EV), "T2_eV": float((T[1] - S[0]) * EV),
+          "S1_T1_eV": float((S[1] - T[0]) * EV), "T2_S1_eV": float((T[1] - S[1]) * EV)}
+    return st, vecs, ovl
 
 
 t0 = time.time()
 res = {"name": a.name, "active_space": "(12e,11o) canonical window, B3LYP/def2-SVP orbitals", "N": N,
-       "penalty": "rho * lambda_Z^2, warm-started from the unregularized fit", "exact": states(V), "ranks": {}}
+       "penalty": "rho * lambda_Z^2, warm-started from the unregularized fit", "exact": None, "ranks": {}}
+res["exact"], REF, _ = states(V)
 print("exact", res["exact"], flush=True)
 for M in a.ranks:
     best = None
@@ -138,10 +149,10 @@ for M in a.ranks:
         x = r.x
         X, Z = unpack(r.x, M)
         Vt = thc_eri(X, Z)
-        st = states(Vt)
+        st, _, ovl = states(Vt, REF)
         lt, lz = one_norm(h1, V, X, Z)
         d = {"eri_max_abs_err_Ha": float(abs(Vt - V).max()), "eri_rms_err_Ha": float(np.sqrt(((Vt - V) ** 2).mean())),
-             "states": st, "lambda_T_Ha": lt, "lambda_Z_Ha": lz, "lambda_Ha": lt + lz,
+             "states": st, "root_tracking": ovl, "lambda_T_Ha": lt, "lambda_Z_Ha": lz, "lambda_Ha": lt + lz,
              "gap_errors_eV": {k: st[k] - res["exact"][k] for k in st}}
         res["ranks"][str(M)][f"{rho:g}"] = d
         print(M, rho, f"lambda {lt + lz:.2f}", {k: round(v, 4) for k, v in d["gap_errors_eV"].items()}, flush=True)
