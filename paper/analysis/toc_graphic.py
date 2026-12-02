@@ -1,9 +1,9 @@
-"""Table-of-contents graphic for JCTC (8.25 cm x 4.45 cm): the gap tolerance that a factor-2 ISC rate demands, and
-the Toffoli cost of one circuit call versus one screening decision.
-Reads paper/analysis/tolerance_curve.json and paper/quantum/results/decision_cost.json.
+"""Table-of-contents graphic for JCTC (8.25 cm x 4.45 cm), in the style of the workflow figure:
+left, how a gap error moves the ISC rate (inverted and uphill channel, factor-2 band, MLJ line shape of the paper);
+right, the QSVT filter that keeps the near-resonant part of H_SO|S1> (illustrative triplet weights).
 Usage (repository root): python paper/analysis/toc_graphic.py   -> paper/figures/toc.pdf, toc.png
 """
-import json
+import math
 from pathlib import Path
 
 import matplotlib
@@ -11,54 +11,87 @@ import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import FancyArrowPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-tol = json.loads((ROOT / "paper" / "analysis" / "tolerance_curve.json").read_text())
-dec = json.loads((ROOT / "paper" / "quantum" / "results" / "decision_cost.json").read_text())
+OUT = ROOT / "paper" / "figures"
+COL = {"cl": "#1f5a96", "bu": "#a3670b", "qu": "#5b3fa3", "mute": "#6b6b6b"}
+FILL = {"bu": "#fdf6e7", "qu": "#f3effb"}
+KB, LAM, HW, S_HR, T = 8.617333e-5, 0.10, 0.17, 0.8, 298.0
 
-plt.rcParams.update({"font.size": 6, "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5,
-                     "xtick.major.size": 2, "ytick.major.size": 2, "font.family": "DejaVu Sans"})
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.25 / 2.54, 4.45 / 2.54), gridspec_kw={"width_ratios": [1.15, 1]})
 
-# left: tolerance vs allowed error factor
-f = np.array(tol["factors"])
-curves = np.array([v["vs_factor"] for v in tol["dyes"].values()])
-lo, hi, med = curves.min(0), curves.max(0), np.median(curves, 0)
-a1.fill_between(f, lo, hi, color="#90cdf4", alpha=0.6, lw=0)
-a1.plot(f, med, color="#2b6cb0", lw=1)
-a1.set_xscale("log")
-a1.set_xticks([1.25, 2, 5, 10])
-a1.set_xticklabels(["1.25", "2", "5", "10"])
-a1.minorticks_off()
-a1.axvline(2, color="0.5", lw=0.5, ls=":")
-a1.annotate("factor 2:\ngaps to ≈0.08 eV", xy=(2, 0.07), xytext=(2.6, 0.02), fontsize=5.5,
-            arrowprops=dict(arrowstyle="-", lw=0.4, color="0.3"))
-a1.set_xlabel(r"allowed error in $k_\mathrm{ISC}$ (factor)")
-a1.set_ylabel("gap tolerance (eV)")
-a1.set_ylim(0, 0.3)
-a1.set_title("accuracy needed", fontsize=6.5, pad=2)
+def rho(de):
+    de = np.asarray(de, float)
+    out = np.zeros_like(de)
+    for v in range(12):
+        out += math.exp(-S_HR) * S_HR ** v / math.factorial(v) * np.exp(-(de + LAM + v * HW) ** 2 / (4 * LAM * KB * T))
+    return out / math.sqrt(4 * math.pi * LAM * KB * T)
 
-# right: Toffolis per call vs per decision
-rows = [r for r in dec["rows"] if isinstance(r.get("D1"), dict) and "toffoli_mlae" in r["D1"]]
-call = [r["D1"]["C_call"] for r in rows]
-d2 = [r["D2"]["toffoli_mlae"] for r in rows if isinstance(r.get("D2"), dict) and "toffoli_mlae" in r["D2"]]
-d1 = [r["D1"]["toffoli_mlae"] for r in rows]
-rng = np.random.default_rng(1)
-for x, ys, c in ((0, call, "#718096"), (1, d2, "#2f855a"), (2, d1, "#c05621")):
-    a2.plot(x + 0.12 * rng.standard_normal(len(ys)), ys, "o", ms=2, color=c, alpha=0.8, mec="none")
-a2.set_yscale("log")
-a2.set_ylim(1e7, 1e20)
-a2.set_yticks([1e8, 1e11, 1e14, 1e17, 1e20])
-a2.minorticks_off()
-a2.set_xticks([0, 1, 2])
-a2.set_xticklabels(["one\ncall", r"$\Phi_T>0.5$?", r"$k_\mathrm{ISC}$" + "\nto 20%"])
-a2.set_xlim(-0.5, 2.5)
-a2.set_ylabel("Toffoli gates")
-a2.set_title("cost of a decision", fontsize=6.5, pad=2)
-for a in (a1, a2):
-    a.spines[["top", "right"]].set_visible(False)
-fig.tight_layout(pad=0.3, w_pad=0.8)
-out = ROOT / "paper" / "figures"
-fig.savefig(out / "toc.pdf")
-fig.savefig(out / "toc.png", dpi=600)
-print("written", out / "toc.pdf")
+
+plt.rcParams.update({"font.size": 5.5, "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans",
+                     "axes.linewidth": 0.5, "xtick.major.width": 0.4, "ytick.major.width": 0.4,
+                     "xtick.major.size": 1.6, "ytick.major.size": 1.6, "xtick.labelsize": 4.6,
+                     "ytick.labelsize": 4.6, "axes.labelsize": 5.0, "axes.labelpad": 1})
+fig = plt.figure(figsize=(8.25 / 2.54, 4.45 / 2.54))
+bg = fig.add_axes([0, 0, 1, 1])
+bg.axis("off")
+bg.add_patch(plt.Rectangle((0.005, 0.01), 0.475, 0.98, transform=bg.transAxes, fc=FILL["bu"], ec="none"))
+bg.add_patch(plt.Rectangle((0.52, 0.01), 0.475, 0.98, transform=bg.transAxes, fc=FILL["qu"], ec="none"))
+bg.text(0.24, 0.93, "How accurate?", ha="center", va="center", fontsize=6.4, weight="bold", color=COL["bu"])
+bg.text(0.758, 0.93, "At what cost?", ha="center", va="center", fontsize=6.4, weight="bold", color=COL["qu"])
+bg.add_patch(FancyArrowPatch((0.468, 0.5), (0.532, 0.5), transform=bg.transAxes, arrowstyle="-|>",
+                             mutation_scale=6, color=COL["mute"], lw=0.8))
+
+# left: gap error -> rate error
+a = fig.add_axes([0.105, 0.2, 0.345, 0.62])
+d = np.linspace(-0.2, 0.2, 401)
+for de0, c, lab in ((-0.61, COL["cl"], "S$_1$→T$_1$"), (0.11, COL["qu"], "S$_1$→T$_2$")):
+    a.plot(d, rho(de0 + d) / rho(de0), color=c, lw=0.9, label=lab)
+a.axhspan(0.5, 2.0, color=COL["bu"], alpha=0.16, lw=0)
+for xv in (-0.08, 0.08):
+    a.axvline(xv, color=COL["bu"], lw=0.5, ls=":")
+a.set_yscale("log")
+a.set_ylim(0.1, 10)
+a.set_xlim(-0.2, 0.2)
+a.set_yticks([0.1, 1, 10])
+a.set_yticklabels(["0.1", "1", "10"])
+a.minorticks_off()
+a.set_xticks([-0.2, -0.1, 0, 0.1, 0.2])
+a.set_xticklabels(["−0.2", "", "0", "", "0.2"])
+a.tick_params(pad=0.8)
+a.set_xlabel("gap error (eV)", labelpad=0.5)
+a.set_ylabel(r"$k_\mathrm{ISC}$ ratio", labelpad=0.5)
+a.text(0.0, 0.17, "±0.08 eV\nfor factor 2", ha="center", va="center", fontsize=4.8, color=COL["bu"],
+       weight="bold", linespacing=1.0)
+a.legend(fontsize=4.3, frameon=False, loc="upper right", handlelength=1.0, borderaxespad=0.1, labelspacing=0.2)
+a.set_facecolor("none")
+for s in ("top", "right"):
+    a.spines[s].set_visible(False)
+
+# right: QSVT filter and decision cost
+b = fig.add_axes([0.565, 0.2, 0.405, 0.5])
+e_n = np.array([-0.61, -0.95, -0.38, 0.11, 0.42, 0.66, -1.25, 0.88])
+w_n = np.array([0.55, 0.9, 0.35, 0.6, 0.8, 0.45, 0.7, 0.5])
+xf = np.linspace(-1.4, 1.0, 800)
+pf = rho(xf) / rho(xf).max()
+b.fill_between(xf, pf, color=COL["qu"], alpha=0.14, lw=0)
+b.plot(xf, pf, color=COL["qu"], lw=0.9)
+b.vlines(e_n, 0, w_n, color="0.68", lw=1.3)
+b.vlines(e_n, 0, w_n * rho(e_n) / rho(xf).max(), color=COL["qu"], lw=1.3)
+b.set_xlim(-1.4, 1.0)
+b.set_ylim(0, 1.15)
+b.set_yticks([])
+b.set_xticks([-1, 0])
+b.tick_params(pad=0.8)
+b.set_xlabel(r"$E(\mathrm{T}_n)-E(\mathrm{S}_1)$ (eV)", labelpad=0.5)
+b.text(0.30, 1.0, "QSVT filter", fontsize=4.8, color=COL["qu"], ha="left", va="center")
+b.set_facecolor("none")
+for s in ("top", "right", "left"):
+    b.spines[s].set_visible(False)
+bg.text(0.758, 0.80, r"decision: $10^{11}$–$10^{16}$ Toffolis", ha="center", va="center", fontsize=5.0,
+        color=COL["qu"])
+
+OUT.mkdir(parents=True, exist_ok=True)
+fig.savefig(OUT / "toc.pdf")
+fig.savefig(OUT / "toc.png", dpi=400)
+print("wrote", OUT / "toc.pdf")
