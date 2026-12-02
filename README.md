@@ -149,5 +149,5 @@ that produces it.
 
 ## License and citation
 
-MIT License (see `LICENSE`). To cite the code, use `CITATION.cff` or the Zenodo archive of release v1.1.0, which accompanies the submitted manuscript:
-[doi:10.5281/zenodo.24753235](https://doi.org/10.5281/zenodo.24753235). All versions: [doi:10.5281/zenodo.24733529](https://doi.org/10.5281/zenodo.24733529).
+MIT License (see `LICENSE`). To cite the code, use `CITATION.cff` or the Zenodo archive of release v1.1.1, which accompanies the submitted manuscript:
+[doi:10.5281/zenodo.24760118](https://doi.org/10.5281/zenodo.24760118). All versions: [doi:10.5281/zenodo.24733529](https://doi.org/10.5281/zenodo.24733529).
