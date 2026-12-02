@@ -37,19 +37,21 @@
    "p": 7.77709197952341e-16,
    "p_th": 1.2149461761151319e-05,
    "consistent": true,
+   "eps_qpe_mHa": 0.07947487682777925,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 92851.06980577366,
-    "C_call": 327438689.6540118,
+    "degree": 95461.51401147162,
+    "C_call": 390523383.5923409,
     "calls_sampling": 4.101258032587414e+17,
     "calls_mlae": 8076051092.262798,
     "calls_canonical": 68719476720,
-    "toffoli_sampling": 1.342910556123413e+26,
-    "toffoli_mlae": 2.644411589400423e+18,
-    "toffoli_canonical": 2.2501415413077213e+19,
-    "ratio_to_per_call": 8076051098.893174,
-    "max_depth_toffoli": 1.4063384631816356e+18,
-    "days_mlae": 30606615.61806045,
-    "days_canonical": 260433048.76246777
+    "toffoli_sampling": 1.6016371638713038e+26,
+    "toffoli_mlae": 3.1538868013335644e+18,
+    "toffoli_canonical": 2.6836562570107974e+19,
+    "ratio_to_per_call": 8076051099.223907,
+    "max_depth_toffoli": 1.6772851604618437e+18,
+    "days_mlae": 36503319.45987922,
+    "days_canonical": 310608363.0799534
    },
    "D2": {
     "free": false,
@@ -60,9 +62,9 @@
      "calls_sampling": 242349.92092083118,
      "calls_mlae": 6461.476237496097,
      "calls_canonical": 32752,
-     "toffoli_sampling": 22549060162947.086,
-     "toffoli_mlae": 603310863816.7852,
-     "toffoli_canonical": 3049235013298.871
+     "toffoli_sampling": 22549607596519.504,
+     "toffoli_mlae": 603858297389.202,
+     "toffoli_canonical": 3049782446871.288
     },
     "zone": {
      "F": 2.0,
@@ -70,27 +72,27 @@
      "stages": 1,
      "z_factor": 1.0,
      "degree": 29473.131791300584,
-     "C_call": 121460391.10697432,
+     "C_call": 123238487.99634421,
      "calls_sampling": 161565.1414824358,
      "calls_mlae": 18275.73482156362,
      "calls_canonical": 131040.0,
-     "toffoli_sampling": 19625936315689.95,
-     "toffoli_mlae": 2221948941174.1245,
-     "toffoli_canonical": 15918340692637.572
+     "toffoli_sampling": 19913762224762.895,
+     "toffoli_mlae": 2254992401983.713,
+     "toffoli_canonical": 16151889942593.02
     },
     "degree": 29473.131791300584,
-    "C_call": 121460391.10697432,
+    "C_call": 123238487.99634421,
     "calls_sampling": 161565.1414824358,
     "calls_mlae": 18275.73482156362,
     "calls_canonical": 131040.0,
-    "toffoli_sampling": 19625936315689.95,
-    "toffoli_mlae": 2221948941174.1245,
-    "toffoli_canonical": 15918340692637.572,
+    "toffoli_sampling": 19913762224762.895,
+    "toffoli_mlae": 2254992401983.713,
+    "toffoli_canonical": 16151889942593.02,
     "inside_zone": false,
-    "toffoli_best": 2221948941174.1245,
-    "toffoli_oracle_best": 603310863816.7852,
-    "days_best": 25.71700163395977,
-    "ratio_to_per_call": 18293.60930689889
+    "toffoli_best": 2254992401983.713,
+    "toffoli_oracle_best": 603858297389.202,
+    "days_best": 26.099449097033713,
+    "ratio_to_per_call": 18297.793478694788
    }
   },
   {
@@ -105,19 +107,21 @@
    "p": 9.56791943430479e-15,
    "p_th": 0.00037801839964956907,
    "consistent": true,
+   "eps_qpe_mHa": 0.0815078039086532,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 88124.98778509848,
-    "C_call": 312078923.08681744,
+    "degree": 90735.43199079645,
+    "C_call": 370555551.8876615,
     "calls_sampling": 3.333625577660302e+16,
     "calls_mlae": 2302496192.0769706,
     "calls_canonical": 17179869168,
-    "toffoli_sampling": 1.040354280250897e+25,
-    "toffoli_mlae": 7.185605342059209e+17,
-    "toffoli_canonical": 5.3614750708929e+18,
-    "ratio_to_per_call": 2302496199.0336785,
-    "max_depth_toffoli": 3.3509219179511616e+17,
-    "days_mlae": 8316672.849605566,
-    "days_canonical": 62054109.61681598
+    "toffoli_sampling": 1.2352934657167378e+25,
+    "toffoli_mlae": 8.53202749826274e+17,
+    "toffoli_canonical": 6.366095903558014e+18,
+    "ratio_to_per_call": 2302496199.233666,
+    "max_depth_toffoli": 3.978809938066288e+17,
+    "days_mlae": 9875031.826692987,
+    "days_canonical": 73681665.55043997
    },
    "D2": {
     "free": false,
@@ -128,9 +132,9 @@
      "calls_sampling": 7787.669654870344,
      "calls_mlae": 1158.3132519325281,
      "calls_canonical": 8176,
-     "toffoli_sampling": 726692525427.7332,
-     "toffoli_mlae": 109934066450.38342,
-     "toffoli_canonical": 762820621532.2316
+     "toffoli_sampling": 727173436545.6641,
+     "toffoli_mlae": 110414977568.31433,
+     "toffoli_canonical": 763301532650.1625
     },
     "zone": {
      "F": 2.0,
@@ -142,23 +146,23 @@
      "calls_sampling": 5190.3074698589935,
      "calls_mlae": 3275.993302658792,
      "calls_canonical": 16352.0,
-     "toffoli_sampling": 497460701130.8877,
-     "toffoli_mlae": 314785586624.2867,
-     "toffoli_canonical": 1562575036053.8157
+     "toffoli_sampling": 497941612248.8186,
+     "toffoli_mlae": 315266497742.2176,
+     "toffoli_canonical": 1563055947171.7466
     },
     "degree": 21462.513070333283,
     "C_call": 95425880.26383059,
     "calls_sampling": 5190.3074698589935,
     "calls_mlae": 3275.993302658792,
     "calls_canonical": 16352.0,
-    "toffoli_sampling": 497460701130.8877,
-    "toffoli_mlae": 314785586624.2867,
-    "toffoli_canonical": 1562575036053.8157,
+    "toffoli_sampling": 497941612248.8186,
+    "toffoli_mlae": 315266497742.2176,
+    "toffoli_canonical": 1563055947171.7466,
     "inside_zone": false,
-    "toffoli_best": 314785586624.2867,
-    "toffoli_oracle_best": 109934066450.38342,
-    "days_best": 3.6433516970403548,
-    "ratio_to_per_call": 3298.7443841647255
+    "toffoli_best": 315266497742.2176,
+    "toffoli_oracle_best": 110414977568.31433,
+    "days_best": 3.6489177979423335,
+    "ratio_to_per_call": 3303.784014049211
    }
   },
   {
@@ -173,19 +177,21 @@
    "p": 8.666471327576762e-17,
    "p_th": 1.2986031223767195e-08,
    "consistent": true,
+   "eps_qpe_mHa": 0.08357567736623533,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 96983.02994639003,
-    "C_call": 340867560.11101496,
+    "degree": 99593.47415208799,
+    "C_call": 407981033.36171246,
     "calls_sampling": 3.6803746006403697e+18,
     "calls_mlae": 24192821616.791004,
     "calls_canonical": 137438953456,
-    "toffoli_sampling": 1.254520310414834e+27,
-    "toffoli_mlae": 8.246548078887611e+18,
-    "toffoli_canonical": 4.684848073092911e+19,
-    "ratio_to_per_call": 24192821623.160168,
-    "max_depth_toffoli": 2.928030045547379e+18,
-    "days_mlae": 95446158.32045847,
-    "days_canonical": 542227786.2376055
+    "toffoli_sampling": 1.5015230327274578e+27,
+    "toffoli_mlae": 9.870212365741576e+18,
+    "toffoli_canonical": 5.607248625771879e+19,
+    "ratio_to_per_call": 24192821623.133472,
+    "max_depth_toffoli": 3.504530390945699e+18,
+    "days_mlae": 114238569.0479349,
+    "days_canonical": 648987109.4643378
    },
    "D2": {
     "free": false,
@@ -196,9 +202,9 @@
      "calls_sampling": 226738969.45653373,
      "calls_mlae": 197653.69303676116,
      "calls_canonical": 1048560,
-     "toffoli_sampling": 2.1094535168265096e+16,
-     "toffoli_mlae": 18390771641958.35,
-     "toffoli_canonical": 97554363206319.98
+     "toffoli_sampling": 2.1094535584830388e+16,
+     "toffoli_mlae": 18391188207250.168,
+     "toffoli_canonical": 97554779771611.8
     },
     "zone": {
      "F": 2.0,
@@ -206,27 +212,27 @@
      "stages": 1,
      "z_factor": 1.0,
      "degree": 44533.392166813115,
-     "C_call": 170406237.32739004,
+     "C_call": 184745026.17087126,
      "calls_sampling": 151159292.4590772,
      "calls_mlae": 559035.6882185434,
      "calls_canonical": 4194272.0,
-     "toffoli_sampling": 2.5758488436063852e+16,
-     "toffoli_mlae": 95265339203029.6,
-     "toffoli_canonical": 714732280889606.5
+     "toffoli_sampling": 2.792593002892987e+16,
+     "toffoli_mlae": 103281650457657.3,
+     "toffoli_canonical": 774873478015024.0
     },
     "degree": 44533.392166813115,
-    "C_call": 170406237.32739004,
+    "C_call": 184745026.17087126,
     "calls_sampling": 151159292.4590772,
     "calls_mlae": 559035.6882185434,
     "calls_canonical": 4194272.0,
-    "toffoli_sampling": 2.5758488436063852e+16,
-    "toffoli_mlae": 95265339203029.6,
-    "toffoli_canonical": 714732280889606.5,
+    "toffoli_sampling": 2.792593002892987e+16,
+    "toffoli_mlae": 103281650457657.3,
+    "toffoli_canonical": 774873478015024.0,
     "inside_zone": false,
-    "toffoli_best": 95265339203029.6,
-    "toffoli_oracle_best": 18390771641958.35,
-    "days_best": 1102.6080926276572,
-    "ratio_to_per_call": 559048.4286088819
+    "toffoli_best": 103281650457657.3,
+    "toffoli_oracle_best": 18391188207250.168,
+    "days_best": 1195.389472889552,
+    "ratio_to_per_call": 559049.6945889725
    }
   },
   {
@@ -241,29 +247,32 @@
    "p": 6.147786364446718e-08,
    "p_th": 3.1451668068109138e-09,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.015457498253644073,
    "D1": {
-    "degree": 52602.59273923549,
-    "C_call": 196631139.18776277,
+    "degree": 55903.28423126424,
+    "C_call": 228570113.3676123,
     "calls_sampling": 5188186293.467936,
     "calls_mlae": 908339.6820742409,
     "calls_canonical": 8388592,
-    "toffoli_sampling": 1.0201589833739786e+18,
-    "toffoli_mlae": 178610037497687.9,
-    "toffoli_canonical": 1649460572183333.0,
-    "ratio_to_per_call": 908350.7232653189,
-    "max_depth_toffoli": 103091150071334.58,
-    "days_mlae": 2067.2458043713877,
-    "days_canonical": 19090.9788447145,
+    "toffoli_sampling": 1.1858643314413002e+18,
+    "toffoli_mlae": 207621475149989.8,
+    "toffoli_canonical": 1917383595476625.2,
+    "ratio_to_per_call": 908349.1804375557,
+    "max_depth_toffoli": 119836339027165.34,
+    "days_mlae": 2403.0263327545117,
+    "days_canonical": 22191.93976246094,
     "channel_route": {
-     "toffoli": 10674831468974.008,
+     "toffoli": 15910371848932.61,
      "channels": [
       {
        "T": 1,
        "p_n": 6.081146416099683e-07,
        "gap_eV": 0.9231789498718239,
        "calls": 288811.7788392479,
-       "C_call": 36946171.05957395,
-       "toffoli": 10672660426994.35
+       "C_call": 55070560.46688175,
+       "toffoli": 15907699189523.545,
+       "eps_qpe_mHa": 0.08086395878006626
       }
      ]
     }
@@ -273,13 +282,13 @@
     "margin_rel": 0.9488406619820146,
     "oracle": {
      "degree": 42923.52926483998,
-     "C_call": 165174182.89597735,
+     "C_call": 178123580.93974856,
      "calls_sampling": 23663544.916728564,
      "calls_mlae": 117384.49874621912,
      "calls_canonical": 1048560,
-     "toffoli_sampling": 3908608867084878.5,
-     "toffoli_mlae": 19391059707040.277,
-     "toffoli_canonical": 173197212259385.66
+     "toffoli_sampling": 4215037529338255.5,
+     "toffoli_mlae": 20911118305473.63,
+     "toffoli_canonical": 186775433072162.4
     },
     "zone": {
      "F": 2.0,
@@ -287,27 +296,27 @@
      "stages": 3,
      "z_factor": 1.2214407094731925,
      "degree": 43441.5979049323,
-     "C_call": 166857905.97627738,
+     "C_call": 180254422.7164794,
      "calls_sampling": 36572944.66608291,
      "calls_mlae": 528285.3029931183,
      "calls_canonical": 2883540.0,
-     "toffoli_sampling": 6102487133410838.0,
-     "toffoli_mlae": 88150750457454.6,
-     "toffoli_canonical": 481143617240814.56
+     "toffoli_sampling": 6592437198868499.0,
+     "toffoli_mlae": 95227933362604.6,
+     "toffoli_canonical": 519773009121856.7
     },
     "degree": 43441.5979049323,
-    "C_call": 166857905.97627738,
+    "C_call": 180254422.7164794,
     "calls_sampling": 36572944.66608291,
     "calls_mlae": 528285.3029931183,
     "calls_canonical": 2883540.0,
-    "toffoli_sampling": 6102487133410838.0,
-    "toffoli_mlae": 88150750457454.6,
-    "toffoli_canonical": 481143617240814.56,
+    "toffoli_sampling": 6592437198868499.0,
+    "toffoli_mlae": 95227933362604.6,
+    "toffoli_canonical": 519773009121856.7,
     "inside_zone": false,
-    "toffoli_best": 88150750457454.6,
-    "toffoli_oracle_best": 19391059707040.277,
-    "days_best": 1020.2633154797985,
-    "ratio_to_per_call": 528298.3143153385
+    "toffoli_best": 95227933362604.6,
+    "toffoli_oracle_best": 20911118305473.63,
+    "days_best": 1102.1751546597752,
+    "ratio_to_per_call": 528297.3473132905
    }
   },
   {
@@ -322,29 +331,32 @@
    "p": 5.963259372120956e-08,
    "p_th": 2.921490855281952e-09,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.01557018876585741,
    "D1": {
-    "degree": 52720.096017553944,
-    "C_call": 197013024.84229773,
+    "degree": 55955.64772292977,
+    "C_call": 228796247.0456825,
     "calls_sampling": 5348729438.184258,
     "calls_mlae": 922286.435829696,
     "calls_canonical": 8388592,
-    "toffoli_sampling": 1.0537693678507665e+18,
-    "toffoli_mlae": 181704611535809.78,
-    "toffoli_canonical": 1652664055129879.8,
-    "ratio_to_per_call": 922297.4556187753,
-    "max_depth_toffoli": 103291367755493.75,
-    "days_mlae": 2103.062633516317,
-    "days_canonical": 19128.056193632867,
+    "toffoli_sampling": 1.223769224090362e+18,
+    "toffoli_mlae": 211017846260952.78,
+    "toffoli_canonical": 1919280538639415.5,
+    "ratio_to_per_call": 922295.9248051827,
+    "max_depth_toffoli": 119954897974839.73,
+    "days_mlae": 2442.3361835758424,
+    "days_canonical": 22213.895123141385,
     "channel_route": {
-     "toffoli": 10748341403822.152,
+     "toffoli": 16031290286949.217,
      "channels": [
       {
        "T": 1,
        "p_n": 5.992873355494022e-07,
        "gap_eV": 0.9251727361940656,
        "calls": 290931.05516348785,
-       "C_call": 36929709.390512735,
-       "toffoli": 10746170361842.494
+       "C_call": 55084895.36445336,
+       "toffoli": 16028598509449.977,
+       "eps_qpe_mHa": 0.080278463983722
       }
      ]
     }
@@ -354,13 +366,13 @@
     "margin_rel": 0.9510084892677935,
     "oracle": {
      "degree": 42978.650538546775,
-     "C_call": 165353327.03552443,
+     "C_call": 178350297.44739148,
      "calls_sampling": 23909903.193245236,
      "calls_mlae": 118445.37300031517,
      "calls_canonical": 1048560,
-     "toffoli_sampling": 3953584213142389.0,
-     "toffoli_mlae": 19587507539545.445,
-     "toffoli_canonical": 173385055638349.16
+     "toffoli_sampling": 4264340517495602.5,
+     "toffoli_mlae": 21126938547853.098,
+     "toffoli_canonical": 187013158933416.47
     },
     "zone": {
      "F": 2.0,
@@ -368,27 +380,27 @@
      "stages": 3,
      "z_factor": 1.2214407094731925,
      "degree": 43489.11608654073,
-     "C_call": 167012340.06650478,
+     "C_call": 180449867.33267444,
      "calls_sampling": 37611265.19543076,
      "calls_mlae": 534218.4484050456,
      "calls_canonical": 2883540.0,
-     "toffoli_sampling": 6281547584192758.0,
-     "toffoli_mlae": 89223244216803.66,
-     "toffoli_canonical": 481588934117348.9
+     "toffoli_sampling": 6786949985771497.0,
+     "toffoli_mlae": 96401819183337.31,
+     "toffoli_canonical": 520336581490439.75
     },
     "degree": 43489.11608654073,
-    "C_call": 167012340.06650478,
+    "C_call": 180449867.33267444,
     "calls_sampling": 37611265.19543076,
     "calls_mlae": 534218.4484050456,
     "calls_canonical": 2883540.0,
-    "toffoli_sampling": 6281547584192758.0,
-    "toffoli_mlae": 89223244216803.66,
-    "toffoli_canonical": 481588934117348.9,
+    "toffoli_sampling": 6786949985771497.0,
+    "toffoli_mlae": 96401819183337.31,
+    "toffoli_canonical": 520336581490439.75,
     "inside_zone": false,
-    "toffoli_best": 89223244216803.66,
-    "toffoli_oracle_best": 19587507539545.445,
-    "days_best": 1032.6764376944868,
-    "ratio_to_per_call": 534231.4476958691
+    "toffoli_best": 96401819183337.31,
+    "toffoli_oracle_best": 21126938547853.098,
+    "days_best": 1115.7617961034412,
+    "ratio_to_per_call": 534230.479680057
    }
   },
   {
@@ -403,19 +415,21 @@
    "p": 5.449939627371687e-07,
    "p_th": 0.001399512555285427,
    "consistent": true,
+   "eps_qpe_mHa": 0.08563854491822966,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 44905.69493076049,
-    "C_call": 171616221.310219,
+    "degree": 49534.17988616063,
+    "C_call": 203864159.60055423,
     "calls_sampling": 585251638.2199591,
     "calls_mlae": 305078.63204677205,
     "calls_canonical": 2097136,
-    "toffoli_sampling": 1.004386768379667e+17,
-    "toffoli_mlae": 52358613076337.36,
-    "toffoli_canonical": 359904726935607.1,
-    "ratio_to_per_call": 305091.28261070524,
-    "max_depth_toffoli": 22493909743351.715,
-    "days_mlae": 606.002466161312,
-    "days_canonical": 4165.56396916212
+    "toffoli_sampling": 1.1931183590707296e+17,
+    "toffoli_mlae": 62197125447697.36,
+    "toffoli_canonical": 427533394721463.3,
+    "ratio_to_per_call": 305091.02516874316,
+    "max_depth_toffoli": 26720679263004.242,
+    "days_mlae": 719.8741371261268,
+    "days_canonical": 4948.303179646567
    },
    "D2": {
     "free": false,
@@ -426,9 +440,9 @@
      "calls_sampling": 2109.698166769725,
      "calls_mlae": 614.0048341626758,
      "calls_canonical": 4080,
-     "toffoli_sampling": 198445629007.0829,
-     "toffoli_mlae": 59294637741.53255,
-     "toffoli_canonical": 381751556237.7915
+     "toffoli_sampling": 198801100422.8822,
+     "toffoli_mlae": 59650109157.33185,
+     "toffoli_canonical": 382107027653.5908
     },
     "zone": {
      "F": 2.0,
@@ -440,23 +454,23 @@
      "calls_sampling": 1400.6519069211995,
      "calls_mlae": 1726.0816194279844,
      "calls_canonical": 8160.0,
-     "toffoli_sampling": 132479907451.6639,
-     "toffoli_mlae": 162756078438.9683,
-     "toffoli_canonical": 761332070495.9252
+     "toffoli_sampling": 132835378867.46318,
+     "toffoli_mlae": 163111549854.7676,
+     "toffoli_canonical": 761687541911.7244
     },
     "degree": 20726.685225816298,
     "C_call": 93034439.76915039,
     "calls_sampling": 1400.6519069211995,
     "calls_mlae": 1726.0816194279844,
     "calls_canonical": 8160.0,
-    "toffoli_sampling": 132479907451.6639,
-    "toffoli_mlae": 162756078438.9683,
-    "toffoli_canonical": 761332070495.9252,
+    "toffoli_sampling": 132835378867.46318,
+    "toffoli_mlae": 163111549854.7676,
+    "toffoli_canonical": 761687541911.7244,
     "inside_zone": false,
-    "toffoli_best": 132479907451.6639,
-    "toffoli_oracle_best": 59294637741.53255,
-    "days_best": 1.5333322621720358,
-    "ratio_to_per_call": 1423.9878025856976
+    "toffoli_best": 132835378867.46318,
+    "toffoli_oracle_best": 59650109157.33185,
+    "days_best": 1.5374465146697127,
+    "ratio_to_per_call": 1427.8086609332227
    }
   },
   {
@@ -471,19 +485,21 @@
    "p": 2.3159493562521778e-08,
    "p_th": 0.0011815604014850435,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.024490058363368587,
    "D1": {
-    "degree": 55198.76334976359,
-    "C_call": 205068693.6719791,
+    "degree": 57580.76572802152,
+    "C_call": 235814379.3378689,
     "calls_sampling": 13772261843.759626,
     "calls_mlae": 1479936.715561843,
     "calls_canonical": 8388592,
-    "toffoli_sampling": 2.8242597473792707e+18,
-    "toffoli_mlae": 303490860019446.1,
-    "toffoli_canonical": 1720239774229194.2,
-    "ratio_to_per_call": 1479947.3024629483,
-    "max_depth_toffoli": 107514850199200.9,
-    "days_mlae": 3512.6256946695153,
-    "days_canonical": 19910.182572097154
+    "toffoli_sampling": 3.247697380935832e+18,
+    "toffoli_mlae": 348992529081519.94,
+    "toffoli_canonical": 1978152787040592.0,
+    "ratio_to_per_call": 1479945.922133494,
+    "max_depth_toffoli": 123634413499913.27,
+    "days_mlae": 4039.2653828879625,
+    "days_canonical": 22895.286887043887
    },
    "D2": {
     "free": false,
@@ -539,19 +555,21 @@
    "p": 4.286721013382439e-12,
    "p_th": 8.109716433851488e-08,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.02380551972658829,
    "D1": {
-    "degree": 76629.30471511034,
-    "C_call": 274717953.109356,
+    "degree": 79239.74892080831,
+    "C_call": 321985962.1370667,
     "calls_sampling": 74406197304694.89,
     "calls_mlae": 108779000.87888968,
     "calls_canonical": 536870896,
-    "toffoli_sampling": 2.0440718222198835e+22,
-    "toffoli_mlae": 2.9883546633771388e+16,
-    "toffoli_canonical": 1.474880758041479e+17,
-    "ratio_to_per_call": 108779008.7816931,
-    "max_depth_toffoli": 9218004602069120.0,
-    "days_mlae": 345874.38233531703,
-    "days_canonical": 1707037.9143998602
+    "toffoli_sampling": 2.3957751028114776e+22,
+    "toffoli_mlae": 3.50253134293401e+16,
+    "toffoli_canonical": 1.7286489416299107e+17,
+    "ratio_to_per_call": 108779007.62155002,
+    "max_depth_toffoli": 1.0804055749496818e+16,
+    "days_mlae": 405385.5720988438,
+    "days_canonical": 2000751.0898494336
    },
    "D2": {
     "free": false,
@@ -572,27 +590,27 @@
      "stages": 1,
      "z_factor": 1.0,
      "degree": 40660.41164351538,
-     "C_call": 157819050.6266724,
+     "C_call": 168813388.9999743,
      "calls_sampling": 24206210.379975554,
      "calls_mlae": 224847.6096798754,
      "calls_canonical": 1048544.0,
-     "toffoli_sampling": 3820203312479224.0,
-     "toffoli_mlae": 35487407337334.19,
-     "toffoli_canonical": 165482389662273.22
+     "toffoli_sampling": 4086334580132008.5,
+     "toffoli_mlae": 37959458040582.85,
+     "toffoli_canonical": 177010437197568.72
     },
     "degree": 40660.41164351538,
-    "C_call": 157819050.6266724,
+    "C_call": 168813388.9999743,
     "calls_sampling": 24206210.379975554,
     "calls_mlae": 224847.6096798754,
     "calls_canonical": 1048544.0,
-    "toffoli_sampling": 3820203312479224.0,
-    "toffoli_mlae": 35487407337334.19,
-    "toffoli_canonical": 165482389662273.22,
+    "toffoli_sampling": 4086334580132008.5,
+    "toffoli_mlae": 37959458040582.85,
+    "toffoli_canonical": 177010437197568.72,
     "inside_zone": false,
-    "toffoli_best": 35487407337334.19,
+    "toffoli_best": 37959458040582.85,
     "toffoli_oracle_best": 7424567658461.076,
-    "days_best": 410.73388121914564,
-    "ratio_to_per_call": 224861.36620654972
+    "days_best": 439.3455791734126,
+    "ratio_to_per_call": 224860.47028289107
    }
   },
   {
@@ -607,29 +625,32 @@
    "p": 3.103213193406004e-09,
    "p_th": 7.088162175480975e-08,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.024886327172532224,
    "D1": {
-    "degree": 58684.85090457002,
-    "C_call": 216398478.22509998,
+    "degree": 61369.879230430786,
+    "C_call": 251819327.97756684,
     "calls_sampling": 102783337667.44363,
     "calls_mlae": 4042982.567551336,
     "calls_canonical": 33554416,
-    "toffoli_sampling": 2.2242157860302442e+19,
-    "toffoli_mlae": 874897446150696.1,
-    "toffoli_canonical": 7261126731173926.0,
-    "ratio_to_per_call": 4042992.6001633825,
-    "max_depth_toffoli": 453820285008246.6,
-    "days_mlae": 10126.127848966391,
-    "days_canonical": 84040.81864784638,
+    "toffoli_sampling": 2.5882831020878033e+19,
+    "toffoli_mlae": 1018103324227774.8,
+    "toffoli_canonical": 8449652658841696.0,
+    "ratio_to_per_call": 4042991.18897844,
+    "max_depth_toffoli": 528103155487482.25,
+    "days_mlae": 11783.60328967332,
+    "days_canonical": 97796.90577363074,
     "channel_route": {
-     "toffoli": 75460379729841.6,
+     "toffoli": 123542777246054.89,
      "channels": [
       {
        "T": 1,
        "p_n": 1.3257944224951578e-08,
        "gap_eV": 1.0138783193805183,
        "calls": 1956003.2889557367,
-       "C_call": 38576641.4974519,
-       "toffoli": 75458208687861.94
+       "C_call": 63156455.309226744,
+       "toffoli": 123538505774844.2,
+       "eps_qpe_mHa": 0.050228384097394024
       }
      ]
     }
@@ -639,13 +660,13 @@
     "margin_rel": 21.841363882257788,
     "oracle": {
      "degree": 37359.91936095128,
-     "C_call": 147092450.70833907,
+     "C_call": 154007966.16370302,
      "calls_sampling": 50705184.39731323,
      "calls_mlae": 106978.04031928207,
      "calls_canonical": 524272,
-     "toffoli_sampling": 7458352007661019.0,
-     "toffoli_mlae": 15737833164518.365,
-     "toffoli_canonical": 77118624359742.0
+     "toffoli_sampling": 7809004494027718.0,
+     "toffoli_mlae": 16477641455730.908,
+     "toffoli_canonical": 80744235478556.56
     },
     "zone": {
      "F": 2.0,
@@ -653,27 +674,27 @@
      "stages": 1,
      "z_factor": 1.0,
      "degree": 41603.96527990299,
-     "C_call": 160885599.94493213,
+     "C_call": 172696149.4208824,
      "calls_sampling": 28859007.308214176,
      "calls_mlae": 280816.30401391874,
      "calls_canonical": 2097120.0,
-     "toffoli_sampling": 4643000875639199.0,
-     "toffoli_mlae": 45181470587577.42,
-     "toffoli_canonical": 337398580398495.75
+     "toffoli_sampling": 4983841609279673.0,
+     "toffoli_mlae": 48498065439787.305,
+     "toffoli_canonical": 362166719915500.6
     },
     "degree": 41603.96527990299,
-    "C_call": 160885599.94493213,
+    "C_call": 172696149.4208824,
     "calls_sampling": 28859007.308214176,
     "calls_mlae": 280816.30401391874,
     "calls_canonical": 2097120.0,
-    "toffoli_sampling": 4643000875639199.0,
-    "toffoli_mlae": 45181470587577.42,
-    "toffoli_canonical": 337398580398495.75,
+    "toffoli_sampling": 4983841609279673.0,
+    "toffoli_mlae": 48498065439787.305,
+    "toffoli_canonical": 362166719915500.6,
     "inside_zone": false,
-    "toffoli_best": 45181470587577.42,
-    "toffoli_oracle_best": 15737833164518.365,
-    "days_best": 522.9336873562202,
-    "ratio_to_per_call": 280829.79833522777
+    "toffoli_best": 48498065439787.305,
+    "toffoli_oracle_best": 16477641455730.908,
+    "days_best": 561.3202018493901,
+    "ratio_to_per_call": 280828.87546954723
    }
   },
   {
@@ -688,29 +709,32 @@
    "p": 2.1217173286653238e-06,
    "p_th": 0.00027724025583287197,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.016898794903739058,
    "D1": {
-    "degree": 42014.17498265528,
-    "C_call": 162218781.47887707,
+    "degree": 44963.32078430795,
+    "C_call": 186513343.70309415,
     "calls_sampling": 150330397.55232513,
     "calls_mlae": 154619.32044657035,
     "calls_canonical": 1048560,
-    "toffoli_sampling": 2.438641608121533e+16,
-    "toffoli_mlae": 25084328797914.32,
-    "toffoli_canonical": 170098296549471.0,
-    "ratio_to_per_call": 154632.70386592453,
-    "max_depth_toffoli": 10631007844218.209,
-    "days_mlae": 290.3278796054898,
-    "days_canonical": 1968.7302841373958,
+    "toffoli_sampling": 2.803862727874158e+16,
+    "toffoli_mlae": 28840737499569.684,
+    "toffoli_canonical": 195572602715296.06,
+    "ratio_to_per_call": 154630.96058950355,
+    "max_depth_toffoli": 12223151979582.275,
+    "days_mlae": 333.8048321709454,
+    "days_canonical": 2263.571790686297,
     "channel_route": {
-     "toffoli": 1634260212526.8887,
+     "toffoli": 2143352537693.7112,
      "channels": [
       {
        "T": 1,
        "p_n": 2.303210163995329e-05,
        "gap_eV": 0.9795848636633545,
        "calls": 46928.775686035224,
-       "C_call": 34731741.98006179,
-       "toffoli": 1632089170547.2307
+       "C_call": 45548142.90123933,
+       "toffoli": 2140435559410.7246,
+       "eps_qpe_mHa": 0.07396965971775142
       }
      ]
     }
@@ -769,29 +793,32 @@
    "p": 1.941323541553423e-07,
    "p_th": 2.0693742512104292e-07,
    "consistent": true,
+   "eps_qpe_mHa": 0.1,
+   "qpe_rate_bias": 0.01576843077701848,
    "D1": {
-    "degree": 48169.01613067653,
-    "C_call": 182222015.20994613,
+    "degree": 53514.21140901047,
+    "C_call": 218694460.558228,
     "calls_sampling": 1642995629.9643319,
     "calls_mlae": 511162.16499935865,
     "calls_canonical": 4194288,
-    "toffoli_sampling": 2.993899768442775e+17,
-    "toffoli_mlae": 93147170847241.78,
-    "toffoli_canonical": 764293782772874.1,
-    "ratio_to_per_call": 511174.0792676602,
-    "max_depth_toffoli": 47768225733180.91,
-    "days_mlae": 1078.0922551764095,
-    "days_canonical": 8845.992856167524,
+    "toffoli_sampling": 3.593140451656175e+17,
+    "toffoli_mlae": 111790504974290.33,
+    "toffoli_canonical": 917269722627828.6,
+    "ratio_to_per_call": 511172.0922831779,
+    "max_depth_toffoli": 57329221974115.56,
+    "days_mlae": 1293.8715853505826,
+    "days_canonical": 10616.547715599869,
     "channel_route": {
-     "toffoli": 5742264201782.012,
+     "toffoli": 8228207124869.856,
      "channels": [
       {
        "T": 1,
        "p_n": 1.9857063891653574e-06,
        "gap_eV": 0.9601880191453451,
        "calls": 159826.95122541394,
-       "C_call": 35900841.9658218,
-       "toffoli": 5740093159802.354
+       "C_call": 51447871.98640382,
+       "toffoli": 8225481825746.08,
+       "eps_qpe_mHa": 0.07927206826237793
       }
      ]
     }
@@ -801,13 +828,13 @@
     "margin_rel": 0.06596051967439785,
     "oracle": {
      "degree": 55357.506767603394,
-     "C_call": 205584609.77995846,
+     "C_call": 226213153.17760473,
      "calls_sampling": 7277110505.558422,
      "calls_mlae": 1575053.28597107,
      "calls_canonical": 8388592,
-     "toffoli_sampling": 1.4960619257819064e+18,
-     "toffoli_mlae": 323808886220983.44,
-     "toffoli_canonical": 1724567583965261.0
+     "toffoli_sampling": 1.646178115655286e+18,
+     "toffoli_mlae": 356299941284243.0,
+     "toffoli_canonical": 1897612018082409.5
     },
     "zone": {
      "F": 2.0,
@@ -815,27 +842,27 @@
      "stages": 4,
      "z_factor": 1.2743629444795692,
      "degree": 43556.817555519294,
-     "C_call": 167232369.84068513,
+     "C_call": 180728326.80171287,
      "calls_sampling": 20531332.4353228,
      "calls_mlae": 566304.6921299503,
      "calls_canonical": 3014610.0,
-     "toffoli_sampling": 3433505550187936.5,
-     "toffoli_mlae": 94706646758770.83,
-     "toffoli_canonical": 504142545487407.5
+     "toffoli_sampling": 3710595529087605.5,
+     "toffoli_mlae": 102349470510584.7,
+     "toffoli_canonical": 544827592301691.3
     },
     "degree": 43556.817555519294,
-    "C_call": 167232369.84068513,
+    "C_call": 180728326.80171287,
     "calls_sampling": 20531332.4353228,
     "calls_mlae": 566304.6921299503,
     "calls_canonical": 3014610.0,
-    "toffoli_sampling": 3433505550187936.5,
-    "toffoli_mlae": 94706646758770.83,
-    "toffoli_canonical": 504142545487407.5,
+    "toffoli_sampling": 3710595529087605.5,
+    "toffoli_mlae": 102349470510584.7,
+    "toffoli_canonical": 544827592301691.3,
     "inside_zone": true,
-    "toffoli_best": 94706646758770.83,
-    "toffoli_oracle_best": 323808886220983.44,
-    "days_best": 1096.1417448931809,
-    "ratio_to_per_call": 566317.6743174401
+    "toffoli_best": 102349470510584.7,
+    "toffoli_oracle_best": 356299941284243.0,
+    "days_best": 1184.6003531317674,
+    "ratio_to_per_call": 566316.7048676217
    }
   },
   {
@@ -850,29 +877,32 @@
    "p": 7.655666374838921e-08,
    "p_th": 1.1719372685333152e-08,
    "consistent": true,
+   "eps_qpe_mHa": 0.09509549716230908,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 51756.82001031846,
-    "C_call": 193882377.8187824,
+    "degree": 55526.378889767715,
+    "C_call": 226942433.69144934,
     "calls_sampling": 4166307593.5519257,
     "calls_mlae": 813984.5661748515,
     "calls_canonical": 4194288,
-    "toffoli_sampling": 8.077736251333384e+17,
-    "toffoli_mlae": 157819434239749.88,
-    "toffoli_canonical": 813200701738764.8,
-    "ratio_to_per_call": 813995.7639020719,
-    "max_depth_toffoli": 50824908168549.07,
-    "days_mlae": 1826.6138222193274,
-    "days_canonical": 9412.045159013482,
+    "toffoli_sampling": 9.455119870682044e+17,
+    "toffoli_mlae": 184729918799731.2,
+    "toffoli_canonical": 951864206687573.4,
+    "ratio_to_per_call": 813994.614382649,
+    "max_depth_toffoli": 59491370395177.6,
+    "days_mlae": 2138.0777638857776,
+    "days_canonical": 11016.94683666173,
     "channel_route": {
-     "toffoli": 7544139037006.395,
+     "toffoli": 11030250602052.895,
      "channels": [
       {
        "T": 1,
        "p_n": 1.1557736991674603e-06,
        "gap_eV": 0.9778364292286336,
        "calls": 209493.80657749227,
-       "C_call": 35990548.24686709,
-       "toffoli": 7541967995026.736
+       "C_call": 52608865.509816766,
+       "toffoli": 11025741048713.875,
+       "eps_qpe_mHa": 0.047546037979552536
       }
      ]
     }
@@ -882,13 +912,13 @@
     "margin_rel": 0.8469189733260845,
     "oracle": {
      "degree": 42940.37308345696,
-     "C_call": 165228925.30648252,
+     "C_call": 178192860.39349496,
      "calls_sampling": 37345440.65718416,
      "calls_mlae": 133715.3493135021,
      "calls_canonical": 1048560,
-     "toffoli_sampling": 6170549195925537.0,
-     "toffoli_mlae": 22095814506030.516,
-     "toffoli_canonical": 173254612961344.97
+     "toffoli_sampling": 6654693173723900.0,
+     "toffoli_mlae": 23829400937420.066,
+     "toffoli_canonical": 186848186058934.88
     },
     "zone": {
      "F": 2.0,
@@ -896,27 +926,27 @@
      "stages": 3,
      "z_factor": 1.2214407094731925,
      "degree": 43611.44861111558,
-     "C_call": 167409920.77137303,
+     "C_call": 180953027.0181759,
      "calls_sampling": 33251145.095685475,
      "calls_mlae": 549801.3546722564,
      "calls_canonical": 2883540.0,
-     "toffoli_sampling": 5566573737068114.0,
-     "toffoli_mlae": 92044372267655.66,
-     "toffoli_canonical": 482735373983064.7
+     "toffoli_sampling": 6016897637249593.0,
+     "toffoli_mlae": 99490499751370.3,
+     "toffoli_canonical": 521787571892722.7
     },
     "degree": 43611.44861111558,
-    "C_call": 167409920.77137303,
+    "C_call": 180953027.0181759,
     "calls_sampling": 33251145.095685475,
     "calls_mlae": 549801.3546722564,
     "calls_canonical": 2883540.0,
-    "toffoli_sampling": 5566573737068114.0,
-    "toffoli_mlae": 92044372267655.66,
-    "toffoli_canonical": 482735373983064.7,
+    "toffoli_sampling": 6016897637249593.0,
+    "toffoli_mlae": 99490499751370.3,
+    "toffoli_canonical": 521787571892722.7,
     "inside_zone": false,
-    "toffoli_best": 92044372267655.66,
-    "toffoli_oracle_best": 22095814506030.516,
-    "days_best": 1065.328382727496,
-    "ratio_to_per_call": 549814.3230911508
+    "toffoli_best": 99490499751370.3,
+    "toffoli_oracle_best": 23829400937420.066,
+    "days_best": 1151.510413789008,
+    "ratio_to_per_call": 549813.9566428857
    }
   },
   {
@@ -931,29 +961,32 @@
    "p": 2.2127040760197264e-05,
    "p_th": 6.352066792539008e-07,
    "consistent": true,
+   "eps_qpe_mHa": 0.022915701492242584,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 38149.87734467884,
-    "C_call": 149659814.15545365,
+    "degree": 40188.50996246202,
+    "C_call": 166690533.51541597,
     "calls_sampling": 14414878.743553769,
     "calls_mlae": 47878.92666136541,
     "calls_canonical": 262128,
-    "toffoli_sampling": 2157330244875636.0,
-    "toffoli_mlae": 7167722308082.2,
-    "toffoli_canonical": 39232198806920.414,
-    "ratio_to_per_call": 47893.43317396473,
-    "max_depth_toffoli": 2451876735308.7974,
-    "days_mlae": 82.95974893613658,
-    "days_canonical": 454.0763750800974,
+    "toffoli_sampling": 2402833129672945.5,
+    "toffoli_mlae": 7990265179267.395,
+    "toffoli_canonical": 43703557519267.875,
+    "ratio_to_per_call": 47934.726770362366,
+    "max_depth_toffoli": 2730891010583.0596,
+    "days_mlae": 92.47992105633558,
+    "days_canonical": 505.8282120285633,
     "channel_route": {
-     "toffoli": 413364529656.93036,
+     "toffoli": 510407953885.6671,
      "channels": [
       {
        "T": 2,
        "p_n": 0.0014976277801295138,
        "gap_eV": 0.1369681276658299,
        "calls": 5818.31554021232,
-       "C_call": 70299117.1363471,
-       "toffoli": 411193487677.27246
+       "C_call": 81321636.09719138,
+       "toffoli": 491781446472.72345,
+       "eps_qpe_mHa": 0.01141149912320417
       }
      ]
     }
@@ -963,13 +996,13 @@
     "margin_rel": 0.9712927414859501,
     "oracle": {
      "degree": 30017.896871468132,
-     "C_call": 123230877.61751884,
+     "C_call": 125287834.31203073,
      "calls_sampling": 51590.94655178811,
      "calls_mlae": 5764.597381968683,
      "calls_canonical": 65520,
-     "toffoli_sampling": 6359768662675.015,
-     "toffoli_mlae": 712547436471.3103,
-     "toffoli_canonical": 8076258143479.493
+     "toffoli_sampling": 6473019313520.183,
+     "toffoli_mlae": 731535271606.5797,
+     "toffoli_canonical": 8218160254063.175
     },
     "zone": {
      "F": 2.0,
@@ -977,27 +1010,27 @@
      "stages": 3,
      "z_factor": 1.2214407094731925,
      "degree": 30724.35589675296,
-     "C_call": 125526869.44969454,
+     "C_call": 127945455.46536475,
      "calls_sampling": 99066.63684599611,
      "calls_mlae": 26576.542561337024,
      "calls_canonical": 180180.0,
-     "toffoli_sampling": 12437695832167.31,
-     "toffoli_mlae": 3338241230500.861,
-     "toffoli_canonical": 22619602379425.62
+     "toffoli_sampling": 12684427322621.78,
+     "toffoli_mlae": 3409649192643.8384,
+     "toffoli_canonical": 23062513515688.344
     },
     "degree": 30724.35589675296,
-    "C_call": 125526869.44969454,
+    "C_call": 127945455.46536475,
     "calls_sampling": 99066.63684599611,
     "calls_mlae": 26576.542561337024,
     "calls_canonical": 180180.0,
-    "toffoli_sampling": 12437695832167.31,
-    "toffoli_mlae": 3338241230500.861,
-    "toffoli_canonical": 22619602379425.62,
+    "toffoli_sampling": 12684427322621.78,
+    "toffoli_mlae": 3409649192643.8384,
+    "toffoli_canonical": 23062513515688.344,
     "inside_zone": false,
-    "toffoli_best": 3338241230500.861,
-    "toffoli_oracle_best": 712547436471.3103,
-    "days_best": 38.63705127894515,
-    "ratio_to_per_call": 26593.837997678067
+    "toffoli_best": 3409649192643.8384,
+    "toffoli_oracle_best": 731535271606.5797,
+    "days_best": 39.46353232226665,
+    "ratio_to_per_call": 26649.240336377883
    }
   },
   {
@@ -1012,29 +1045,32 @@
    "p": 1.6019738932310085e-06,
    "p_th": 3.844121553217642e-05,
    "consistent": true,
+   "eps_qpe_mHa": 0.08001403180946569,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 42611.9400368214,
-    "C_call": 164161517.90491694,
+    "degree": 45561.08583847407,
+    "C_call": 188971980.74752125,
     "calls_sampling": 199103500.28776702,
     "calls_mlae": 177942.56330635125,
     "calls_canonical": 1048560,
-    "toffoli_sampling": 3.268513499846388e+16,
-    "toffoli_mlae": 29213492334242.055,
-    "toffoli_canonical": 172135372256359.38,
-    "ratio_to_per_call": 177955.78834232414,
-    "max_depth_toffoli": 10758325075898.732,
-    "days_mlae": 338.11912423891266,
-    "days_canonical": 1992.3075492634187,
+    "toffoli_sampling": 3.762498552364769e+16,
+    "toffoli_mlae": 33628859150980.457,
+    "toffoli_canonical": 198151160636308.94,
+    "ratio_to_per_call": 177956.8538042197,
+    "max_depth_toffoli": 12384278758288.805,
+    "days_mlae": 389.2229068400516,
+    "days_canonical": 2293.4162110683906,
     "channel_route": {
-     "toffoli": 1345972543126.939,
+     "toffoli": 1746389811313.3552,
      "channels": [
       {
        "T": 1,
        "p_n": 3.347159955570896e-05,
        "gap_eV": 0.9948492101920805,
        "calls": 38928.44168440824,
-       "C_call": 34464016.56773684,
-       "toffoli": 1343801501147.281
+       "C_call": 44586660.53802297,
+       "toffoli": 1741039512985.1443,
+       "eps_qpe_mHa": 0.040002278541259914
       }
      ]
     }
@@ -1048,9 +1084,9 @@
      "calls_sampling": 92741.1052691547,
      "calls_mlae": 4564.248116792127,
      "calls_canonical": 32752,
-     "toffoli_sampling": 8818466931078.19,
-     "toffoli_mlae": 436064532812.1822,
-     "toffoli_canonical": 3115691439668.8643
+     "toffoli_sampling": 8818996392786.598,
+     "toffoli_mlae": 436593994520.5915,
+     "toffoli_canonical": 3116220901377.274
     },
     "zone": {
      "F": 2.0,
@@ -1058,27 +1094,27 @@
      "stages": 1,
      "z_factor": 1.0,
      "degree": 26459.93929457156,
-     "C_call": 111667515.49260499,
+     "C_call": 111903189.22916411,
      "calls_sampling": 53103.2025361802,
      "calls_mlae": 12007.456755115896,
      "calls_canonical": 65504.0,
-     "toffoli_sampling": 5932073733895.501,
-     "toffoli_mlae": 1343013905208.3467,
-     "toffoli_canonical": 7316839976807.255
+     "toffoli_sampling": 5945118225768.868,
+     "toffoli_mlae": 1346373209116.8062,
+     "toffoli_canonical": 7332807010955.233
     },
     "degree": 26459.93929457156,
-    "C_call": 111667515.49260499,
+    "C_call": 111903189.22916411,
     "calls_sampling": 53103.2025361802,
     "calls_mlae": 12007.456755115896,
     "calls_canonical": 65504.0,
-    "toffoli_sampling": 5932073733895.501,
-    "toffoli_mlae": 1343013905208.3467,
-    "toffoli_canonical": 7316839976807.255,
+    "toffoli_sampling": 5945118225768.868,
+    "toffoli_mlae": 1346373209116.8062,
+    "toffoli_canonical": 7332807010955.233,
     "inside_zone": false,
-    "toffoli_best": 1343013905208.3467,
-    "toffoli_oracle_best": 436064532812.1822,
-    "days_best": 15.544142421392902,
-    "ratio_to_per_call": 12026.898774310832
+    "toffoli_best": 1346373209116.8062,
+    "toffoli_oracle_best": 436593994520.5915,
+    "days_best": 15.583023253666736,
+    "ratio_to_per_call": 12031.589254883502
    }
   },
   {
@@ -1093,29 +1129,32 @@
    "p": 1.0599111784888866e-08,
    "p_th": 8.850817050778633e-09,
    "consistent": true,
+   "eps_qpe_mHa": 0.07943609954005842,
+   "qpe_rate_bias": 0.025,
    "D1": {
-    "degree": 56541.80814968089,
-    "C_call": 209433589.2717103,
+    "degree": 58990.7982682915,
+    "C_call": 241832078.2029092,
     "calls_sampling": 30092956465.149662,
     "calls_mlae": 2187625.305485223,
     "calls_canonical": 16777200,
-    "toffoli_sampling": 6.302475886464655e+18,
-    "toffoli_mlae": 458164390751371.7,
-    "toffoli_canonical": 3513711384971317.5,
-    "ratio_to_per_call": 2187635.6717401645,
-    "max_depth_toffoli": 219606825870583.62,
-    "days_mlae": 5302.828596659395,
-    "days_canonical": 40667.95584457543,
+    "toffoli_sampling": 7.277442203956593e+18,
+    "toffoli_mlae": 529040693732300.2,
+    "toffoli_canonical": 4057267862203383.0,
+    "ratio_to_per_call": 2187636.552039257,
+    "max_depth_toffoli": 253579071401615.53,
+    "days_mlae": 6123.156177457177,
+    "days_canonical": 46959.11877550212,
     "channel_route": {
-     "toffoli": 16471830351437.844,
+     "toffoli": 25423742740233.465,
      "channels": [
       {
        "T": 1,
        "p_n": 2.502540517188373e-07,
        "gap_eV": 1.008199988741991,
        "calls": 450212.03318451496,
-       "C_call": 36577183.75716868,
-       "toffoli": 16469659309458.186
+       "C_call": 56446661.515022255,
+       "toffoli": 25418354493694.875,
+       "eps_qpe_mHa": 0.03971784150275452
       }
      ]
     }
@@ -1125,13 +1164,13 @@
     "margin_rel": 0.16494728705501283,
     "oracle": {
      "degree": 57203.99278269056,
-     "C_call": 211585689.32899174,
+     "C_call": 234187271.41945034,
      "calls_sampling": 18141315879.648293,
      "calls_mlae": 2538207.2247719243,
      "calls_canonical": 16777200,
-     "toffoli_sampling": 3.83844282790141e+18,
-     "toffoli_mlae": 537050496355174.4,
-     "toffoli_canonical": 3549817598052339.5
+     "toffoli_sampling": 4.2484652685329567e+18,
+     "toffoli_mlae": 594418544044007.1,
+     "toffoli_canonical": 3929009409835937.0
     },
     "zone": {
      "F": 2.0,
@@ -1139,28 +1178,45 @@
      "stages": 4,
      "z_factor": 1.2743629444795692,
      "degree": 54581.215911056985,
-     "C_call": 203061664.49618262,
+     "C_call": 222860712.36322227,
      "calls_sampling": 448246870.67458373,
      "calls_mlae": 3151538.1355631133,
      "calls_canonical": 24117202.0,
-     "toffoli_sampling": 9.102175783542806e+16,
-     "toffoli_mlae": 639958750572621.4,
-     "toffoli_canonical": 4897281352152644.0
+     "toffoli_sampling": 9.989661963290043e+16,
+     "toffoli_mlae": 702356753708991.4,
+     "toffoli_canonical": 5374779537705264.0
     },
     "degree": 54581.215911056985,
-    "C_call": 203061664.49618262,
+    "C_call": 222860712.36322227,
     "calls_sampling": 448246870.67458373,
     "calls_mlae": 3151538.1355631133,
     "calls_canonical": 24117202.0,
-    "toffoli_sampling": 9.102175783542806e+16,
-    "toffoli_mlae": 639958750572621.4,
-    "toffoli_canonical": 4897281352152644.0,
+    "toffoli_sampling": 9.989661963290043e+16,
+    "toffoli_mlae": 702356753708991.4,
+    "toffoli_canonical": 5374779537705264.0,
     "inside_zone": true,
-    "toffoli_best": 639958750572621.4,
-    "toffoli_oracle_best": 537050496355174.4,
-    "days_best": 7406.929983479414,
-    "ratio_to_per_call": 3151548.8271034635
+    "toffoli_best": 702356753708991.4,
+    "toffoli_oracle_best": 594418544044007.1,
+    "days_best": 8129.129093854067,
+    "ratio_to_per_call": 3151550.339497606
    }
   }
- ]
+ ],
+ "self_consistent": {
+  "BODIPY_core": {
+   "k_isc_cas": 19.56514264839186,
+   "p_cas": 6.359201207624152e-13,
+   "D1_toffoli_mlae": 9.522524195589003e+16
+  },
+  "I2-BDP": {
+   "k_isc_cas": 5452430.592231415,
+   "p_cas": 4.877548912537532e-11,
+   "D1_toffoli_mlae": 9759627997617242.0
+  },
+  "azaBDP_Br2": {
+   "k_isc_cas": 334983699004.0534,
+   "p_cas": 0.0005915275452162569,
+   "D1_toffoli_mlae": 1293373572166.1128
+  }
+ }
 }

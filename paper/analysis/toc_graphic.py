@@ -61,7 +61,10 @@ a.set_xticklabels(["−0.2", "", "0", "", "0.2"])
 a.tick_params(pad=0.8)
 a.set_xlabel("gap error (eV)", labelpad=0.5)
 a.set_ylabel(r"$k_\mathrm{ISC}$ ratio", labelpad=0.5)
-a.text(0.0, 0.17, "±0.08 eV\nfor factor 2", ha="center", va="center", fontsize=4.8, color=COL["bu"],
+a.text(-0.195, 1.6, "factor 2", ha="left", va="center", fontsize=4.6, color=COL["bu"], weight="bold")
+a.text(0.195, 0.15, "±0.016 eV\n(T$_2$)", ha="right", va="center", fontsize=4.6, color=COL["qu"], weight="bold",
+       linespacing=1.0)
+a.text(-0.195, 0.27, "±0.08 eV", ha="left", va="center", fontsize=4.6, color=COL["bu"],
        weight="bold", linespacing=1.0)
 a.legend(fontsize=4.3, frameon=False, loc="upper right", handlelength=1.0, borderaxespad=0.1, labelspacing=0.2)
 a.set_facecolor("none")
@@ -88,7 +91,7 @@ b.text(0.30, 1.0, "QSVT filter", fontsize=4.8, color=COL["qu"], ha="left", va="c
 b.set_facecolor("none")
 for s in ("top", "right", "left"):
     b.spines[s].set_visible(False)
-bg.text(0.758, 0.80, r"decision: $10^{11}$–$10^{16}$ Toffolis", ha="center", va="center", fontsize=5.0,
+bg.text(0.758, 0.80, "class (D2): $10^{11}$–$7\\times10^{14}$ Toffolis\nrate (D1): $8\\times10^{12}$–$10^{15}$ Toffolis", ha="center", va="center", fontsize=4.6, linespacing=1.1,
         color=COL["qu"])
 
 OUT.mkdir(parents=True, exist_ok=True)
