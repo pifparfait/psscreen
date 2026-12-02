@@ -34,15 +34,17 @@ Cost of one call (Toffolis), CAS(12,11) with THC qubitization (paper/quantum/thc
       eps = 1e-2 ... 1e-7 (paper/quantum/degree_direct.py; linear in alpha/Delta, degree_check.py) and interpolated
       in ln(1/eps), lambda = 17.3 Ha (regularized THC fit), lambda' = lambda + |E0 - c0| (shift of the
       block-encoded operator relative to its identity coefficient, 3.46 Ha for the BODIPY core), Delta the MLJ width;
-      polynomial precision eps = r sqrt(p)/4 so that the induced error in p stays below r p / 2;
+      polynomial precision eps = r sqrt(p)/8 so that the induced bias in p stays below r p / 4;
   C_S1 = coherent S1 preparation: a spin-adapted sum of D = 1e4 configuration state functions (so that triplet
       components, which a spin-free eigenstate filter cannot reject, are absent by construction) followed by an
-      eigenstate filter of degree (lambda'/Delta_21) ln(1/eps_S) (Delta_21 = 0.5 eV, eps_S = 1e-3). The filter flag
+      eigenstate filter of degree (lambda'/Delta_21) ln(1/eps_S) (Delta_21 = 0.5 eV, eps_S = min(1e-3, eps/2), so that
+      residual other singlets bias p by less than r p / 8). The filter flag
       succeeds with probability gamma^2 (assumed 0.5); it is folded into the amplitude-estimation good state, so the
       success probability seen by the estimators is gamma^2 p and the call count scales as 1/gamma;
   C_SO = one-body H_SO by a single basis rotation (3 x N(N-1)/2 Givens rotations x rotation bits, conservative).
-One QPE for E(S1) at 0.1 mHa (0.0027 eV, 1/30 of the 0.08 eV gap budget and 1/6 of the 0.016 eV near-resonant
-tolerance) is added once per dye; its error enters as a systematic gap error, not as statistics.
+One QPE for E(S1) is added once per dye, at 0.1 mHa or tighter, so that the rate bias from its gap error stays below
+r/8 (|d ln k/d Delta E| from the MLJ channels; 0.046 mHa for aza-BDP-Br2). D1 is therefore k_ISC to r = 20%
+statistical error at confidence 0.95 with a deterministic bias below r/2 = 10%.
 A channel-resolved baseline is also costed: QPE for each triplet channel that carries >= 1% of k_ISC, plus amplitude
 estimation of V_n^2 through a T_n eigenstate filter (the same degree model with the line width replaced by the
 distance to the nearest other triplet), with the golden rule evaluated classically.
@@ -122,8 +124,8 @@ def c_prep(D=D_SOS):
     return (2 * L - 2) * D + 2 ** (L + 1) + D
 
 
-def c_s1(gap_ha=DELTA21_HA):
-    d_s1 = LAMBDA_P / gap_ha * math.log(1 / EPS_S)
+def c_s1(gap_ha=DELTA21_HA, eps_s=EPS_S):
+    d_s1 = LAMBDA_P / gap_ha * math.log(1 / eps_s)
     return c_prep() + d_s1 * C_WALK
 
 
@@ -135,13 +137,42 @@ def degree(eps_poly, width_ha=DELTA_HA):
     return slope(eps_poly) * LAMBDA_P / width_ha
 
 
-def c_call(eps_poly):
-    return c_s1() + c_so() + degree(eps_poly) * C_WALK
+def c_call(eps_poly, width_ha=DELTA_HA):
+    """One call. The S1 filter error eps_S leaves an amplitude of at most eps_S on other singlets, whose filtered
+    spin-orbit vectors have norm <= 1, so it is set to eps_poly/2 (half the ISC-filter error budget)."""
+    return c_s1(eps_s=min(EPS_S, eps_poly / 2)) + c_so() + degree(eps_poly, width_ha) * C_WALK
 
 
 def c_qpe_s1(eps_ha=EPS_E_HA):
     steps = math.pi * LAMBDA_P / (2 * eps_ha)
     return (steps * C_WALK + c_s1()) / GAMMA2      # repeated until the S1 flag succeeds
+
+
+def gap_slope(channels, idx=None):
+    """|d ln k / d(Delta E)| (1/eV) for a rigid shift of the listed channels (all, or channel idx)."""
+    h = 1e-4
+    chs = channels if idx is None else [channels[idx]]
+    k0 = sum(c["k"] for c in chs)
+    if k0 <= 0:
+        return 0.0
+    num = sum(c["k"] * (math.log(fcwd_mlj(c["dE_eV"] + h, P)) - math.log(fcwd_mlj(c["dE_eV"] - h, P))) / (2 * h)
+              for c in chs if c["k"] > 0)
+    return abs(num) / k0
+
+
+def eps_qpe(slope_per_ev, share, n_states=1):
+    """QPE precision (Ha) that keeps the rate bias from a gap error of n_states * eps below share (relative),
+    capped at EPS_E_HA."""
+    if slope_per_ev <= 0:
+        return EPS_E_HA
+    return min(EPS_E_HA, share / (n_states * slope_per_ev) / HA_EV)
+
+
+# D1 error budget: statistical error r at confidence 1 - delta, plus deterministic biases from the ISC filter
+# polynomial (r/4: eps = r sqrt(p)/8, since the relative error of p is <= 2 eps/sqrt(p) + eps^2/p), from residual
+# other singlets after the S1 filter (r/8: eps_S = eps/2) and from the QPE of E(S1) (r/8), so the bias is <= r/2.
+R_POLY_DIV = 8                  # eps_poly = r sqrt(p) / R_POLY_DIV
+R_QPE_SHARE = 0.125             # share of r allowed for the QPE-induced rate bias
 
 
 # --------------------------------------------------------------------------- estimators
@@ -248,14 +279,16 @@ def channel_route(d, alpha_cm, r=R_D1):
         pn = GAMMA2 * (c["V_cm"] / alpha_cm) ** 2
         rn = r * k / c["k"] if len(dom) > 1 else r      # share of the relative error
         rn = min(rn, 0.5)
-        eps = rn * math.sqrt(pn) / 4
-        d_tn = degree(eps, gap)               # same degree model, with the line width replaced by the gap
-        cc = c_s1() + c_so() + d_tn * C_WALK
+        eps = rn * math.sqrt(pn) / R_POLY_DIV
+        eps_n = eps_qpe(gap_slope(ch, ch.index(c)), R_QPE_SHARE * r, n_states=2)   # QPE of S1 and of T_n
+        cc = c_call(eps, gap)
         calls = mlae_calls(pn, r=rn)
-        cost = calls * cc + c_qpe_s1()
-        parts.append({"T": c["T"], "p_n": pn, "gap_eV": gap * HA_EV, "calls": calls, "C_call": cc, "toffoli": cost})
+        cost = calls * cc + c_qpe_s1(eps_n)
+        parts.append({"T": c["T"], "p_n": pn, "gap_eV": gap * HA_EV, "calls": calls, "C_call": cc, "toffoli": cost,
+                      "eps_qpe_mHa": eps_n * 1e3})
         tot += cost
-    return {"toffoli": tot + c_qpe_s1(), "channels": parts}
+    eps_s = min(p["eps_qpe_mHa"] for p in parts) * 1e-3 if parts else EPS_E_HA
+    return {"toffoli": tot + c_qpe_s1(eps_s), "channels": parts}
 
 
 def analyse_one(name, d, r=R_D1):
@@ -265,10 +298,13 @@ def analyse_one(name, d, r=R_D1):
     out = {"name": name, "k_isc": x["k"], "k_threshold": x["k_th"], "alpha_so_cm": x["alpha_so_cm"],
            "chi_tddft_cm": x["chi_tddft_cm"], "v_eff_cm": x["v_eff_cm"], "K": x["K"], "p_raw": p_raw,
            "p": p, "p_th": p_th, "consistent": bool(p_raw < 1)}
-    q = qpe = c_qpe_s1()
+    eps_e = eps_qpe(gap_slope(d["photophysics"]["channels"]), R_QPE_SHARE * r)
+    out["eps_qpe_mHa"] = eps_e * 1e3
+    out["qpe_rate_bias"] = gap_slope(d["photophysics"]["channels"]) * eps_e * HA_EV
+    q = qpe = c_qpe_s1(eps_e)
     # D1
     if p < 1:
-        epsp = r * math.sqrt(p) / 4
+        epsp = r * math.sqrt(p) / R_POLY_DIV
         cc = c_call(epsp)
         e = {"degree": degree(epsp), "C_call": cc, "calls_sampling": dklr_calls(p, r),
              "calls_mlae": mlae_calls(p, r=r), "calls_canonical": canonical_calls(p, r * p)}
@@ -354,7 +390,17 @@ def main():
              "Delta_eV": DELTA_HA * HA_EV, "degree_slope": [float(DEG_A), float(DEG_B)], "C_S1": c_s1(), "C_SO": c_so(),
              "C_QPE_S1": c_qpe_s1(), "n_rep_canonical": N_REP, "c_mlae": C_MLAE, "delta": DELTA_CONF,
              "gamma2": GAMMA2, "r_D1": R_D1, "xanadu": XANADU}
-    (RES / f"decision_cost{SUFFIX}.json").write_text(json.dumps({"model": model, "rows": rows}, indent=1))
+    sc = {}
+    for f in sorted(RES.glob("*.cas_p.json")):            # self-consistent: rates of the CASCI Hamiltonian itself
+        c = json.loads(f.read_text())
+        pc = c["p_cas"]
+        eps_e = eps_qpe(gap_slope([{"dE_eV": ch["dE_eV"], "k": ch["k"]} for ch in c["channels"]]),
+                        R_QPE_SHARE * R_D1)
+        sc[c["name"]] = {"k_isc_cas": c["k_isc_cas"], "p_cas": pc,
+                         "D1_toffoli_mlae": mlae_calls(pc, r=R_D1) * c_call(R_D1 * math.sqrt(pc) / R_POLY_DIV)
+                         + c_qpe_s1(eps_e)}
+    (RES / f"decision_cost{SUFFIX}.json").write_text(json.dumps({"model": model, "rows": rows,
+                                                                 "self_consistent": sc}, indent=1))
 
     L = ["# Decision-aware cost of the gap-resolved ISC observable (generated by decision_cost.py)", "",
          f"CAS(12,11), THC qubitization: {QUBITS} logical qubits, {C_WALK:.2e} Toffolis per walk step, "
@@ -473,7 +519,7 @@ def fig(rows):
     fig_, ax = plt.subplots(figsize=(3.4, 3.0))
     tot_s, tot_a = [], []
     for p in ps:
-        cc = c_call(R_D1 * math.sqrt(p) / 4)
+        cc = c_call(R_D1 * math.sqrt(p) / R_POLY_DIV)
         tot_s.append(dklr_calls(p, R_D1) * cc + c_qpe_s1())
         tot_a.append(mlae_calls(p, r=R_D1) * cc + c_qpe_s1())
     ax.loglog(ps, tot_s, color="#c05621", lw=1.2, label="direct sampling")
