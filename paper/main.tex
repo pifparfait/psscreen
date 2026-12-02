@@ -106,9 +106,8 @@ rule~\cite{Ziegler1977} with the maximum-overlap method~\cite{Gilbert2008}), and
 by the correction of T$_1$.
 
 SOC is computed with an effective one-electron operator whose per-element scale reproduces the atomic valence
-spin--orbit constant in the same basis, in the spirit of effective nuclear charges~\cite{Koseki1992}. Against an
-all-electron spin--orbit mean-field treatment the summed coupling agrees within 2--20\%, while the dominant
-channel of I2-BDP carries 2.8 times more rate (Section~S13). The ISC rate is the golden rule~\cite{Baryshnikov2017}
+spin--orbit constant in the same basis, in the spirit of effective nuclear charges~\cite{Koseki1992}; it is
+compared with an all-electron spin--orbit mean-field treatment in Section~S13. The ISC rate is the golden rule~\cite{Baryshnikov2017}
 with a Marcus--Levich--Jortner (MLJ) Franck--Condon weighted density of states~\cite{Jortner1976}, summed over all
 triplets:
 \begin{equation}
@@ -131,8 +130,7 @@ For every dye we shift the computed S$_1$--T$_n$ gaps by $\delta$ and recompute 
 eq~\ref{eq:mlj}, keeping SOC, $k_r$ and $k_\mathrm{ic}$ fixed, either for all triplets together or for the upper
 triplets only. The tolerance for an allowed factor $F$ is the largest $\lvert\delta\rvert$ for which $\kisc$
 stays within a factor $F$ of its unperturbed value for every smaller error of either sign; the class margin is
-the smallest $\lvert\delta\rvert$ that moves $\Phi_T$ across 0.5. We use $F=2$ as the reference target. Gap and
-coupling errors share it: a factor 2 in $\kisc$ is also $\pm41$\% in $V$.
+the smallest $\lvert\delta\rvert$ that moves $\Phi_T$ across 0.5. We use $F=2$ as the reference target.
 
 \subsection{Gap-resolved ISC observable}
 \label{sec:filter-method}
@@ -282,9 +280,9 @@ line shape gives 0.04--0.10~eV depending on the outer-sphere width (Section~S12)
 two states, 0.08~eV corresponds to about 2~mHa per state.
 
 \paragraph{The triplet-yield class is forgiving, except near $\Phi_T=0.5$.} The class does not flip for any gap
-error up to 0.4~eV in the nine benchmark dyes. It is tight only for dyes near the threshold, as for two screening
-candidates below, and there it also depends on $k_r+k_\mathrm{ic}$, which the pipeline knows only to a factor of
-2--4.
+error up to 0.4~eV in the nine benchmark dyes. It is tight only near the threshold: two screening candidates, Br2-BDP and
+aza-BDP-IPh$_2$, sit at $\Phi_T\approx0.5$ and flip for gap errors of 0.01--0.02~eV, and there the class also
+depends on $k_r+k_\mathrm{ic}$, which the pipeline knows only to a factor of 2--4.
 
 \paragraph{Window membership is the tightest requirement for red dyes.} The red-absorbing dyes lie 0.00--0.07~eV
 from the 650~nm edge of the therapeutic window in experiment, and the computed S$_1$ places the three distyryl dyes
@@ -295,8 +293,7 @@ on the wrong side of it. A smooth, error-aware window score suits screening bett
 and 47~cm$^{-1}$ of SOC. Its factor-2 tolerance is 0.016~eV (0.010--0.021~eV with a multimode line shape), at most
 of order $k_BT\ln2=0.018$~eV for any uphill channel, and $\Phi_T$ drops below 0.5 if T$_2$ is 0.08~eV higher. Within
 the uncertainty of its excited-state relaxation the rate spans two to four orders of magnitude, and the class
-holds in solution but only barely in the gas phase (Section~S12). Two other candidates, Br2-BDP and
-aza-BDP-IPh$_2$, sit at $\Phi_T\approx0.5$, where the class flips for gap errors of 0.01--0.02~eV. A gap-free
+holds in solution but only barely in the gas phase (Section~S12). A gap-free
 S$_1$--T$_1$ proxy would rank aza-BDP-Br$_2$ ($V_1^2=1.8$~cm$^{-2}$) below aza-BDP-IPh$_2$ (26~cm$^{-2}$) and
 Br2-BDP (8.6~cm$^{-2}$), the opposite of the golden-rule order.
 
@@ -347,9 +344,8 @@ model chemistries in the canonical window but one in the AVAS space.
 above experiment and overestimates the S$_1$--T$_1$ gaps of the compact dyes by 0.33--0.39~eV
 (Table~\ref{tab:pi}), several times the budget, and neither a triple-$\zeta$ basis, broader state averaging nor DFT
 geometries change this by more than 0.04~eV (Section~S13). In the canonical window, NEVPT2 on SA-CASSCF orbitals
-overestimates the gaps by 0.22--0.27~eV (Tables~S2--S4). Bare CASCI misses S$_1$ by 1.2--2.3~eV. Phase estimation on
-any of these Hamiltonians would reproduce the CASCI energies, so a quantum calculation for this task needs dynamic
-correlation on top.
+overestimates the gaps by 0.22--0.27~eV (Tables~S2--S4). Bare CASCI, which is what phase estimation on
+these Hamiltonians would return, misses S$_1$ by 1.2--2.3~eV.
 
 \begin{table}
   \caption{AVAS $\pi$-space (12e,11o) vertical energies (eV), SA-CASSCF orbitals over three singlets,
@@ -380,7 +376,7 @@ correlation on top.
 In CAS(4,4) and CAS(6,6) the QSVT circuit reproduces the exact golden-rule rate within 0.03\% (Table~S5). On
 active-space energies, however, S$_1$ lies 2.3--2.8~eV above T$_1$, the rate comes from upper triplets that happen to
 lie near the misplaced S$_1$, and the iodine-free BODIPY core ($2.5\times10^{8}$~s$^{-1}$) ranks above I2-BDP
-($4.2\times10^{6}$~s$^{-1}$). The filter is the right observable once the Hamiltonian meets the budget. A complete
+($4.2\times10^{6}$~s$^{-1}$). A complete
 call for the BODIPY core in CAS(4,4) on 15 qubits, with trial-state preparation, S$_1$ eigenstate filter, $\Hso$
 encoding and golden-rule filter, succeeds with probability $9.10\times10^{-7}$, within 0.4\% of the value assumed
 by the cost model.
@@ -472,14 +468,12 @@ model.
 % ---------------------------------------------------------------------------------------------
 \section{Discussion}
 
-\paragraph{What the useful quantum target is.} Bare active-space Hamiltonians misplace S$_1$ so badly that a
-mechanism-correct observable ranks dyes wrongly on them, and NEVPT2 in a controlled $\pi$ space still misses the
-gaps by several times the budget. The useful quantum target is therefore excited-state energies with dynamic
-correlation at the budget accuracy, evaluated with a gap-resolved observable, in an active space chosen by a
-controlled rule that includes the orbitals carrying the SOC. Because the gap is only one of three comparable
-error sources in the rate (Table~\ref{tab:errbudget}), the coupling has to come from the same correlated
-wavefunction as the gaps, which the filter of eq~\ref{eq:filter} provides, and the reorganization energy, which
-stays a classical input, has to improve alongside. Perturbation theory on quantum-computed reduced
+\paragraph{What the useful quantum target is.} A bare active space gives the wrong ranking even with the right
+observable, and second-order correlation in a controlled $\pi$ space is not accurate enough. The useful target is
+therefore excited states with dynamic correlation at the budget accuracy, in an active space chosen by a
+controlled rule that includes the orbitals carrying the SOC. Because the coupling moves the rate as much as the
+gaps do, it should come from the same correlated wavefunction, which the filter of eq~\ref{eq:filter} provides;
+the reorganization energy remains a classical input that has to improve alongside. Perturbation theory on quantum-computed reduced
 density matrices~\cite{Krompiec2022} or downfolded Hamiltonians are candidate routes, whose measurement cost has to
 fit the same budget.
 
@@ -490,25 +484,20 @@ one-centre terms; the part $\lVert\chi\rVert/V_\mathrm{eff}$ is the off-resonant
 and only a channel-resolved route avoids it.
 
 \paragraph{Limitations.} The benchmark has nine dyes from one family and three measured ISC rates, two for nearly
-identical dyes. Line shape and coupling each move the rate by more than the gap budget (Table~\ref{tab:errbudget}),
-$k_r$ and $k_\mathrm{ic}$ are not the measured values, and the near-resonant gaps have no coupled-cluster reference. We used def2-SVP,
+identical dyes, $k_r$ and $k_\mathrm{ic}$ are not the measured values, and the near-resonant gaps have no coupled-cluster reference. We used def2-SVP,
 GFN2-xTB geometries and the gas phase. The cost model takes pipeline rates, an assumed trial-state overlap and the
 one-norm of the BODIPY core.
 
 % ---------------------------------------------------------------------------------------------
 \section{Conclusions}
 
-For BODIPY photosensitizers a factor-2 ISC rate needs singlet--triplet gaps to about 0.08~eV, and 0.016~eV through
-a near-resonant upper triplet, which makes the top screening candidate the most fragile prediction. A
-B3LYP/$\Delta$SCF pipeline meets this target for the compact iodinated dyes, but not for a $\pi$-extended dye, and
-second-order multireference theory in a (12e,11o) $\pi$ space misses it by several times. Meeting the gap target
-is necessary but not sufficient: the spin--orbit coupling and the line shape move the computed rate by more than the
-gap budget does, so all three must reach matching accuracy. On a fault-tolerant
-computer a screening decision costs $10^{11}$--$7\times10^{15}$ Toffolis, set by the spin--orbit normalization and
-the distance to the threshold; amplitude estimation is much cheaper than sampling for heavy-atom dyes, and a
-channel-resolved route cheaper still when one channel dominates. These costs are for an active space that
-classical CASCI solves in minutes, so they show what sets the cost, not an advantage. The accuracy budget is a
-general recipe for setting the target of classical and quantum methods in rate-based screening.
+Screening triplet photosensitizers by ISC rate needs singlet--triplet gaps to about 0.08~eV, and to 0.016~eV
+through a near-resonant upper triplet, but meeting that target is not sufficient: the spin--orbit coupling and the
+line shape must reach matching accuracy. On a fault-tolerant computer the price of a decision is set by the ratio
+of the rate to the spin--orbit norm and by the distance to the threshold, so the levers are amplitude estimation,
+a spin--orbit encoding restricted to the couplings that matter and, when one channel dominates, a channel-resolved
+route. The accuracy budget is a general recipe for setting the target of classical and quantum methods in
+rate-based screening.
 
 % ---------------------------------------------------------------------------------------------
 \begin{acknowledgement}
