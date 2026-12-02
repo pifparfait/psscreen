@@ -42,14 +42,16 @@ the excited-state energies must be for the screening decision to be right, nor w
 fault-tolerant computer. We address both for boron-dipyrromethene (BODIPY) dyes with measured photophysics. With
 a Marcus--Levich--Jortner line shape, a factor-2 intersystem-crossing (ISC) rate requires singlet--triplet gaps
 accurate to 0.06--0.08~eV, and to 0.016~eV when a near-resonant upper triplet carries the rate, as it does for the
-top computational candidate of a screening round. A B3LYP/$\Delta$SCF pipeline meets this target for the compact iodinated dyes
-but not for a $\pi$-extended one, and an error budget of its rate shows that the spin--orbit coupling and the
+top computational candidate of a screening round. A B3LYP/$\Delta$SCF pipeline reproduces the measured S$_1$--T$_1$ gaps of the compact iodinated
+dyes within this target but not that of a $\pi$-extended one, and an error budget of its rate shows that the spin--orbit coupling and the
 line shape, not the gaps, limit its accuracy. SA-CASSCF/SC-NEVPT2 in a (12e,11o) $\pi$ space misses the gap target
 by about 0.35~eV.
 We write the golden-rule rate as a QSVT spectral filter and cost the screening decision with
 tensor-hypercontraction qubitization, for a Hamiltonian that reproduces the target rates: deciding the
 triplet-yield class, with a factor-2 indifference zone, costs $10^{11}$--$6\times10^{14}$ Toffolis, set by the ratio
-of the Franck--Condon-weighted coupling to the spin--orbit block-encoding norm. Amplitude estimation is 4--140 times cheaper than sampling for heavy-atom dyes, and a
+of the Franck--Condon-weighted coupling to the spin--orbit block-encoding norm; with the rates of the bare
+active-space Hamiltonian the same decisions cost up to 35 times more or 5 times less, so Hamiltonian fidelity sets
+the cost as well as the answer. Amplitude estimation is 4--140 times cheaper than sampling for heavy-atom dyes, and a
 channel-resolved route is 12--29 times cheaper than the filter when the dominant channel is known. Extrapolated to
 (40e,40o) windows at fixed effective coupling, a 20\% rate estimate costs $4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits, two to three
 orders of magnitude more than in (12e,11o).
@@ -141,7 +143,10 @@ $\Phi_T=\kisc/(\kisc+k_r+k_\mathrm{ic})$.
 We shift the computed S$_1$--T$_n$ gaps by $\delta$ (all triplets, or the upper ones only) and recompute $\kisc$
 and $\Phi_T$ with everything else fixed. The tolerance for a factor $F$ (reference $F=2$) is the largest
 $\lvert\delta\rvert$ that keeps $\kisc$ within $F$ of its unperturbed value for every smaller error of either sign;
-the class margin is the smallest $\lvert\delta\rvert$ that moves $\Phi_T$ across 0.5.
+the class margin is the smallest $\lvert\delta\rvert$ that moves $\Phi_T$ across 0.5. These are one-at-a-time
+sensitivity limits, not a simultaneous allocation of the rate-error budget: errors in the gaps, couplings, line
+shape and estimator add in $\ln\kisc$, so a factor of 2 overall requires their contributions to sum to at most
+$\ln2$.
 
 \subsection{Active-space Hamiltonians}
 \label{sec:cas-method}
@@ -184,7 +189,7 @@ state and an eigenstate filter~\cite{LinTong2020} (success probability $\gamma^2
 0.78--0.88, Section~S4), and its energy by
 phase estimation~\cite{Kitaev1995}. The one-body $\Hso$ is block-encoded after a basis rotation that diagonalizes
 its spin-orbital matrix, with normalization $\aso=\tfrac12\sum_k\lvert\mu_k\rvert$ over its eigenvalues $\mu_k$.
-With $\lvert\bar\chi\rangle=\Hso\lvert\mathrm{S}_1\rangle/\aso$, the
+With the subnormalized $\lvert\bar\chi\rangle=\Hso\lvert\mathrm{S}_1\rangle/\aso$ ($\lVert\bar\chi\rVert\le1$), the
 spin--orbit encoding and the filter succeed with probability $\langle\bar\chi\rvert P^2\lvert\bar\chi\rangle$, and one
 call, including the preparation of S$_1$, with probability
 \begin{equation}
@@ -209,7 +214,8 @@ with the filter degree $d$ computed for our Chebyshev filters. Calls are counted
 estimation, and for a channel-resolved route: phase estimation of each triplet carrying at least 1\% of $\kisc$ and
 amplitude estimation of its coupling. Inputs are the pipeline rates and the $\aso$ of the canonical window: the
 costs are conditional on a Hamiltonian that reproduces the target rates, and we also give self-consistent costs
-with the CASCI rates of the same Hamiltonian (Section~S4).
+with the CASCI rates of the same Hamiltonian (Section~S4). Binomial simulations of both D2 tests, which do not
+use the true $p$, give error rates of at most 5\% outside the zone (Section~S4).
 
 \subsection{Benchmark dyes}
 
@@ -385,8 +391,10 @@ it within 0.001~eV, with a one-norm of 17.3~Ha (Section~S13). One walk step then
 on 193 logical qubits (131--374 depending on angle loading), the filter needs $2$--$6\times10^{4}$ steps, and one
 call costs $0.9$--$2.2\times10^{8}$ Toffolis on about 200 qubits, the same order as the gap-free proxy per
 shot~\cite{Zhou2026PRA}. For aza-BDP-Br$_2$ rank 33 misses the 0.016~eV tolerance of the near-resonant gap
-(0.027~eV); rank 44 meets it (0.006~eV, with root order and states unchanged) at a lower one-norm of 10.2~Ha, which
-lowers that dye's decision costs by a factor of 0.73 (Section~S13), so the tabulated rank-33 costs are an upper bound.
+(0.027~eV); rank 44 meets it (0.006~eV, with root order and states unchanged, and the CASCI rate reproduced to
+10\% where rank 33 gives 0.45 of it) at a lower one-norm of 10.2~Ha, which
+lowers that dye's decision costs by a factor of 0.73 (Section~S13); Table~\ref{tab:decision} keeps rank 33 for every
+dye as a common reference.
 
 \subsubsection{Cost of a screening decision}
 \label{sec:decision}
@@ -433,7 +441,9 @@ advantage.
 \begin{table}
   \caption{Decision cost beyond exact CASCI (canonical windows, B3LYP orbitals, THC rank $3N$). $\lambda$: THC
   one-norm, I2-BDP / aza-BDP-Br$_2$; logical qubits and $C_\mathrm{walk}$ (Toffolis per walk step), equal for both; D1 with MLAE, scaled from (12e,11o) by
-  $\lambda C_\mathrm{walk}\aso$ at fixed $V_\mathrm{eff}$.}
+  $\lambda C_\mathrm{walk}\aso$ at fixed $V_\mathrm{eff}$. These rows characterize resource scaling at fixed effective
+  coupling and rank $3N$; they do not establish convergence of the ISC observable or the accuracy budget in these
+  windows.}
   \label{tab:scaling}
   \small\setlength{\tabcolsep}{4pt}
   \begin{tabular}{lcccccccc}
@@ -454,7 +464,9 @@ advantage.
   $V_\mathrm{eff}$: Franck--Condon-weighted coupling; $p=\gamma^2\kisc/K'$. D1: $\kisc$ to 20\% with MLAE and
   canonical estimation, and with the channel-resolved route (MLAE), listed for $\kisc\ge10^{6}$~s$^{-1}$; D2:
   is $\Phi_T>0.5$, best estimator, with a factor-2 indifference zone and no known margin; $^a$inside the zone, where either
-  class is an acceptable answer. One call costs $0.9$--$2.2\times10^{8}$ Toffolis.}
+  class is an acceptable answer. One call costs $0.9$--$2.2\times10^{8}$ Toffolis. For aza-BDP-Br$_2$ the rank-44
+  fit that meets its gap tolerance ($\lambda=10.2$~Ha) gives $5.2\times10^{12}$, $2.8\times10^{13}$, $3.0\times10^{11}$
+  and $2.4\times10^{12}$ Toffolis for the four cost columns.}
   \label{tab:decision}
   \scriptsize\setlength{\tabcolsep}{2pt}
   \begin{tabular}{lrrrrrrrr}
@@ -479,7 +491,8 @@ advantage.
   \centering
   \includegraphics[width=0.48\textwidth]{figures/decision_cost.pdf}
   \caption{Toffolis to estimate $\kisc$ to 20\% at confidence 0.95 as a function of the success
-  probability $p=\gamma^2\kisc/K'$, with direct sampling and with MLAE; points are the ISC-active dyes. The dotted
+  probability $p=\gamma^2\kisc/K'$, with direct sampling and with MLAE; points are the ISC-active dyes; triangles
+  are the channel-resolved route (MLAE), which assumes that the dominant channels are known. The dotted
   line is the total of the gap-free proxy of ref~\citenum{Zhou2026PRA} at fixed additive precision, which
   does not correspond to a decision.}
   \label{fig:decision}

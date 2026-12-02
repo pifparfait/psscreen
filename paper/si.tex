@@ -170,6 +170,20 @@ $\varepsilon=10^{-2}$--$10^{-7}$ at $\alpha/\Delta=200$ and 400 (the two agree w
 rises from 2.6 to 9.7 over that range. Below $10^{-8}$ the target
 $\sqrt\rho$ reaches the double-precision noise of $\rho$ and the degree is not meaningful; no reported cost
 needs it. The polynomial precision is $\varepsilon=r\sqrt p/4$ for D1 and half the final angle precision for D2.
+A uniform error $\lvert P-f\rvert\le\varepsilon$ changes the success amplitude by at most
+$\gamma\varepsilon\lVert\bar\chi\rVert\le\varepsilon$, so the relative error of $p$ is at most
+$2\varepsilon/\sqrt p+\varepsilon^2/p=r/2+r^2/16$: the filter uses half of the 20\% D1 budget, whatever
+$\lVert\chi\rVert/V_\mathrm{eff}$ is. For I2-BDP this gives $\varepsilon=1.2\times10^{-5}$, below the
+$3.5\times10^{-4}$ that the bound $\varepsilon\lVert\chi\rVert/V_\mathrm{eff}$ with
+$\lVert\chi\rVert/V_\mathrm{eff}=270$ would allow; the call costs of Table~5 of the main text use filter
+degrees computed at this $\varepsilon$. The shift by $E_c$ adds one identity term to the block encoding; it enters $\lambda'$ and
+costs a negligible number of Toffolis.
+
+\paragraph{What a call contains.} One call is one application of the circuit $A$ (S$_1$ preparation with its
+filter flag, $\Hso$ encoding, ISC filter) or of $A^\dagger$; a Grover iteration uses two calls and two reflections,
+which act on the flag and ancilla qubits and cost a few hundred Toffolis, negligible against
+$C=0.9$--$2.2\times10^{8}$. All estimators count calls in this way (MLAE: $\sum_m N_\mathrm{shots}(2m+1)$ over its
+depths $m$); the phase estimation of $E(\mathrm{S}_1)$ is added once per dye.
 
 \paragraph{S$_1$ preparation.} S$_1$ is prepared as a spin-adapted sum of $10^{4}$ configuration state
 functions (an assumption), so that the triplet components that a spin-free eigenstate filter cannot reject are
@@ -219,11 +233,26 @@ canonical totals next to the MLAE ones. For a campaign of $N$ dyes with a family
 estimation needs 2.5 times more runs for $N=100$; for MLAE the tail of the error distribution has not been
 characterized.
 
-\paragraph{MLAE coverage.} For $p=10^{-3}$, $10^{-5}$, $10^{-7}$ and $10^{-9}$ we ran MLAE 400 times with the
+\paragraph{MLAE coverage.} For each of $p=10^{-3}$, $10^{-5}$, $10^{-7}$ and $10^{-9}$ we ran MLAE 400 times with the
 exponential schedule (100 shots per depth) and the smallest schedule that meets the D1 call budget of the model
 (1.2--1.9 times that budget, because the depths double). The estimate was within 20\% of $p$ in 100\%, 100\%, 99.5\%
 and 100\% of the runs; the 95th-percentile constant $\varepsilon_\mathrm{rel}\sqrt p\,N_\mathrm{calls}$ is 33--52,
-against 45 in the model, so the MLAE totals carry an uncertainty of about 20\%.
+against 45 in the model, so the MLAE totals carry an uncertainty of about 20\%. The schedule is set from the
+target $p$, so this validates the cost of a 20\% estimate at a given $p$ (a resource estimate conditional on the
+target rate); an executable estimate of an unknown $p$ adds depths until its likelihood interval reaches 20\%, as
+the D2 test below does.
+
+\paragraph{D2 validation.} Both D2 tests were simulated with the binomial statistics of the ideal Grover law for
+$p/p_\mathrm{th}=0.01$--100 ($p_\mathrm{th}=10^{-5}$; 4000 sampling and 1000 MLAE runs per ratio). Sampling uses
+Wald's test between the zone edges; MLAE adds one depth per stage (100 shots each) and stops when the
+likelihood-ratio interval at level $0.05/8$ excludes one edge, so neither test uses the true $p$. Outside the zone the
+error rate is at most 5.2\% for sampling (at the edge $p=2p_\mathrm{th}$, Wald's nominal 5\%) and at most 1\% for
+MLAE; inside the zone both answers are allowed and the fraction of "high" answers rises smoothly through the
+threshold. Every run terminated. The mean number of sampling calls is 1.0--1.4 times Wald's average sample number
+used in the model (overshoot), with a 95th percentile up to 3.2 times; the MLAE calls are 0.17--0.61 of the model
+budget on average and below it in 99.8\% of the runs, so the D2 amplitude-estimation costs are conservative. A Wald
+interval in place of the likelihood-ratio interval raises the MLAE error at the edge to 6\%, because the early stages
+see only a few successes.
 
 \paragraph{Self-consistent costs.} With the rates of the canonical CASCI(12e,11o) Hamiltonian that the costs refer to
 (exact eigenstates, the same $\Hso$ and line shape), $\kisc$ is $5.5\times10^{6}$ (I2-BDP), $3.3\times10^{11}$
@@ -237,7 +266,12 @@ The even Chebyshev polynomial $P(x)\approx\sqrt{\rho(\alpha\lvert x\rvert + E_c 
 is applied to the block-encoded $(\hat H-E_c)/\alpha$, with $E_c$ below the spectrum so that $x\ge0$ and an even
 polynomial suffices. The real part is obtained from a linear combination of two QSVT sequences with phases
 $\pm\phi$ (QSVT~\cite{Gilyen2019} with phase-controlled projectors in PennyLane). Each $M_S$ sector of the active-space Hamiltonian
-is block-encoded in a randomly rotated basis, and phases are computed by fixed-point iteration~\cite{Dong2021}. The simulations
+is block-encoded in a randomly rotated basis, and phases are computed by fixed-point iteration~\cite{Dong2021}. In
+the simulations $E_c$ is the lowest eigenvalue of the three $M_S$ sectors minus 1~mHa and
+$\alpha=1.01\,(E_\mathrm{max}-E_c)$ from their exact spectra, so every eigenvalue maps to $0<x<0.99$; the target is
+scaled by 0.98 so that $\lvert P\rvert\le1$ on $[-1,1]$, and the degree is doubled until the maximum error on
+$[-1,1]$ is below $2\times10^{-3}$ (achieved errors $10^{-8}$--$1.1\times10^{-5}$). The phases are regenerated
+deterministically from the Chebyshev coefficients. The simulations
 use 6--11 wires per $M_S$ sector and polynomial degrees 3324--8000 (Table~\ref{tab:filter}). A test with two triplets at
 $E_{\mathrm{S}_1}\mp\Delta$ and two spectator levels that set the normalization returns $\rho(-\Delta)$ and
 $\rho(+\Delta)$ separately (relative error $10^{-5}$ for $\Delta=0.11$~eV, ratio 77; $\Delta=0.30$~eV, ratio
