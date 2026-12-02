@@ -189,8 +189,8 @@ error; amplitude estimation~\cite{Brassard2002} needs of order $1/\sqrt p$, at t
 $1/\sqrt p$ calls deep. We use canonical amplitude estimation with its rigorous bound and maximum-likelihood
 amplitude estimation (MLAE)~\cite{Suzuki2020}, which uses shallower circuits and an empirical error constant.
 
-\paragraph{Simulation and resource estimation.} All circuits were simulated on a state-vector simulator in
-PennyLane~\cite{Bergholm2018}. Fault-tolerant resources (logical qubits and Toffolis per walk step) come from
+\paragraph{Circuit simulation and resource estimation.} The quantum circuits (QSVT filter and complete calls) were
+executed exactly on a classical state-vector simulator in PennyLane~\cite{Bergholm2018}; no quantum device was used. Fault-tolerant resources (logical qubits and Toffolis per walk step) come from
 PennyLane's THC qubitization estimator for the (12e,11o) BODIPY-core Hamiltonian, with the precision rules of
 ref~\citenum{Zhou2026PRA}.
 
@@ -399,10 +399,10 @@ these Hamiltonians would return, misses S$_1$ by 1.2--2.3~eV.
   \end{tabular}
 \end{table}
 
-\subsection{Gap-resolved ISC observable in simulation}
+\subsection{Quantum circuit for the gap-resolved ISC observable}
 \label{sec:filter}
 
-In CAS(4,4) and CAS(6,6) the QSVT circuit reproduces the exact golden-rule rate within 0.03\% (Table~S5). On
+In CAS(4,4) and CAS(6,6) the simulated QSVT circuit reproduces the exact golden-rule rate within 0.03\% (Table~S5). On
 active-space energies, however, S$_1$ lies 2.3--2.8~eV above T$_1$, the rate comes from upper triplets that happen to
 lie near the misplaced S$_1$, and the iodine-free BODIPY core ($2.5\times10^{8}$~s$^{-1}$) ranks above I2-BDP
 ($4.2\times10^{6}$~s$^{-1}$). A complete
