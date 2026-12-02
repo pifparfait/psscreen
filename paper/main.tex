@@ -39,19 +39,19 @@ amplitude estimation, resource estimation}
 \begin{abstract}
 Quantum algorithms have been proposed for screening triplet photosensitizers, but it is not known how accurate
 the excited-state energies must be for the screening decision to be right, nor what that decision costs on a
-fault-tolerant computer. We answer both for boron-dipyrromethene (BODIPY) dyes with measured photophysics. A
-factor-2 intersystem-crossing (ISC) rate requires singlet--triplet gaps accurate to about 0.08~eV, and to
-0.016~eV, close to $k_BT\ln2$, when a near-resonant upper triplet carries the rate, as it does for the top
-candidate of a screening round. A B3LYP/$\Delta$SCF pipeline meets this target for the compact iodinated dyes
+fault-tolerant computer. We address both for boron-dipyrromethene (BODIPY) dyes with measured photophysics. With
+a Marcus--Levich--Jortner line shape, a factor-2 intersystem-crossing (ISC) rate requires singlet--triplet gaps
+accurate to 0.06--0.08~eV, and to 0.016~eV when a near-resonant upper triplet carries the rate, as it does for the
+top computational candidate of a screening round. A B3LYP/$\Delta$SCF pipeline meets this target for the compact iodinated dyes
 but not for a $\pi$-extended one, and an error budget of its rate shows that the spin--orbit coupling and the
 line shape, not the gaps, limit its accuracy. SA-CASSCF/SC-NEVPT2 in a (12e,11o) $\pi$ space misses the gap target
 by about 0.35~eV.
 We write the golden-rule rate as a QSVT spectral filter and cost the screening decision with
 tensor-hypercontraction qubitization, for a Hamiltonian that reproduces the target rates: deciding the
-triplet-yield class costs $10^{11}$--$6\times10^{14}$ Toffolis, set by the ratio of the rate to the spin--orbit
-block-encoding norm. Amplitude estimation is 4--140 times cheaper than sampling for heavy-atom dyes, and a
-channel-resolved route is 12--29 times cheaper than the filter when one channel dominates. In (40e,40o) windows a
-20\% rate estimate costs $4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits, two to three
+triplet-yield class, with a factor-2 indifference zone, costs $10^{11}$--$6\times10^{14}$ Toffolis, set by the ratio
+of the Franck--Condon-weighted coupling to the spin--orbit block-encoding norm. Amplitude estimation is 4--140 times cheaper than sampling for heavy-atom dyes, and a
+channel-resolved route is 12--29 times cheaper than the filter when the dominant channel is known. Extrapolated to
+(40e,40o) windows at fixed effective coupling, a 20\% rate estimate costs $4\times10^{15}$--$2\times10^{16}$ Toffolis on about 450 logical qubits, two to three
 orders of magnitude more than in (12e,11o).
 \end{abstract}
 
@@ -130,7 +130,7 @@ triplets:
   \label{eq:mlj}
 \end{equation}
 with $V_n^2=\sum_M\lvert\langle\mathrm{S}_1\rvert\Hso\lvert\mathrm{T}_n,M\rangle\rvert^2$,
-$\Delta E_n=E(\mathrm{T}_n)-E(\mathrm{S}_1)$ from vertical energies, and $\lambda_s=0.10$~eV, $\hbar\omega=0.17$~eV
+$\Delta E_n=E(\mathrm{T}_n)-E(\mathrm{S}_1)$ from vertical energies at the ground-state geometry, used as the driving force (adiabatic gaps differ by at most 0.03~eV for the compact dyes; the relaxation of the upper triplet of aza-BDP-Br$_2$ is treated in Section~S12), and $\lambda_s=0.10$~eV, $\hbar\omega=0.17$~eV
 and $S=0.8$ set a priori. The radiative rate follows from the oscillator strength~\cite{Strickler1962}, the
 internal-conversion rate is the value measured for BDP, $k_\mathrm{ic}=1.5\times10^{8}$~s$^{-1}$~\cite{Ly2021}, and
 $\Phi_T=\kisc/(\kisc+k_r+k_\mathrm{ic})$.
@@ -175,14 +175,17 @@ a spectral filter~\cite{Roggero2020,Rall2020}. Because $\Hso$ is a rank-1 spin t
 triplet components, so the expectation value runs over the triplet manifold. We apply QSVT to
 $(\hat H-E_c)/\lambda'$ with $E_c$ below the spectrum, so that every eigenvalue maps to $x\ge0$ and an even Chebyshev
 polynomial $P(x)\approx\sqrt{\rho(\lambda'x+E_c-E_{\mathrm{S}_1})/\rho_\mathrm{max}}$ represents the asymmetric
-line shape; the circuit succeeds with probability $\langle\chi\rvert P^2\lvert\chi\rangle$ (Section~S5). Unlike the gap-free proxy of ref~\citenum{Zhou2026PRA}, it
+line shape, with $\hat H$ the spin-free active-space Hamiltonian and $\lambda'$ the normalization of the shifted
+operator, which enters the filter degree and the cost (Section~S5). Unlike the gap-free proxy of ref~\citenum{Zhou2026PRA}, it
 contains the Franck--Condon weighting of each channel.
 
 \paragraph{State preparation, spin--orbit encoding and estimation.} S$_1$ is prepared by a spin-adapted trial
 state and an eigenstate filter~\cite{LinTong2020} (success probability $\gamma^2$, assumed 0.5), and its energy by
 phase estimation~\cite{Kitaev1995}. The one-body $\Hso$ is block-encoded after a basis rotation that diagonalizes
 its spin-orbital matrix, with normalization $\aso=\tfrac12\sum_k\lvert\mu_k\rvert$ over its eigenvalues $\mu_k$.
-One call then succeeds with probability
+With $\lvert\bar\chi\rangle=\Hso\lvert\mathrm{S}_1\rangle/\aso$, the
+spin--orbit encoding and the filter succeed with probability $\langle\bar\chi\rvert P^2\lvert\bar\chi\rangle$, and one
+call, including the preparation of S$_1$, with probability
 \begin{equation}
   p = \gamma^2\kisc/K',\qquad K' = \frac{2\pi}{\hbar}\,\aso^2\,\rho_\mathrm{max},
   \label{eq:p}
@@ -198,7 +201,7 @@ walk step come from PennyLane's THC estimator, with the precision rules of ref~\
 \subsection{Decision-level cost model}
 \label{sec:decision-method}
 
-We cost two decisions per dye at confidence 0.95: (D1) $\kisc$ to 20\%, a quarter of the factor-2 budget, and (D2)
+We cost two decisions per dye at confidence 0.95: (D1) $\kisc$ to 20\%, which leaves most of the factor-2 budget to the physical model, and (D2)
 whether $\Phi_T>0.5$, with a factor-2 indifference zone. One call costs $C_{\mathrm{S}_1}+C_\mathrm{SO}+d\,C_\mathrm{walk}$,
 with the filter degree $d$ computed for our Chebyshev filters. Calls are counted for direct sampling
 (Dagum--Karp--Luby--Ross~\cite{Dagum2000} for D1, Wald's sequential test~\cite{Wald1945} for D2), MLAE and canonical
@@ -231,7 +234,7 @@ data (Cl2-BDP, Br2-BDP, I1-BDP and three halogenated aza-BODIPYs) enter only the
 
 For the six compact dyes the computed S$_1$ lies $0.055\pm0.02$~eV below the measured absorption maxima
 (uncorrected TDDFT: 0.35--0.76~eV above; Table~S1), and the S$_1$--T$_1$ gaps of BDP and I2-BDP (0.72, 0.61~eV) match
-experiment (0.77, 0.59~eV); adiabatic gaps differ from the vertical ones by at most 0.03~eV (Section~S13). Without heavy atoms $\kisc$ is negligible, as observed; I2-BDP and I3-BDP give
+experiment (0.77, 0.59~eV). Without heavy atoms $\kisc$ is negligible, as observed; I2-BDP and I3-BDP give
 6.9 and $7.1\times10^{9}$~s$^{-1}$ against 3.5 and $3.9\times10^{9}$~s$^{-1}$ measured (Table~\ref{tab:isc}).
 
 \paragraph{The gap is not the largest error in the rate.} Since I2-BDP and I3-BDP share one $\pi$ system, the
@@ -296,17 +299,18 @@ experiment ($\Phi_T=0.04$ against 0.76). Its rate would need T$_2$ close to S$_1
 0.1~eV gap error changes $\kisc$ by up to 2.7. A factor of 2 requires gap errors below 0.06--0.08~eV for all dyes
 except aza-BDP-Br$_2$, a factor of 1.5 0.035--0.056~eV and a factor of 10 0.18--0.38~eV (Figure~\ref{fig:tolcurve});
 the tolerance grows with $\lambda_s$, and a multimode line shape gives 0.04--0.10~eV (Section~S12). 0.08~eV is
-about 2~mHa per state.
+2.9~mHa on the gap: 2.1~mHa per state for independent errors, 1.5~mHa as a worst-case bound.
 
 \paragraph{The triplet-yield class is forgiving, except near $\Phi_T=0.5$.} No benchmark dye flips class for gap
-errors up to 0.4~eV. Two candidates, Br2-BDP and aza-BDP-IPh$_2$, sit at $\Phi_T\approx0.5$ and flip at
+errors up to 0.4~eV, which includes I2-BDP-0, stably misclassified: robustness to gap errors is not correctness. Two candidates, Br2-BDP and aza-BDP-IPh$_2$, sit at $\Phi_T\approx0.5$ and flip at
 0.01--0.02~eV, where the class also depends on $k_r+k_\mathrm{ic}$. For red dyes, which lie within 0.07~eV of the
 650~nm window edge, window membership is the tightest requirement.
 
 \paragraph{The top screening candidate is the most fragile prediction.} The 2,6-dibromo aza-BODIPY
 (aza-BDP-Br$_2$, $\Phi_T=0.97$) owes its rate to an uphill S$_1\to$T$_2$ channel (T$_2$ 0.11~eV above S$_1$,
-47~cm$^{-1}$). Its factor-2 tolerance is 0.016~eV, close to $k_BT\ln2=0.018$~eV, the limit for an uphill channel whose rate is
-dominated by the Boltzmann factor; with a broader line shape it relaxes (Section~S12), and
+47~cm$^{-1}$). Its factor-2 tolerance is 0.016~eV. For an uphill channel dominated by the $v=0$ term of eq~\ref{eq:mlj},
+$\delta_F\approx2\lambda_sk_BT\ln F/\lvert\Delta E+\lambda_s\rvert$, which gives 0.017~eV here and equals
+$k_BT\ln2$ only for $\Delta E\approx\lambda_s$; the tolerance relaxes with a broader line shape (Section~S12), and
 $\Phi_T$ drops below 0.5 if T$_2$ is 0.08~eV higher (Section~S12). A gap-free S$_1$--T$_1$ proxy would rank aza-BDP-Br$_2$ ($V_1^2=1.8$~cm$^{-2}$) below aza-BDP-IPh$_2$ (26~cm$^{-2}$) and
 Br2-BDP (8.6~cm$^{-2}$), the opposite of the golden-rule order.
 
@@ -486,6 +490,11 @@ the coupling from the same wavefunction, as the filter of eq~\ref{eq:filter} pro
 quantum-computed reduced density matrices~\cite{Krompiec2022} or downfolded~\cite{Huang2023DSRG} and
 transcorrelated~\cite{Motta2020TC,Kumar2022TC} Hamiltonians are candidate routes.
 
+\paragraph{Hamiltonian errors change the cost.} The same circuit is 35 times more expensive for I2-BDP and 5 times
+cheaper for aza-BDP-Br$_2$ when the rates come from the CASCI Hamiltonian instead of the target: an inaccurate
+Hamiltonian misprices the decision as well as missing it, so resource estimates are meaningful only for a
+Hamiltonian validated against the budget.
+
 \paragraph{The cost lever is the spin--orbit encoding.} With amplitude estimation the cost scales as
 $\aso/V_\mathrm{eff}$ (150--$1.3\times10^{4}$). The factor $\aso/\lVert\chi\rVert$ is the price of the block
 encoding and shrinks if only the heavy-atom one-centre terms are encoded; $\lVert\chi\rVert/V_\mathrm{eff}$ is the
@@ -500,13 +509,16 @@ where such methods cannot reach the budget.
 % ---------------------------------------------------------------------------------------------
 \section{Conclusions}
 
-Screening triplet photosensitizers by ISC rate needs singlet--triplet gaps to about 0.08~eV, and to 0.016~eV
-through a near-resonant upper triplet, but meeting that target is not sufficient: the spin--orbit coupling and the
-line shape must reach matching accuracy. On a fault-tolerant computer the price of a decision is set by the ratio
-of the rate to the spin--orbit norm and by the distance to the threshold, so the levers are amplitude estimation,
-a spin--orbit encoding restricted to the couplings that matter and, when one channel dominates, a channel-resolved
-route. The accuracy budget is a general recipe for setting the target of classical and quantum methods in
-rate-based screening.
+For the BODIPY dyes studied and a Marcus--Levich--Jortner line shape, a factor-2 ISC rate needs singlet--triplet gaps
+to 0.06--0.08~eV, and to about 0.016~eV through a near-resonant upper triplet; meeting that target is not
+sufficient unless spin--orbit couplings, line shapes and competing decay rates are controlled consistently. Evaluating
+the right observable exactly does not compensate for an inadequate Hamiltonian, and Hamiltonian errors change the
+estimated cost of the decision by more than an order of magnitude. For a Hamiltonian that reproduces the target
+rates, the cost is set by the Franck--Condon-weighted coupling relative to the spin--orbit block-encoding norm and by
+the distance to the threshold; amplitude estimation, a spin--orbit encoding restricted to the couplings that matter
+and, when the dominant channel is known, a channel-resolved route are the levers. The accuracy budget sets the target
+of classical and quantum methods alike in rate-based screening; a quantum advantage will require validated
+Hamiltonians and classical comparisons at equal accuracy of the observable.
 
 % ---------------------------------------------------------------------------------------------
 \begin{acknowledgement}

@@ -483,10 +483,14 @@ def fig(rows):
             continue
         ax.plot(r["p"], r["D1"]["toffoli_mlae"], "o", color="#2f855a", ms=3)
         ax.plot(r["p"], r["D1"]["toffoli_sampling"], "s", color="#c05621", ms=3)
+        if "channel_route" in r["D1"]:
+            ax.plot(r["p"], r["D1"]["channel_route"]["toffoli"], "^", color="#5b3fa3", ms=3,
+                    label="channel-resolved (MLAE)" if not ax.get_legend_handles_labels()[1].count(
+                        "channel-resolved (MLAE)") else None)
     x = XANADU["isc_toffoli_per_shot"] * XANADU["isc_shots"]
     ax.axhline(x, color="0.5", ls=":", lw=0.8)
     ax.text(2e-12, x * 1.6, "proxy, fixed additive precision (not a decision)", fontsize=5.5, color="0.4")
-    ax.set_xlabel(r"success probability $p = k_\mathrm{ISC}/K'$")
+    ax.set_xlabel(r"success probability $p = \gamma^2 k_\mathrm{ISC}/K'$")
     ax.set_ylabel(f"Toffolis for $k_\\mathrm{{ISC}}$ to {int(R_D1*100)}%")
     ax.legend(frameon=False, fontsize=7, loc="upper right")
     fig_.tight_layout()
