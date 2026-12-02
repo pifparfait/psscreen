@@ -50,8 +50,7 @@ w = out.append
 # --- pipeline results -----------------------------------------------------------------------------------------
 w(r"""\section{Pipeline results for all dyes}
 Table~\ref{tab:allpipe} lists the B3LYP/$\Delta$SCF pipeline output for the nine dyes of the benchmark and the six
-candidates of the first screening round. The machine-readable files are in the repository, in
-\texttt{validation/runs} and \texttt{screening/runs/candidates\_round1}.
+candidates of the first screening round. Machine-readable files for every dye are in the Zenodo archive.
 
 \begin{table}
   \caption{B3LYP/def2-SVP pipeline results: $\Delta$SCF S$_1$ and T$_1$, TDA T$_2$ and T$_3$ (eV; raw TDA, before the shift by the $\Delta$SCF correction of T$_1$ that the rates use), S$_1$--T$_n$
@@ -144,9 +143,10 @@ w(r"\input{si_tn_shift}\clearpage  % written by paper/analysis/tn_shift_check.py
 w(r"\input{si_tda_full}\clearpage  % written by paper/analysis/tda_full_check.py")
 w(r"\input{si_xc_conf}\clearpage  % written by paper/analysis/xc_conformer_table.py")
 w(r"\input{si_fcwd}\clearpage  % written by paper/analysis/fcwd_table.py")
+w(r"\input{si_checks}\clearpage")
 w(r"""\section{Cartesian coordinates}
 GFN2-xTB ground-state geometries (\AA) used for every calculation in the paper (lowest conformer for the distyryl
-dyes). The same files are in the repository (\texttt{validation/runs}, \texttt{screening/runs/candidates\_round1}).
+dyes). The same files are in the Zenodo archive.
 \begin{multicols}{2}""")
 for n in ALL:
     p = geo_path(n)

@@ -82,7 +82,7 @@ def main():
          r"\begin{table}",
          r"  \caption{$\kisc$ (s$^{-1}$) and $\Phi_T$ of the pipeline (every T$_n$ shifted by the $\Delta$SCF correction of T$_1$)",
          r"  and with T$_{n\ge2}$ at their raw TDA energies (a) or shifted by the $\Delta$SCF correction of S$_1$ (b); corrections in eV. Dominant channel and its",
-         r"  gap (eV) in parentheses. Script \texttt{paper/analysis/tn\_shift\_check.py}.}",
+         r"  gap (eV) in parentheses.}",
          r"  \label{tab:tnshift}",
          r"  \scriptsize\setlength{\tabcolsep}{2pt}",
          r"  \begin{tabular}{lrrlllll}",

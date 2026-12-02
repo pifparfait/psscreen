@@ -87,7 +87,7 @@ def main():
          r"  virtual orbitals) is widened to 20~eV without caps and replaced by the full TDA (B3LYP/def2-SVP, same geometry),",
          r"  the resulting T$_2$--S$_1$ gap (eV), and $\kisc$ (s$^{-1}$) and $\Phi_T$ with every T$_{n\ge2}$ shifted by its",
          r"  full-TDA correction minus that of T$_1$ (the pipeline anchors every T$_n$ to the $\Delta$SCF T$_1$, so a",
-         r"  window error common to all triplets cancels). Scripts \texttt{paper/references/run\_tda\_full.py} and \texttt{paper/analysis/tda\_full\_check.py}.}",
+         r"  window error common to all triplets cancels).}",
          r"  \label{tab:tdafull}",
          r"  \footnotesize\setlength{\tabcolsep}{3pt}",
          r"  \begin{tabular}{lrrrrrrll}",

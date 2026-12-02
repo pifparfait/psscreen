@@ -1,0 +1,92 @@
+\section{Supplementary checks}
+\label{sec:si-checks}
+
+This section collects checks summarized in one sentence in the main text.
+
+\paragraph{All-electron spin--orbit benchmark.} The all-electron reference (Table~S6) uses spin-free exact
+two-component (X2C) B3LYP with an uncontracted DZP-DKH basis on iodine, TDA states and the Breit--Pauli
+spin--orbit mean-field (SOMF) operator, which gives \SI{5433}{cm^{-1}} for the iodine 5p constant. The coupling of
+S$_1$ summed over T$_1$--T$_4$, $\sum_n V_n^2$, agrees with the effective operator within 2\% for I2-BDP and 20\%
+for I2-BDP-0 (T$_5$, 1.1--1.5~eV above S$_1$, is left out; its $V^2$ differs by a factor of 1.7 for I2-BDP and 90 for
+I2-BDP-0). Channel by channel, $V_1$ of I2-BDP is \SI{22.2}{cm^{-1}} instead of \SI{13.2}{cm^{-1}} and $V_2$ of
+I2-BDP-0 is \SI{3.5}{cm^{-1}} instead of \SI{8.0}{cm^{-1}}. The one-electron Breit--Pauli operator on the same
+all-electron states gives $V_1=\SI{23.6}{cm^{-1}}$, close to SOMF, and the effective operator, recalibrated on the
+free atoms in the same all-electron basis and evaluated on the same states, gives $V_1=\SI{20.7}{cm^{-1}}$, every
+I2-BDP channel within 7\% of SOMF (16\% for the weak T$_4$) and every I2-BDP-0 channel 7--8\% below SOMF. The
+common 7\% is the recalibration itself (the ratio of the experimental to the SOMF iodine constant, 0.933), so the
+test shows that the one-centre form reproduces the SOMF channel pattern, not that its scale is independently right.
+The channel differences of the pipeline therefore come from its states: the effective core potential and basis, and
+the full-TDDFT rather than TDA singlet.
+
+\paragraph{Adiabatic energies.} For BDP, I2-BDP and aza-BDP-Br$_2$, S$_0$, T$_1$ and S$_1$ were optimized with
+B3LYP/def2-SVP ($\Delta$SCF for the excited states). The DFT S$_0$ minimum and the S$_1$ relaxation together lower
+S$_1$ by 0.12 (BDP), 0.14 (I2-BDP) and 0.08~eV (aza-BDP-Br$_2$) from the vertical value at the GFN2-xTB geometry to
+the adiabatic one, without zero-point energy. The S$_1$ and T$_1$ relaxation energies are 0.05 and 0.10~eV for BDP,
+0.08 and 0.08~eV for I2-BDP and 0.08 and 0.09~eV for aza-BDP-Br$_2$, so the S$_1$--T$_1$ gap changes from vertical
+to adiabatic by $+0.03$~eV for BDP (0.72 to 0.75~eV), $-0.01$~eV for I2-BDP (0.61 to 0.60~eV) and $+0.02$~eV for
+aza-BDP-Br$_2$ (0.68 to 0.70~eV). The S$_1\leftrightarrow$T$_1$ reorganization energy (the energy of T$_1$ at the
+S$_1$ minimum above that at the T$_1$ minimum, and vice versa) is 0.09~eV for BDP and 0.12~eV for I2-BDP. T$_2$ of
+aza-BDP-Br$_2$ has no $\Delta$SCF minimum; the vertical-gradient model (Section~S12) relaxes it 0.04~eV more than
+the TDA S$_1$, but relaxes S$_1$ by 0.15~eV where the $\Delta$SCF optimization gives 0.08~eV, which leaves the
+adiabatic T$_2-$S$_1$ gap between $-0.01$ and $+0.08$~eV.
+
+\paragraph{Measured singlet--triplet gap.} The measured $\Delta E_\mathrm{ST}$ is the difference between the
+fluorescence and phosphorescence maxima. Computed as vertical emission energies at the S$_1$ and T$_1$ minima, this
+quantity is 0.82~eV for BDP and 0.61~eV for I2-BDP (measured 0.77 and 0.59~eV), against vertical absorption gaps of
+0.72 and 0.61~eV.
+
+\paragraph{Line-shape sensitivity of I2-BDP.} With line-shape parameters consistent with the computed
+reorganization energy ($\lambda_s+S\hbar\omega\approx0.12$~eV, for example $\lambda_s=0.05$~eV and $S=0.4$),
+$\kisc$(I2-BDP) is $0.6$--$9\times10^{8}$~s$^{-1}$, 4--60 times below experiment, and
+$1.8\times10^{8}$--$2.6\times10^{9}$~s$^{-1}$ with the SOMF coupling. The multimode S$_1\leftrightarrow$T$_1$
+reorganization energy of I2-BDP (0.19~eV) is carried by C--C and C--N stretches at 1100--1600~cm$^{-1}$ with a total
+Huang--Rhys factor of 1.2, close to the assumed effective mode; it is 1.5 times the energy-based value, so the line
+shape is uncertain by about that much in $\lambda$ and by up to an order of magnitude in $\kisc$.
+
+\paragraph{Position of T$_2$ in I2-BDP-0.} T$_2$ lies 0.08 (uncorrected B3LYP), 0.12 (BHandHLYP/$\Delta$SCF), 0.44
+(PBE0/$\Delta$SCF), 0.51 (B3LYP/$\Delta$SCF), 0.54 (canonical-window SA-CASSCF/SC-NEVPT2) and 0.72~eV (AVAS
+$\pi$-space SC-NEVPT2) above S$_1$, and 0.28--0.33~eV above the experimental S$_1$ with B3LYP, PBE0 or BHandHLYP.
+The three GFN2-xTB conformers of BDP-0 and I-BDP-0 change their $\kisc$ by factors of 47 and 3, at rates below
+$10^{6}$~s$^{-1}$ (Table~S13).
+
+\paragraph{Upper-triplet treatment of aza-BDP-Br$_2$.} T$_2$ carries the $\Delta$SCF correction of T$_1$
+($-0.05$~eV) while S$_1$ carries $-0.44$~eV. Without that shift T$_2$ lies 0.16~eV above S$_1$ and $\kisc$ falls by a
+factor of 8.7; the other fourteen dyes do not change, because their rates run through T$_1$. The truncated TDA window
+moves T$_2$ by only $+0.003$~eV relative to T$_1$: the full TDA puts it 0.110~eV above S$_1$ and lowers $\kisc$ by
+11\%, and the BODIPY core, I2-BDP and I2-BDP-0 are unchanged. In its own multimode line shape S$_1$ and T$_2$ are
+displaced almost in parallel (mutual reorganization 0.014~eV), so the width of the line is set by the outer sphere.
+Shifting the upper triplets by the correction of S$_1$ ($-0.36$ to $-0.77$~eV) opens an S$_1\to$T$_{2,3}$ channel in
+every dye and predicts $\Phi_T=0.37$--0.87 for the BODIPY core, BDP and aza-BDP-Ph$_4$, which show no ISC, even
+though it would bring I2-BDP-0 to $\Phi_T=0.73$ (0.76 measured).
+
+\paragraph{$\pi$-space SC-NEVPT2 checks.} With def2-TZVP the SC-NEVPT2 S$_1$ of BDP and I2-BDP moves by $-0.02$ to
+$-0.03$~eV and their S$_1$--T$_1$ gaps by less than 0.01~eV. State averaging over three singlets and two triplets
+changes the gaps by $-0.02$ (BDP) and $-0.03$~eV (I2-BDP, 0.93~eV) and T$_2-$S$_1$ by less than 0.03~eV. On the B3LYP
+S$_0$ minima instead of the GFN2-xTB ones, S$_1$ drops by 0.08--0.09~eV, the S$_1$--T$_1$ gaps by 0.03--0.04~eV and
+T$_2-$S$_1$ by about 0.01~eV.
+
+\paragraph{THC fit.} The (12e,11o) BODIPY-core two-electron integrals were fitted to THC form by least squares
+(best of eight starts). At rank 22 the S$_1$--T$_1$ gap shifts by $-0.15$~eV and T$_2-$S$_1$ by $+0.07$~eV; at rank 33
+the errors are below 0.001 and 0.02~eV, and rank 44 does not reduce the latter (0.016~eV). One walk step costs
+$3.25\times10^{3}$ Toffolis on 193 logical qubits at rank 33 and $2.97\times10^{3}$ on 158 at rank 22, with the
+Givens-rotation angles loaded in five batches (374 wires at rank 22 when all angles are loaded at once, 131 with ten
+batches). The decision circuit adds 8 qubits for the $\Hso$ block encoding, the real-part combination and the S$_1$
+filter, and 19--20 phase bits; registers that load the S$_1$ trial state and the $\Hso$ coefficients are not counted.
+The unregularized rank-33 fit has $\lambda=37.5$--39.2~Ha; with a one-norm penalty $\lambda$ falls to 17.3~Ha while
+the S$_1$--T$_1$ error stays at 0.004~eV and the T$_2-$S$_1$ error at 0.013~eV. The same regularized fit (three
+starts) gives $\lambda=12.0$~Ha for I2-BDP, with gap errors below 0.005~eV, and 11.5~Ha for aza-BDP-Br$_2$, where the
+fit is twenty times worse and T$_2-$S$_1$ is off by 0.027~eV (0.032~eV without the penalty). The double-factorization
+value (15.9~Ha) would lower every cost by 7\% and the unregularized 37.5~Ha would double it. For the near-resonant
+channel of aza-BDP-Br$_2$, phase estimation of S$_1$ at 0.1~mHa (0.003~eV), the THC fit (0.027~eV) and the TDA window
+(0.003~eV) add to 0.027~eV in quadrature, 1.7 times the 0.016~eV tolerance.
+
+\paragraph{Success probability on the bare Hamiltonian.} With the CASCI(12,11) energies and couplings of the same
+Hamiltonian, $p$ is $6\times10^{-13}$ for the BODIPY core, $5\times10^{-11}$ for I2-BDP, whose CASCI rate
+($5\times10^{6}$~s$^{-1}$) runs uphill to T$_2$ because S$_1$ lies 2.5~eV above T$_1$, and $6\times10^{-4}$ for
+aza-BDP-Br$_2$, where CASCI puts T$_2$ 0.04~eV below S$_1$.
+
+\paragraph{Estimators.} Canonical amplitude estimation, with its rigorous bound, costs 1.2--10 times as much as
+sampling for four of the light-atom negatives, aza-BDP-Br$_2$ and aza-BDP-BrPh$_2$. The overlap $\gamma^2$ is
+measured once by amplitude estimation of the filter success to 10\% (about $10^{3}$ filter calls,
+$3\times10^{10}$ Toffolis): at most 0.4\% of any filter-route D1 cost, 7\% of the channel-route D1 of aza-BDP-Br$_2$
+and up to a fifth of the cheapest D2 costs.
