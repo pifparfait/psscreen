@@ -43,7 +43,9 @@ fault-tolerant computer. We answer both for boron-dipyrromethene (BODIPY) dyes w
 factor-2 intersystem-crossing (ISC) rate requires singlet--triplet gaps accurate to about 0.08~eV, and to
 0.016~eV, close to $k_BT\ln2$, when a near-resonant upper triplet carries the rate, as it does for the top
 candidate of a screening round. A B3LYP/$\Delta$SCF pipeline meets this target for the compact iodinated dyes
-but not for a $\pi$-extended one, and SA-CASSCF/SC-NEVPT2 in a (12e,11o) $\pi$ space misses it by about 0.35~eV.
+but not for a $\pi$-extended one, and an error budget of its rate shows that the spin--orbit coupling and the
+line shape, not the gaps, limit its accuracy. SA-CASSCF/SC-NEVPT2 in a (12e,11o) $\pi$ space misses the gap target
+by about 0.35~eV.
 We write the golden-rule rate as a QSVT spectral filter and cost the screening decision with
 tensor-hypercontraction qubitization: $10^{11}$--$6\times10^{14}$ Toffolis for the triplet-yield class, set by
 the ratio of the rate to the spin--orbit block-encoding norm. Amplitude estimation is 4--140 times cheaper than
@@ -209,10 +211,34 @@ at most 0.03~eV (Section~S13). Without heavy atoms $\kisc$ is negligible, as obs
 $\kisc=6.9\times10^{9}$~s$^{-1}$ for I2-BDP and $7.1\times10^{9}$~s$^{-1}$ for I3-BDP, against $3.5$ and
 $3.9\times10^{9}$~s$^{-1}$ measured (Table~\ref{tab:isc}).
 
-This factor-2 agreement is a single data point, since I2-BDP and I3-BDP share one $\pi$ system, and it rests on
-inputs that are each uncertain by more than a factor of 2. A multimode line shape built from the S$_0$ normal modes
-gives $0.4$--$1.1\times10^{10}$~s$^{-1}$ (Section~S12), the all-electron coupling a factor of 2.8 more, PBE0 a factor
-of 4 less (Table~S12). The agreement therefore sets a reference, not a validation, of line shape and coupling.
+\paragraph{The gap is not the largest error in the rate.} The factor-2 agreement is a single data point, since
+I2-BDP and I3-BDP share one $\pi$ system. Table~\ref{tab:errbudget} shows what each input of the rate does to it,
+with every other input held at the pipeline value. A gap error at the 0.08~eV budget moves $\kisc$ by a factor of
+2 by construction; the spin--orbit operator moves it by 2.9, the line-shape model by up to two orders of magnitude
+(downwards when the reorganization energy is taken from the optimized minima), and the functional, which changes
+gaps and couplings together, by up to three. Within one functional, the gap is therefore the smallest of three
+comparable error sources, and the factor-2 agreement is a reference point rather than a validation of any one of
+them. A method that delivers gaps to the budget, quantum or classical, has to deliver the coupling and the
+reorganization energy at matching accuracy to give a factor-2 rate.
+
+\begin{table}
+  \caption{Spread of the computed $\kisc$ of I2-BDP ($6.9\times10^{9}$~s$^{-1}$, measured $3.5\times10^{9}$~s$^{-1}$)
+  when one input is changed and the others are held at the pipeline values.}
+  \label{tab:errbudget}
+  \small
+  \begin{tabular}{llcc}
+    \toprule
+    Input & Variant & $\kisc$ (s$^{-1}$) & ratio \\
+    \midrule
+    S$_1$--T gap & $\pm0.08$~eV (the budget) & $3.5\times10^{9}$--$1.4\times10^{10}$ & 0.5--2 \\
+    SOC operator & all-electron SOMF & $2.0\times10^{10}$ & 2.9 \\
+    Line shape & MLJ, $\lambda_s=0.05$--0.2~eV, $S=0.5$--1.2 & $1.7\times10^{9}$--$2.5\times10^{10}$ & 0.25--3.6 \\
+               & MLJ, reorganization from optimized minima & $0.6$--$9\times10^{8}$ & 0.009--0.13 \\
+               & multimode, S$_0$ normal modes & $0.4$--$1.1\times10^{10}$ & 0.6--1.6 \\
+    Functional & PBE0 / BHandHLYP & $1.6\times10^{9}$ / $1.8\times10^{6}$ & 0.23 / $3\times10^{-4}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 The pipeline fails for the $\pi$-extended I2-BDP-0: S$_1$ is 0.21~eV too low, and $\kisc$ is 26 times below
 experiment ($\Phi_T=0.04$ against 0.76). Its rate would require a T$_2$ close to S$_1$, but across functionals
@@ -450,7 +476,10 @@ model.
 mechanism-correct observable ranks dyes wrongly on them, and NEVPT2 in a controlled $\pi$ space still misses the
 gaps by several times the budget. The useful quantum target is therefore excited-state energies with dynamic
 correlation at the budget accuracy, evaluated with a gap-resolved observable, in an active space chosen by a
-controlled rule that includes the orbitals carrying the SOC. Perturbation theory on quantum-computed reduced
+controlled rule that includes the orbitals carrying the SOC. Because the gap is only one of three comparable
+error sources in the rate (Table~\ref{tab:errbudget}), the coupling has to come from the same correlated
+wavefunction as the gaps, which the filter of eq~\ref{eq:filter} provides, and the reorganization energy, which
+stays a classical input, has to improve alongside. Perturbation theory on quantum-computed reduced
 density matrices~\cite{Krompiec2022} or downfolded Hamiltonians are candidate routes, whose measurement cost has to
 fit the same budget.
 
@@ -461,8 +490,8 @@ one-centre terms; the part $\lVert\chi\rVert/V_\mathrm{eff}$ is the off-resonant
 and only a channel-resolved route avoids it.
 
 \paragraph{Limitations.} The benchmark has nine dyes from one family and three measured ISC rates, two for nearly
-identical dyes. Line shape and coupling are each uncertain by a factor of about 3, $k_r$ and $k_\mathrm{ic}$ are
-not the measured values, and the near-resonant gaps have no coupled-cluster reference. We used def2-SVP,
+identical dyes. Line shape and coupling each move the rate by more than the gap budget (Table~\ref{tab:errbudget}),
+$k_r$ and $k_\mathrm{ic}$ are not the measured values, and the near-resonant gaps have no coupled-cluster reference. We used def2-SVP,
 GFN2-xTB geometries and the gas phase. The cost model takes pipeline rates, an assumed trial-state overlap and the
 one-norm of the BODIPY core.
 
@@ -472,7 +501,9 @@ one-norm of the BODIPY core.
 For BODIPY photosensitizers a factor-2 ISC rate needs singlet--triplet gaps to about 0.08~eV, and 0.016~eV through
 a near-resonant upper triplet, which makes the top screening candidate the most fragile prediction. A
 B3LYP/$\Delta$SCF pipeline meets this target for the compact iodinated dyes, but not for a $\pi$-extended dye, and
-second-order multireference theory in a (12e,11o) $\pi$ space misses it by several times. On a fault-tolerant
+second-order multireference theory in a (12e,11o) $\pi$ space misses it by several times. Meeting the gap target
+is necessary but not sufficient: the spin--orbit coupling and the line shape move the computed rate by more than the
+gap budget does, so all three must reach matching accuracy. On a fault-tolerant
 computer a screening decision costs $10^{11}$--$7\times10^{15}$ Toffolis, set by the spin--orbit normalization and
 the distance to the threshold; amplitude estimation is much cheaper than sampling for heavy-atom dyes, and a
 channel-resolved route cheaper still when one channel dominates. These costs are for an active space that
