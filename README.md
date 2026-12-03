@@ -127,7 +127,7 @@ that produces it.
 | Result | Script |
 |---|---|
 | Pipeline rates and yields (Table 2, Table S7); rate error budget (Table 1) | `validation/run_validation.py`, `screen.py`; windowed TDA test `tests/test_tdwin.py` |
-| Accuracy budget (Figure 2, Table S8) | `paper/analysis/accuracy_budget.py`, `paper/analysis/tolerance_curve.py` (`--plot` redraws Figure 2 from the stored JSON) |
+| Accuracy budget (Figure 2, Table S8) | `python paper/analysis/accuracy_budget.py --xc-dir validation/runs_xc` (without `--xc-dir` the functional-dependence table of Table S12 is left out), `paper/analysis/tolerance_curve.py` (`--plot` redraws Figure 2 from the stored JSON) |
 | Multimode line shape and tolerances (Section S12) | `paper/analysis/fcwd_multimode.py`, `paper/analysis/fcwd_table.py`, `paper/analysis/tolerance_multimode.py`, `paper/references/run_s0_hessian.py`, `paper/references/run_vertical_gradients.py` |
 | Adiabatic energies (Section S13) | `paper/references/run_adiabatic.py` |
 | All-electron SOC benchmark (Table S6) | `paper/references/run_soc_benchmark.py` |
@@ -143,7 +143,7 @@ that produces it.
 | Trial-state overlap gamma^2 (Section S4) | `paper/quantum/gamma_overlap.py` |
 | D2 statistical validation (Section S4) | `paper/quantum/d2_validation.py`; other thresholds: `P_TH=1e-7 RATIOS=0.1,0.5,2,10 python paper/quantum/d2_validation.py` (and `P_TH=1e-9`) |
 | THC rank and the ISC rate of aza-BDP-Br2 (Section S13) | `paper/quantum/thc_observable.py` |
-| THC rank convergence for aza-BDP-Br2 (Table S18, Section S13) | `python paper/quantum/thc_regularized.py azaBDP_Br2 --ranks 33 44 55 --starts 2 --rhos 0 --tag _convergence`; `... --ranks 44 --starts 2 --rhos 0 1e-7 1e-6 --tag _r44reg`; rate on the same fits: `... --ranks 44 --starts 2 --rhos 0 1e-7 --tag _r44reg_obs --observable` |
+| THC rank convergence for aza-BDP-Br2 (Table S18, Section S13) | `python paper/quantum/thc_regularized.py azaBDP_Br2 --ranks 33 44 55 --starts 2 --rhos 0 --tag _convergence`; `... --ranks 44 --starts 2 --rhos 0 1e-7 1e-6 --tag _r44reg`; rate on the same fits: `... --ranks 44 --starts 2 --rhos 0 1e-7 --tag _r44reg_obs --observable`. The fits stop at the iteration limit, so a rerun gives a different fit. Where each reported rank-44 fit is stored: the selected penalized fit (0.006 eV, 10.2 Ha) in `azaBDP_Br2.thc_regularized_r44reg.json` (`rho = 1e-07`; metrics only, its factors were not saved); the repeat with rate ratio 1.10 (0.008 eV, 10.1 Ha) in `azaBDP_Br2.thc_observable.json` (rank 44; metrics only); the repeat with ratio 1.21 (0.019 eV, 10.1 Ha) in `azaBDP_Br2.thc_regularized_r44reg_obs.json` (`rho = 1e-07`), with its factors in `azaBDP_Br2.thc_factors_r44reg_obs.npz` |
 | Workflow figure (Figure 1) | `paper/analysis/workflow_figure.py` |
 | SI tables and structures | `paper/analysis/make_si_tables.py`, `paper/analysis/chart_structures.py` |
 
